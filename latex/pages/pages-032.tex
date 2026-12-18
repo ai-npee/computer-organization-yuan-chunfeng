@@ -1,0 +1,45 @@
+\begin{bookexercise}[org_ch02_q32]
+假定下列字符编码中含有奇偶校验位，但没有发生数据错误，那么采用奇校验的字符编码是\bookblank。
+\bookchoices[mode=four]{0101 0011}{0110 0110}{1011 0000}{0011 0101}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q33]
+假设需要传送的一个数据块的长度为 10 位，对每个数据块采用 CRC 校验，若约定的生成多项式为 \(x^3+1\)，则对应的 CRC 码的位数是\bookblank。
+\bookchoices[mode=four]{3}{4}{13}{14}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q34]
+假设某个需要校验的数据为 0110 0101B，采用 CRC 校验，生成多项式为 \(x^4+x+1\)，则对应的校验码是\bookblank。
+\bookchoices[mode=four]{0010}{0110}{1110}{1111}
+\end{bookexercise}
+\begin{bookanswerkey}
+\bookanswercell{org_ch02_q01}{D} & \bookanswercell{org_ch02_q02}{D} & \bookanswercell{org_ch02_q03}{A} & \bookanswercell{org_ch02_q04}{D} & \bookanswercell{org_ch02_q05}{D} & \bookanswercell{org_ch02_q06}{B} & \bookanswercell{org_ch02_q07}{D} & \bookanswercell{org_ch02_q08}{A} & \bookanswercell{org_ch02_q09}{C} & \bookanswercell{org_ch02_q10}{B} \\
+\bookanswercell{org_ch02_q11}{D} & \bookanswercell{org_ch02_q12}{C} & \bookanswercell{org_ch02_q13}{C} & \bookanswercell{org_ch02_q14}{D} & \bookanswercell{org_ch02_q15}{D} & \bookanswercell{org_ch02_q16}{D} & \bookanswercell{org_ch02_q17}{C} & \bookanswercell{org_ch02_q18}{A} & \bookanswercell{org_ch02_q19}{A} & \bookanswercell{org_ch02_q20}{D} \\
+\bookanswercell{org_ch02_q21}{A} & \bookanswercell{org_ch02_q22}{D} & \bookanswercell{org_ch02_q23}{B} & \bookanswercell{org_ch02_q24}{C} & \bookanswercell{org_ch02_q25}{C} & \bookanswercell{org_ch02_q26}{A} & \bookanswercell{org_ch02_q27}{C} & \bookanswercell{org_ch02_q28}{B} & \bookanswercell{org_ch02_q29}{C} & \bookanswercell{org_ch02_q30}{D} \\
+\bookanswercell{org_ch02_q31}{C} & \bookanswercell{org_ch02_q32}{C} & \bookanswercell{org_ch02_q33}{C} & \bookanswercell{org_ch02_q34}{A}
+\end{bookanswerkey}
+\begin{bookanswercommentary}
+\begin{bookanswerfor}{org_ch02_q15}
+因为 \(-8196=-(8192+4)=-10\,0000\,0000\,0100\mathrm B\)，所以带符号整数和无符号整数的机器数均为 1101 1111 1111 1100B，作为无符号数解释时的真值为 \(2^{16}-1-2^{13}-2-1=65535-8192-3=57340\)。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch02_q16}
+符号位为 1，表示 \(X\) 为负数。因为 \(\booknotation{X}{原}=1.X_1X_2X_3X_4\)，所以 \(X=-0.X_1X_2X_3X_4\)。要使 \(X>-1/2\) 成立，相当于 \(-0.X_1X_2X_3X_4>-1/2\) 成立，必须 \(0.X_1X_2X_3X_4<1/2\)，此时，\(X_1\) 必须是 0，而 \(X_2\)、\(X_3\)、\(X_4\) 任意。因此，选项 D 正确。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch02_q17}
+已知 \(X=-1011=-0001011\)，符号位为 1，数值部分各位取反，末位加 1，即 \(\booknotation{X}{补}=11110101\)，正确的选项为 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch02_q25}
+对于选项 A，因为 \(\mathrm i=12345<16384=2^{14}\)，所以 i 的有效位数不会超过 \(15<24\)，因而转换为 float 型数据后，不会发生有效位数丢失，再转换为 int 型数据，与原来的值完全相同。
+
+对于选项 B，因为 i 的有效位数不会超过 \(15<53\)，因而转换为 double 型数据后，不会发生有效位数丢失，再转换为 int 型数据，与原来的值完全相同。
+
+对于选项 C，因为 f=1234.5，有小数部分，转换为 int 型数据时，小数部分被丢弃，再转换为 float 型数据后，与原来的值不相同。
+
+对于选项 D，因为 double 型数据的有效位数比 float 型的多，表数范围比 float 型的大，因而将 float 型数据转换为 double 型数据，其值不会发生任何变化，再转换为 float 型数据，与原来的值完全相同。
+
+综上所述，答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch02_q26}
+因为 IBM 370 浮点数格式的基数为 16，所以，将 \(-265.625\) 先转换为十六进制表示形式：
+\[
+ -265.625=-100001001.101\mathrm B=-0001\,0000\,1001.1010\mathrm B=(-0.109\mathrm A)_{16}\times16^3
+\]
+根据 IBM 370 的短浮点数格式，知：\(b_0=1\)，\(b_1\)～\(b_7=1000000+3=1000011\mathrm B\)，即 \(b_0\)～\(b_7=11000011\mathrm B=\mathrm{C3H}\)，尾数 \(b_8\)～\(b_{31}=109\mathrm{A00H}\)。因此，\(-265.625\) 的短浮点数用十六进制%

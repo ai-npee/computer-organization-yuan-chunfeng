@@ -1,0 +1,166 @@
+% Original figure 5.6. External control wires are dashed and named.
+\begin{bookcpuwirediagram}{.136}
+ % PC and write control.
+ \draw (162,145) rectangle (194,253);
+ \bookcpuwirelabel{179}{201}{PC}
+ \draw (177,257) circle[radius=3.6];
+ \draw (177,261)--(177,281);
+ \bookcpuwirelabel[anchor=east]{170}{271}{Clk}
+ \draw (163,72)..controls(173,81)and(183,83)..(194,72)
+   ..controls(192,96)and(186,106)..(178,106)..controls(168,105)and(164,94)..(163,72);
+ \draw (269,39)--(251,39)..controls(231,39)and(230,69)..(251,69)--(269,69)--cycle;
+ \draw[cpu control] (170,31)--(170,73);
+ \draw[cpu arrow] (236,55)--(185,55)--(185,76);
+ \draw[cpu control] (325,48)--(270,48);
+ \draw[cpu arrow] (381,62)--(270,62);
+ \draw[cpu arrow] (178,106)--(178,144);
+ \bookcpuwirelabel[anchor=south]{169}{29}{\underline{PCWr}}
+ \bookcpuwirelabel[anchor=west]{329}{38}{\underline{PCWrCond}}
+ \bookcpuwirelabel[anchor=west]{384}{63}{Zero}
+ % Main memories, register file, and intermediate registers.
+ \draw (282,212) rectangle (356,395);
+ \bookcpuwirelabel[anchor=west]{285}{230}{Adr}
+ \bookcpuwirelabel[anchor=east]{350}{305}{Dout}
+ \bookcpuwirelabel[anchor=west]{286}{367}{Din}
+ \bookcpuwirelabel{319}{278}{存储器}
+ \draw (393,189) rectangle (488,414);
+ \bookcpuwirelabel[anchor=east]{484}{219}{\({<}25{:}21{>}\)}
+ \bookcpuwirelabel[anchor=east]{484}{276}{\({<}20{:}16{>}\)}
+ \bookcpuwirelabel[anchor=east]{484}{316}{\({<}15{:}0{>}\)}
+ \bookcpuwirelabel{440}{401}{IR}
+ \draw (411,418) circle[radius=3.8];
+ \draw (411,422)--(411,440);
+ \bookcpuwirelabel[anchor=north]{411}{442}{Clk}
+ \draw (621,195) rectangle (726,424);
+ \bookcpuwirelabel[anchor=west]{625}{219}{Ra}
+ \bookcpuwirelabel[anchor=west]{625}{279}{Rb}
+ \bookcpuwirelabel[anchor=west]{625}{340}{Rw}
+ \bookcpuwirelabel[anchor=west]{625}{398}{Dw}
+ \bookcpuwirelabel[anchor=east]{723}{250}{Da}
+ \bookcpuwirelabel[anchor=east]{723}{355}{Db}
+ \bookcpuwirelabel{673}{305}{寄\\存\\器\\堆}
+ \draw (753,228) rectangle (774,270);
+ \draw (753,334) rectangle (774,375);
+ \bookcpuwirelabel{763}{249}{A}
+ \bookcpuwirelabel{763}{354}{B}
+ \draw (764,274) circle[radius=3.7];
+ \draw (764,379) circle[radius=3.7];
+ \draw (764,278)--(764,288) (764,383)--(764,393);
+ \draw (998,282) rectangle (1062,353);
+ \bookcpuwirelabel{1030}{318}{分支\\目标\\地址}
+ \draw (1027,357) circle[radius=3.7];
+ \draw (1027,361)--(1027,372);
+ \bookcpuwirelabel[anchor=north]{1027}{375}{Clk}
+ % MUX bodies and their labeled inputs.
+ \draw (232,173)--(261,186)--(261,281)--(232,294)--cycle;
+ \draw (573,284)--(603,298)--(603,376)--(573,389)--cycle;
+ \draw (563,389)--(593,402)--(593,480)--(563,495)--cycle;
+ \draw (822,178)--(851,190)--(851,285)--(822,299)--cycle;
+ \draw (815,330)--(844,343)--(844,437)--(815,450)--cycle;
+ \draw (1042,140)--(1086,156)--(1086,238)--(1042,253)--cycle;
+ \draw (900,440)--(956,440)--(982,481)--(875,481)--cycle;
+ \foreach \x/\y in {250/232,591/337,581/443,839/239,830/388,1076/200}{
+  \bookcpuwirelabel[rotate=-90]{\x}{\y}{MUX}
+ }
+ \foreach \x/\y/\v in {242/195/0,242/272/1,584/300/0,584/371/1,574/406/0,574/477/1,833/198/0,832/279/1,829/350/00,828/429/11,1058/162/00,1058/200/01,1058/235/10,894/468/1,960/468/0}{
+  \bookcpuwirelabel{\x}{\y}{\v}
+ }
+ \bookcpuwirelabel{928}{458}{MUX}
+ \draw (870,222)--(954,253)--(954,347)--(870,380)--(870,315)--(885,301)--(870,286)--cycle;
+ \bookcpuwirelabel{921}{299}{ALU}
+ \bookcpuwirelabel[anchor=east]{949}{265}{Overflow}
+ \bookcpuwirelabel[anchor=east]{949}{332}{Zero}
+ \bookcpuwirelabel{895}{393}{ALUctr}
+ \draw (898,178) ellipse[x radius=28,y radius=40];
+ \bookcpuwirelabel{898}{178}{左移\\2位}
+ \draw (752,533) ellipse[x radius=30,y radius=42];
+ \bookcpuwirelabel{752}{533}{左移\\2位}
+ \draw (638,490) rectangle (679,572);
+ \bookcpuwirelabel{660}{532}{扩\\展\\器}
+ \draw (846,511) rectangle (946,568);
+ \bookcpuwirelabel{896}{540}{ALU 局部\\控制器}
+ \draw (643,67)--(672,67)--(672,86)..controls(672,106)and(643,106)..(643,86)--cycle;
+ \draw (737,29)--(716,39)--(737,48)--cycle;
+ \draw (712,39) circle[radius=4];
+ % PC and address writeback paths.
+ \draw[cpu arrow] (1087,198)--(1104,198)--(1104,121)--(139,121)--(139,199)--(161,199);
+ \draw[cpu arrow] (194,199)--(231,199);
+ \draw[cpu arrow] (203,199)--(203,152)--(798,152)--(798,200)--(821,200);
+ \draw[cpu arrow] (798,152)--(798,132)--(948,132)--(948,164);
+ \draw[cpu arrow] (926,169)--(1041,164);
+ \draw[cpu arrow] (974,316)--(974,201)--(1041,201);
+ \draw[cpu arrow] (1062,315)--(1078,315)--(1078,270)--(1020,270)--(1020,237)--(1041,237);
+ \draw[cpu arrow] (261,230)--(281,230);
+ \draw[cpu arrow] (356,305)--(392,305);
+ \draw[cpu arrow] (367,305)--(367,479)--(562,479);
+ \draw[cpu arrow] (954,315)--(997,315);
+ \draw[cpu arrow] (974,315)--(974,407)--(1058,407)--(1058,646)--(211,646)--(211,272)--(231,272);
+ \draw[cpu arrow] (542,646)--(542,410)--(562,410);
+ \draw[cpu arrow] (593,410)--(601,410)--(601,397)--(620,397);
+ % IR decoding and destination register selection.
+ \draw[cpu arrow] (488,220)--(620,220);
+ \draw[cpu arrow] (488,278)--(620,278);
+ \draw[cpu arrow] (539,278)--(539,299)--(572,299);
+ \draw[cpu arrow] (503,371)--(572,371);
+ \draw[cpu arrow] (603,337)--(620,337);
+ \draw (488,315)--(503,315)--(503,600);
+ \draw (529,220)--(529,169) (517,278)--(517,169);
+ \draw[cpu arrow] (503,315)--(503,169)--(868,169);
+ \draw[cpu arrow] (503,531)--(637,531);
+ \draw[cpu arrow] (503,600)--(894,600)--(894,569);
+ % Register read data and ALU buses.
+ \draw[cpu arrow] (726,249)--(752,249);
+ \draw[cpu arrow] (726,355)--(752,355);
+ \draw[cpu arrow] (774,249)--(797,249)--(797,279)--(821,279);
+ \draw[cpu arrow] (774,355)--(814,355);
+ \draw[cpu arrow] (790,378)--(814,378);
+ \draw[cpu arrow] (785,355)--(785,619)--(250,619)--(250,369)--(281,369);
+ \draw[cpu arrow] (851,245)--(869,245);
+ \draw[cpu arrow] (844,358)--(869,358);
+ \draw[cpu arrow] (679,532)--(722,532);
+ \draw[cpu arrow] (704,532)--(704,454)--(760,454)--(760,405)--(814,405);
+ \draw[cpu arrow] (782,531)--(793,531)--(793,430)--(814,430);
+ \draw[cpu arrow] (954,265)--(972,265);
+ \draw[cpu arrow] (954,332)--(972,332);
+ \draw (930,440)--(930,356);
+ \draw[cpu arrow] (894,511)--(894,481);
+ % Writeback gating and dashed-control paths.
+ \draw[cpu control] (246,96)--(246,174);
+ \draw[cpu control] (299,96)--(299,210);
+ \draw[cpu control] (435,96)--(435,188);
+ \draw[cpu control] (589,97)--(589,287);
+ \draw[cpu control] (649,30)--(649,66);
+ \draw[cpu arrow] (776,39)--(737,39);
+ \draw[cpu arrow] (708,39)--(667,39)--(667,66);
+ \draw[cpu arrow] (658,101)--(658,195);
+ \draw[cpu control] (837,96)--(837,181);
+ \draw[cpu control] (1006,96)--(1006,281);
+ \draw[cpu control] (1065,96)--(1065,146);
+ \draw[cpu control] (579,660)--(579,490);
+ \draw[cpu control] (657,660)--(657,573);
+ \draw[cpu control] (829,660)--(829,445);
+ \draw[cpu control] (959,660)--(959,481);
+ \draw[cpu control] (1018,660)--(1018,457)--(968,457);
+ \foreach \x/\y in {203/199,798/152,367/305,529/220,517/278,539/278,503/315,503/371,503/531,517/169,529/169,785/355,704/532,542/646,974/315}{
+  \bookcpunode{\x}{\y}
+ }
+ \foreach \x/\y in {778/168,936/166,597/530,690/531,891/594}{
+  \bookcpuslash{\x}{\y}
+ }
+ \bookcpuwirelabel{231}{84}{\underline{IorD}}\bookcpuwirelabel{315}{84}{\underline{MemWr}}
+ \bookcpuwirelabel{433}{84}{\underline{IRWr}}\bookcpuwirelabel{585}{84}{\underline{RegDst}}
+ \bookcpuwirelabel{609}{17}{\underline{RegWr}}\bookcpuwirelabel[anchor=west]{780}{38}{Overflow}
+ \bookcpuwirelabel{835}{82}{\underline{ALUSelA}}\bookcpuwirelabel{979}{82}{\underline{BrWr}}
+ \bookcpuwirelabel{1083}{82}{\underline{PCSource}}
+ \bookcpuwirelabel[anchor=west,font=\scriptsize]{949}{147}{\(\mathrm{PC}{<}31{:}28{>}\)}
+ \bookcpuwirelabel{770}{184}{26}\bookcpuwirelabel{942}{184}{28}
+ \bookcpuwirelabel{532}{344}{Instr.\\\({<}15{:}11{>}\)}
+ \bookcpuwirelabel[anchor=east]{496}{532}{\(\mathrm{IR}{<}15{:}0{>}\)}
+ \bookcpuwirelabel{798}{373}{4}\bookcpuwirelabel{600}{512}{16}
+ \bookcpuwirelabel{691}{512}{32}\bookcpuwirelabel{879}{586}{6}
+ \bookcpuwirelabel[anchor=north]{574}{666}{\underline{MemtoReg}}
+ \bookcpuwirelabel[anchor=north]{659}{666}{\underline{ExtOp}}
+ \bookcpuwirelabel[anchor=north]{825}{666}{\underline{ALUSelB}}
+ \bookcpuwirelabel[anchor=north]{954}{666}{\underline{ALUop}}
+ \bookcpuwirelabel[anchor=north]{1039}{666}{\underline{R-type}}
+\end{bookcpuwirediagram}

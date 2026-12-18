@@ -1,0 +1,34 @@
+% Physical 245; printed 237.
+\begin{bookterm}{I/O 地址空间}{I/O address space}\phantomsection\label{orgCh08TermIOAddressSpace}
+所有 I/O 端口号组成的地址空间，也简称为 I/O 空间。
+\end{bookterm}
+\begin{bookterm}{独立编址}{special address space}\phantomsection\label{orgCh08TermIndependentAddressing}
+将 I/O 端口和主存单元分别编号，不占用主存单元的地址空间，因而主存单元和 I/O 端口可能会有相同的编号，但地址位数大多不同，主存单元多，地址空间大，因而地址位数多；I/O 端口少，地址空间小，因而地址位数少。因为可能有相同的编号，指令中无法靠地址来区分要访问的是主存单元还是 I/O 端口，所以，需要有和访存指令不同的操作码，因此，需要设计专门的 I/O 指令。
+\end{bookterm}
+\begin{bookterm}{统一编址}{united address space}\phantomsection\label{orgCh08TermUnifiedAddressing}
+I/O 端口和主存单元统一编址，所以也称为存储器映射 I/O（memory-mapped I/O）方式。一个地址空间分成了两部分，各在不同的地址段中，但地址的位数是相同的，可根据地址范围的不同来区分访问的是主存单元还是 I/O 端口，所以无需专门的输入输出指令。
+\end{bookterm}
+\begin{bookterm}{并行接口}{parallel interface}\phantomsection\label{orgCh08TermParallelInterface}
+并行接口在设备和接口之间同时传送一个字节或一个字的所有位的 I/O 接口。
+\end{bookterm}
+\begin{bookterm}{串行接口}{serial interface}\phantomsection\label{orgCh08TermSerialInterface}
+在设备和接口之间按位传送数据的 I/O 接口。
+\end{bookterm}
+\begin{bookterm}{可编程接口}{programmable interface}\phantomsection\label{orgCh08TermProgrammableInterface}
+能用程序来改变或选择功能和操作方式的接口。
+\end{bookterm}
+\begin{bookterm}{不可编程接口}{non-programmable interface}\phantomsection\label{orgCh08TermNonprogrammableInterface}
+不能用程序来改变其功能和操作方式，但可通过硬连线路来实现不同的功能的 I/O 接口。
+\end{bookterm}
+\begin{bookterm}{I/O 指令}{I/O instruction}\phantomsection\label{orgCh08TermIOInstruction}
+指用来访问 I/O 端口的指令。指令中的操作码必须指出是读还是写，地址码必须说明信息在哪个端口和哪个通用寄存器之间进行传送，所以，地址码中要给出端口号和通用寄存器编号，如 80x86 中的 IN 指令和 OUT 指令等。
+\end{bookterm}
+\begin{bookterm}{程序查询 I/O 方式}{I/O polling}\phantomsection\label{orgCh08TermIOPolling}
+CPU 通过执行查询程序来完成对外设的控制，实现和外设的数据传送。在查询程序中，CPU 首先通过读取状态端口中的状态信息，了解接口是否已“就绪”（或“完成”），若是，就通过数据端口进行新的数据传送，并查询外设是否空闲，在外设空闲的情况下，通过发送控制信息到命令端口，然后由接口发“启动”命令送外设；如果接口没有就绪，或外设不空闲，则 CPU 继续查询，以等待接口就绪或外设空闲。所有信息（包括控制、数据、状态）的交换由查询程序中的 I/O 指令完成。
+\end{bookterm}
+\begin{bookterm}{就绪状态}{ready}\phantomsection\label{orgCh08TermReady}
+对于输入设备而言，就绪状态意味着 I/O 接口中的数据缓冲器已准备好，CPU 可以从 I/O 接口取数据；对于输出设备而言，则说明 I/O 接口中的数据缓冲器已空，CPU 可以将数据送到 I/O 接口中。
+\end{bookterm}
+\begin{bookterm}{程序中断 I/O 方式}{I/O interrupt}\phantomsection\label{orgCh08TermIOInterrupt}
+程序中断 I/O 方式下，CPU 启动外设后，就转到另外一个程序执行，此时，外设和 CPU 并行工作。一旦外设完成任务，便发中断请求给 CPU，告知 CPU 上次任务已经完成。此%
+% Printed p238 begins “时，CPU…”.

@@ -1,0 +1,15 @@
+\newsavebox{\yrmemcodeframebox}
+\DefineVerbatimEnvironment{bookmemframedcode}{Verbatim}{fontsize=\scriptsize,baselinestretch=.98,xleftmargin=0pt}
+\NewDocumentEnvironment{bookmemcodeframe}{m}
+ {\begin{lrbox}{\yrmemcodeframebox}\begin{minipage}[t]{.451\linewidth}\vspace{1mm}%
+  \noindent\small #1\par\ignorespaces}
+ {\vspace{1mm}\end{minipage}\end{lrbox}\begingroup\setlength{\fboxrule}{.36pt}%
+  \setlength{\fboxsep}{1.5mm}\fbox{\usebox{\yrmemcodeframebox}}\endgroup}
+\DefineVerbatimEnvironment{bookmemtripcode}{Verbatim}{fontsize=\scriptsize,xleftmargin=0pt,baselinestretch=.94}
+\NewDocumentEnvironment{bookmemtriptych}{}
+ {\par\begingroup\setlength{\arrayrulewidth}{.36pt}\setlength{\tabcolsep}{1.25pt}%
+  \begin{tabular}{|*{3}{p{.31\linewidth}|}}\hline}
+ {\\\hline\end{tabular}\par\endgroup}
+\NewDocumentEnvironment{bookmemtripcell}{}
+ {\begin{minipage}[t]{\linewidth}\vspace{.5mm}}
+ {\vspace{.5mm}\end{minipage}}

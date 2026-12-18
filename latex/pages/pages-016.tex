@@ -1,0 +1,28 @@
+少倍？
+\item 如果你购买了 M1，那么你会选择哪种编译器？如果你购买了 M2，你又会选择哪种编译器？
+\item 如果其他所有指标（包括价格）都相同，你会买哪台机器？
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item 在 M1 和 M2 上都用 C1 编译器，则 M1 上的 CPI 为 \(2\times30\%+3\times50\%+4\times20\%=2.9\)，M2 上的 CPI 为 \(1\times30\%+2\times50\%+1.5\times20\%=1.6\)；M1 的时钟频率为 800MHz，M2 的时钟频率为 400MHz，所以，M1 上一条指令的平均执行时间为 \(2.9\times1000/800=2.9\times1.25=3.625\)ns，M2 上一条指令的平均执行时间为 \(1.6\times1000/400=1.6\times2.5=4\)ns；M1 的性能和 M2 的性能之比为 \(4/3.625\approx1.1\)，所以，M1 的生产商可以声称 M1 的性能大约是 M2 的 1.1 倍。
+\item 假定在 M1 和 M2 上都用 C2 编译器，则 M1 上的 CPI 为 \(2\times30\%+3\times20\%+4\times50\%=3.2\)，M2 上的 CPI 为 \(1\times30\%+2\times20\%+1.5\times50\%=1.45\)；M1 的时钟频率为 800MHz，M2 的时钟频率为 400MHz，所以 M1 上一条指令的平均执行时间为 \(3.2\times1000/800=3.2\times1.25=4\)ns，M2 上一条指令的平均执行时间为 \(1.45\times1000/400=1.45\times2.5=3.625\)ns；M2 的性能和 M1 的性能之比为 \(4/3.625\approx1.1\)，所以，M2 的生产商可以声称 M2 的性能大约是 M1 的 1.1 倍。
+\item 由上述分析可知：C1 编译器在 M1 上的性能比 M2 好，因此，如果购买了 M1，则编译器应选择 C1；同理，如果购买了 M2，则编译器应选择 C2。
+\item 从上述\ref{orgCh01CompFiveOne}和\ref{orgCh01CompFiveTwo}分析结果来看，用生产商各自的编译器无法衡量 M1 和 M2 的好坏，所以借助第三方提供的编译器 C3 来考察更客观。假定在 M1 和 M2 上都用 C3 编译器，则 M1 上的 CPI 为 \(2\times50\%+3\times30\%+4\times20\%=2.7\)，M2 上的 CPI 为 \(1\times50\%+2\times30\%+1.5\times20\%=1.4\)；M1 的时钟频率为 800MHz，M2 的时钟频率为 400MHz，所以 M1 上一条指令的平均执行时间为 \(2.7\times1000/800=2.7\times1.25=3.375\)ns，M2 上一条指令的平均执行时间为 \(1.4\times1000/400=1.4\times2.5=3.5\)ns；M1 的性能和 M2 的性能之比约为 \(3.5/3.375\approx1.04\)，用第三方编译器 C3 说明 M1 的性能大约是 M2 的 1.04 倍，因此可选择购买 M1。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp06]
+若机器 M1 和 M2 具有相同的指令集，其时钟频率分别为 0.8GHz 和 1.6GHz。在指令集中有 5 种不同类型的指令 A～E。\booktabref{org_ch01_tab_comp06} 给出了在 M1 和 M2 上每类指令的平均时钟周期数 CPI。
+\begin{booktable}{在 M1 和 M2 上每类指令的平均时钟周期数 CPI}{org_ch01_tab_comp06}
+\begin{bookgrid}{C{.105}|C{.173}|C{.173}|C{.173}|C{.173}|C{.173}}
+\bookgridhead
+机器 & A & B & C & D & E \\ \hline
+M1 & 1 & 2 & 2 & 3 & 4 \\ \hline
+M2 & 2 & 2 & 4 & 5 & 6 \\
+\bookgridfoot
+\end{bookgrid}
+\end{booktable}
+请回答下列问题：
+\begin{booksubparts}
+\item M1 和 M2 的峰值 MIPS 各是多少？
+\item 假定某程序 P 的指令序列中，5 类指令具有完全相同的指令条数，则程序 P 在 M1%

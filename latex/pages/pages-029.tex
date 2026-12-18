@@ -1,0 +1,54 @@
+
+一个“字”的宽度可以不等于机器字长。例如，在 Intel 微处理器中，从 80386 开始就至少都是 32 位机器了，即机器字长至少为 32 位，但其字的宽度都定义为 16 位。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{在表示存储容量和带宽时经常用到 KB、MB、GB、TB 等表示数据量的单位，为什么有的时候 1MB 等于 \(10^6\)B，有的时候又等于 \(2^{20}\)B 呢？}
+\begin{bookshortanswer}
+当表示二进制存储容量时，度量单位用 2 的幂次，例如，若主存容量为 1GB，则表示主存有 \(2^{30}\)B。当描述距离、频率等数值时，通常用 10 的幂次表示，因而在由时钟频率计算得到的总线带宽或外设数据传输率中，度量单位表示的也是 10 的幂次。例如，若总线带宽为 1GB/s，表示总线每秒传输 \(10^9\)B。为区分这种差别，通常用 K 表示 1024，用 k 表示 1000，而其他前缀字母均为大写，表示的大小由其上下文决定。
+\end{bookshortanswer}
+\end{bookfaq}
+\end{booksection}
+
+\begin{bookselectsection}{单项选择题}
+\begin{bookexercise}[org_ch02_q01]
+计算机中的所有信息都以二进制表示的原因是\bookblank。
+\bookchoices[mode=two]{信息处理方便}{运算速度快}{节约元器件}{物理器件特性所致}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q02]
+引入八进制和十六进制的目的是\bookblank。
+\bookchoices[mode=vertical]{节约元件}{实现方便}{可以表示更大范围的数}{用于等价地表示二进制，便于阅读和书写}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q03]
+108 对应的十六进制形式是\bookblank。
+\bookchoices[mode=four]{6CH}{B4H}{5CH}{63H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q04]
+下列数中最小的数为\bookblank。
+\bookchoices[mode=four,content=math]{(1001\,0110)_2}{(63)_8}{(1001\,0110)_{\mathrm{BCD}}}{(2\mathrm F)_{16}}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q05]
+下列数中最小的数为\bookblank。
+\bookchoices[mode=four,content=math]{(1110\,0101)_2}{(93)_{10}}{(1001\,0010)_{\mathrm{BCD}}}{(5\mathrm A)_{16}}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q06]
+负零的补码表示为\bookblank。
+\bookchoices[mode=four,content=math]{1\,00\cdots00}{0\,00\cdots00}{0\,11\cdots11}{1\,11\cdots11}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q07]
+\(\booknotation{X}{补}=X_0.X_1 X_2\cdots X_n\)（\(n\) 为整数），它的模是\bookblank。
+\bookchoices[mode=four,content=math]{2^{n-1}}{2^n}{1}{2}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q08]
+\(\booknotation{X}{补}=X_0X_1 X_2\cdots X_n\)（\(n\) 为整数），它的模是\bookblank。
+\bookchoices[mode=four,content=math]{2^{n+1}}{2^n}{2^n+1}{2^n-1}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q09]
+下列编码中，0 的表示形式是唯一的编码是\bookblank。
+\bookchoices[mode=four]{反码}{原码}{补码}{原码和补码}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q10]
+在下列有关补码和移码关系的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{相同位数的补码和移码表示具有相同的表数范围}{0 的补码和移码表示相同}
+{同一个数的补码和移码表示，其数值部分相同，而符号相反}{一般用移码表示浮点数的阶，而补码表示定点整数}
+\end{bookexercise}

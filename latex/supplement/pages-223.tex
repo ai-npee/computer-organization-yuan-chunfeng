@@ -1,0 +1,16 @@
+% PDF physical 231; printed 223.
+\begin{booklabfigure}{题 \bookquestionref{orgCh07CompQ25} 中的 TLB、页表和 cache 部分内容}{orgCh07FigTLBPageAndCache}
+\input{supplement/fig-ch07-tlb-page-cache}
+\end{booklabfigure}
+\noindent 的有效位为 0，其余都不等，所以 \hyperref[orgCh07FigTLBPanel]{TLB} 缺失，需要访问主存中的\hyperref[orgCh07FigPagePanel]{慢表}。直接查看 000001100B\(=00\mathrm{CH}\) 处的页表项，有效位为 1，取出物理页号 19H\(=11001\mathrm{B}\)，和页内偏移 1111010B 拼接成物理地址 110011 1110 10B。根据中间 4 位 1110 直接找到 \hyperref[orgCh07FigL1CachePanel]{cache} 第 14 行（即第 E 行），其有效位为 1，且标记为 33H\(=110011\mathrm{B}\)，正好等于物理地址高 6 位，故 cache 命中。最后根据物理地址最低两位 10，取出字节 2 中的内容 4AH\(=01001010\mathrm{B}\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ26]
+在 MIPS 架构的多周期 CPU 中，TLB 缺失和 cache 缺失各在哪个指令的哪个时钟周期被检测到？如果检测到发生了 TLB 缺失和 cache 缺失，那么，CPU 要完成哪些工作？简要说明 CPU 如何完成这些工作？（提示：TLB 缺失可以有软件和硬件两种处理方式。）
+\begin{bookanalysisfull}[tight]
+TLB 缺失和 cache 缺失都是在存储访问过程中发生的，因而这两种缺失在相同的周期内进行检测。与存储访问相关的周期有每个指令的取指令（IF）周期、lw 指令和 sw 指令的存储器访问（Mem）周期。
+
+对于 TLB 缺失，可以有硬件和软件两种处理方式，如果是硬件处理 TLB 缺失，则在%
+% p224 resumes the sentence.

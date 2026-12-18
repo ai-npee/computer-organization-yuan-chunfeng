@@ -1,0 +1,35 @@
+\begin{booksummaryitem}{指令系统举例}
+以 MIPS 指令集体系结构为例说明。MIPS 是典型的 RISC 风格指令系统架构，采用了三地址指令格式，提供了 32 个 32 位通用寄存器，寄存器编号占 5 位。
+
+通用寄存器的汇编表示可以使用名称（如 \texttt{\$t0}），也可以用编号（如 \texttt{\$0}）。此外，MIPS 中还提供了 32 个 32 位浮点寄存器，两个 32 位浮点寄存器构成一个 64 位双精度浮点寄存器。为了实现乘除运算，MIPS 还提供了两个乘商寄存器 Hi 和 Lo，这两个寄存器无须在指令中明显给出，因而，与程序计数器 PC 一样，它们没有寄存器编号。
+\end{booksummaryitem}
+\end{booksection}
+
+\begin{booksection}{基本术语解释}
+\begin{bookterm}{指令}{instruction}
+是计算机硬件能够识别并直接执行的操作命令。用二进制序列表示，由操作码和操作数或操作数的地址码等字段组成。
+\end{bookterm}
+\begin{bookterm}{指令系统}{instruction set}
+也称指令集，是计算机中所有指令的集合。
+\end{bookterm}
+\begin{bookterm}{指令集体系结构}{Instruction Set Architecture, ISA}
+是计算机硬件与系统软件之间的接口，其核心部分是指令集，同时还包含数据类型和数据格式定义、寄存器设计、I/O 空间的编址和数据传输方式、中断结构、计算机状态的定义和切换、存储保护等。
+\end{bookterm}
+\begin{bookterm}{指令字长}{instruction length}
+一条指令的二进制代码位数。有定长指令字格式和变长指令字格式两种不同的指令系统。
+\end{bookterm}
+\begin{bookanchoredterm}{定长指令}{fixed length instruction}{org_ch04_term_fixed}
+机器中所有指令的位数是相同的，目前定长指令字大多是 32 位指令字。
+\end{bookanchoredterm}
+\begin{bookanchoredterm}{变长指令}{variable length instruction}{org_ch04_term_variable}
+机器中的指令有长有短，但每条指令的长度一般都是 8 的倍数。
+\end{bookanchoredterm}
+\begin{bookanchoredterm}{操作码}{operate code}{org_ch04_term_opcode}
+指令中用于指出操作性质的字段。一般分为定长操作码和扩展操作码。定长操作码是指机器中所有指令的操作码字段位数相同。扩展操作码是指机器中指令的操作码字段位数不是都相同，也称为不定长操作码。
+\end{bookanchoredterm}
+\begin{bookanchoredterm}{地址码}{address code}{org_ch04_term_address}
+指令中用于指出操作数地址的字段。一条指令中一般有多个地址码字段。地址码字段的个数与许多因素有关。一个地址码字段可能是一个立即数，可能是操作数所在的存储单元地址，可能是一个间接的存储单元地址的地址，可能是寄存器编号，可能是 I/O 端口号，可能是一个形式地址等。
+\end{bookanchoredterm}
+\begin{bookterm}{大端序}{big endian ordering}
+操作数在内存存放时，指令中给出的地址是操作数最高有效字节（MSB）所在的地址。例如，假设一个 32 位数据 12345678H 的地址为 100，则 12H、34H、56H 和 78H 分别存放在第 100、101、102 和 103 号单元中。IBM S/370、Motorola 680x0 等是大端序机器。
+\end{bookterm}

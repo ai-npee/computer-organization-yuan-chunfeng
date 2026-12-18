@@ -1,0 +1,28 @@
+% Keep the analysis heading with its first complete answer.
+\Needspace{6\baselineskip}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item \(\booknotation{-68}{补}=\booknotation{-1000100}{补}=\bookarithmeticbits{1011 1100B}=\bookarithmeticbits{BCH}\)。\newline\(\booknotation{-80}{补}=\booknotation{-1010000}{补}=\bookarithmeticbits{1011 0000B}=\bookarithmeticbits{B0H}\)。所以，寄存器 A 和 B 中的内容分别是 BCH 和 B0H。
+\item \(\booknotation{x+y}{补}=\booknotation{x}{补}+\booknotation{y}{补}=\bookarithmeticbits{1011 1100B}+\bookarithmeticbits{1011 0000B}=(1)\bookarithmeticbits{0110 1100B}=\bookarithmeticbits{6CH}\)，最高位前面的一位 1 被丢弃，因此，寄存器 C 中的内容为 6CH，对应的真值为 \(+108\)，结果不正确。加法器最高位向前面的进位 Cout 为 1。溢出标志位 OF 可采用以下任意一条规则判断得到。规则 1：若两个加数的符号位相同，但与结果的符号位相异，则溢出；规则 2：若最高位上的进位和次高位上的进位不同，则溢出。对于本题，通过这两个规则都判断出结果溢出，因此溢出标志 OF 为 1，说明寄存器 C 中的内容不是正确的结果。\(x+y\) 的正确结果应是 \(-68+(-80)=-148\)，而运算的结果为 108，两者不等。其原因是因为 \(x+y\) 的值（即 \(-148\)）小于 8 位补码可表示的最小值（即 \(-128\)），也即结果发生了溢出；结果的第一位（最高位）0 为符号标志位 SF，即 \(\mathrm{SF}=0\)，表示结果为正数；因为结果不为 0，所以零标志 \(\mathrm{ZF}=0\)。
+\item \(\booknotation{x-y}{补}=\booknotation{x}{补}+\booknotation{-y}{补}=\bookarithmeticbits{1011 1100B}+\bookarithmeticbits{0101 0000B}=(1)\bookarithmeticbits{0000 1100B}=\bookarithmeticbits{0CH}\)，最高位前面的一位 1 被丢弃，因此，寄存器 D 中的内容为 0CH，对应的真值为 \(+12\)，结果正确。加法器最高位向前面的进位 Cout 为 1。两个加数的符号位相异一定不会溢出，因此溢出标志 \(\mathrm{OF}=0\)，说明寄存器 D 中的内容是真正的结果；结果的第一位（最高位）0 为符号标志位 SF，即 \(\mathrm{SF}=0\)，表示结果为正数；因为结果不为 0，所以零标志 \(\mathrm{ZF}=0\)。
+\item 对于带符号整数的减法运算，无法直接根据 CF 的值判断两个带符号整数的大小。例如，对于 \(x=-68\)，\(y=80\)，\(\booknotation{x-y}{补}=\booknotation{x}{补}+\booknotation{-y}{补}=\bookarithmeticbits{1011 1100B}+\bookarithmeticbits{1011 0000B}=(1)\bookarithmeticbits{0110 1100B}\)，得到的 Cout 为 1，因此，\(\mathrm{CF}=\mathrm{Cout}\oplus1=0\)，表示没有借位，推断出被减数应该大于减数，即 \(-68>80\)，显然这是不正确的。因此带符号运算中不考虑 CF 标志。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch03_comp07]
+某计算机标志寄存器包含 4 个标志位：CF——进/借位标志；OF——溢出标志；SF——符号标志；ZF——零标志。请说明在无符号数和带符号整数两种情况下，以下各种比较运算的逻辑判断表达式。
+
+（1）等于；（2）大于；（3）小于；（4）大于等于；（5）小于等于。
+\begin{bookanalysisfull}
+要比较两个数的大小，通常对这两个数先做减法，根据相减的结果生成相应的标志位，最后根据标志位判断大小。在无符号数相减时，一般不考虑 SF 和 OF 标志；在带符号整数相减时，一般不考虑 CF 标志。
+
+假设被减数的机器数为 \(X\)，减数的机器数为 \(Y\)，则在加法器中计算两数的差时，计算公式为 \(X-Y=X+(-Y)_{\text{补}}\)。以下举两个例子来说明。
+
+假定 \(X=1001\)，\(Y=1100\)，则在 4 位加法器中执行以下运算：\(1001-1100=1001+0100=(0)1101\)。若是无符号数比较，则是 9 和 12 相比，显然，\(\mathrm{ZF}=0\)，\(\mathrm{CF}=1\)；若是带符号整数（补码表示），则是 \(-7\) 和 \(-4\) 比较，显然，\(\mathrm{ZF}=0\)，\(\mathrm{OF}=0\)，\(\mathrm{SF}=1\)。
+
+假定 \(X=1001\)，\(Y=0100\)，则在 4 位加法器中执行以下运算：\(1001-0100=1001+1100=(1)0101\)。若是无符号数比较，则是 9 和 4 相比，显然，\(\mathrm{ZF}=0\)，\(\mathrm{CF}=0\)；若是带符号整数，则是 \(-7\) 和 4 比较，显然，\(\mathrm{ZF}=0\)，\(\mathrm{OF}=1\)，\(\mathrm{SF}=0\)。
+
+以下分别说明无符号数和带符号整数两种情况下各种比较运算的逻辑判断表达式。
+
+在无符号数情况下：

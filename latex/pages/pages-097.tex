@@ -1,0 +1,22 @@
+\item 要得到汇编语句“add(R4), (R5)+”对应的机器码，只要将其对应的指令代码各个字段拼接起来即可。显然，add 对应 op 字段，为 0010B；(R4) 的寻址方式字段为 001B，R4 的编号为 100B；(R5)+ 的寻址方式字段为 010B，R5 的编号为 101B；因此，对应的机器码为 0010 001 100 010 101B，用十六进制表示为 2315H。指令“add(R4), (R5)+”的功能为：\(\bookisamem{\mathrm{R5}}\leftarrow\bookisamem{\bookisarm{\mathrm{R5}}}+\bookisamem{\bookisarm{\mathrm{R4}}}\)，\(\bookisarm{\mathrm{R5}}\leftarrow\bookisarm{\mathrm{R5}}+1\)。已知 \(\bookisarm{\mathrm{R4}}=1234\mathrm H\)，\(\bookisarm{\mathrm{R5}}=5678\mathrm H\)，\(\bookisamem{1234\mathrm H}=5678\mathrm H\)，\(\bookisamem{5678\mathrm H}=1234\mathrm H\)，因为 \(1234\mathrm H+5678\mathrm H=68\mathrm{ACH}\)，所以 5678H 单元中的内容从 1234H 改变为 68ACH，同时 R5 中的内容从 5678H 变为 5679H。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp11]
+假定 A 是一个 32 位的地址，\texttt{A\_upper} 和 \texttt{A\_lower} 分别表示地址 A 的高、低 16 位，以下 MIPS 指令代码用来将存放在存储器地址 A 处的机器数读入寄存器 \texttt{\$s0} 中。
+\begin{bookisacode}
+lui $t0, A_upper         #将A_upper的低位添加16个0,送$t0
+ori $t0, $t0, A_lower    #将A_lower的高位扩展0后与$t0的内容相"或",送$t0
+lw  $s0, 0($t0)          #将$t0的内容和0相加得到有效地址,从中取数送$s0
+\end{bookisacode}
+上述功能也能用以下两条 MIPS 指令来实现。请问第一条指令中 \texttt{A\_upper\_adjusted} 的值如何得到？
+\begin{bookisacode}
+lui $t0, A_upper_adjusted
+lw  $s0, A_lower($t0)    #将A_lower进行符号扩展后,和$t0的内容相加,得到有效
+                        #地址,从中取数送$s0
+\end{bookisacode}
+\begin{bookanalysisfull}
+因为 MIPS 指令中的立即数都只能是 16 位，所以一个 32 位的地址无法直接传送到一个 32 位寄存器中。第一种实现方案是通过将地址 A 的高 16 位和低 16 位分别作为两条指令的立即数，将它们用或操作合并到一个 32 位寄存器。这样，第三条取数指令 lw 的偏移量就是 0。第二种方案中取数指令 lw 的偏移量是 A 的低位部分 \texttt{A\_lower}，由于取数指令 lw 在计算内存单元地址时对偏移量采用的是符号扩展，所以要使得高 16 位最终的结果为 \texttt{A\_upper}，必须对 \texttt{A\_upper} 进行以下调整：若 \texttt{A\_lower} 的最高位（看成是低 16 位数的符号位）是 0，则 \texttt{A\_upper\_adjusted}=\texttt{A\_upper}，这样，\texttt{A\_lower} 符号扩展后高 16 位为全 0，和高 16 位 \texttt{A\_upper} 相加后，高 16 位还是 \texttt{A\_upper}；若 \texttt{A\_lower} 的最高位是 1，则 \texttt{A\_lower} 符号扩展后高 16 位为全 1，此时，\texttt{A\_upper\_adjusted} 应满足：\(\mathrm{FFFFH}+\text{\texttt{A\_upper\_adjusted}}=\text{\texttt{A\_upper}}\)。而因为 \(\mathrm{FFFFH}+\text{\texttt{A\_upper}}+1=\text{\texttt{A\_upper}}\)（最高位向前面的进位被丢弃），所以，\(\text{\texttt{A\_upper\_adjusted}}=\text{\texttt{A\_upper}}+1\)。
+\end{bookanalysisfull}
+\end{bookexercise}

@@ -1,0 +1,56 @@
+% Physical 260, printed 252.
+\bookchoices[mode=four]{0\%}{5\%}{1.5\%}{15\%}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ44]
+周期挪用方式常用于\bookblank 方式的输入输出控制中。
+\bookchoices[mode=four]{DMA}{中断}{程序查询}{通道}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ45]
+采用周期挪用方式进行数据传送时，每传送一个数据要占用一个\bookblank 的时间。
+\bookchoices[mode=four]{指令周期}{机器周期}{时钟周期}{存储周期}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ46]
+DMA 方式的数据交换不是由 CPU 执行一段程序来完成，而是在\bookblank 之间建立一条逻辑上的直接数据通路，由 DMA 控制器来实现的。
+\bookchoices[mode=four]{CPU 与主存}{外设与主存}{外设与 CPU}{外设与外设}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ47]
+启动一次 DMA 传送，外设和主机之间将完成一个\bookblank 的数据传送。
+\bookchoices[mode=four]{字节}{字}{总线宽度}{数据块}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ48]
+以下是有关 DMA 方式的叙述：
+\begin{booksteps}
+\bookstep{orgCh08Q48StepA} DMA 控制器向 CPU 请求的是总线使用权。
+\bookstep{orgCh08Q48StepB} DMA 方式可用于键盘和鼠标器的数据输入。
+\bookstep{orgCh08Q48StepC} DMA 方式下整个 I/O 过程完全不需要 CPU 介入。
+\bookstep{orgCh08Q48StepD} DMA 方式需要用中断处理进行辅助操作。
+\end{booksteps}
+以上叙述中，错误的是\bookblank。
+\bookchoices[mode=four]
+{\bookitemref{orgCh08Q48StepA}和\bookitemref{orgCh08Q48StepB}}
+{\bookitemref{orgCh08Q48StepB}和\bookitemref{orgCh08Q48StepC}}
+{\bookitemref{orgCh08Q48StepB}和\bookitemref{orgCh08Q48StepD}}
+{\bookitemref{orgCh08Q48StepC}和\bookitemref{orgCh08Q48StepD}}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ49]
+以下关于 DMA 控制器和 CPU 关系的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{DMA 控制器和 CPU 都可以作为总线的主控设备}{DMA 控制器和 CPU 都要使用总线时，CPU 优先级更高}{CPU 可通过执行 I/O 指令来访问 DMA 控制器中的 I/O 端口}{CPU 可通过执行 I/O 指令来启动进行 DMA 传送的设备}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ50]
+以下关于 I/O 子系统的描述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{I/O 子系统包含 I/O 软件和 I/O 硬件两大部分}{I/O 软件包含用户空间 I/O 软件部分和内核空间 I/O 软件部分}{内核空间 I/O 软件包含设备无关软件、设备驱动程序和中断服务程序}{直接控制 I/O 硬件的是设备驱动程序，而不是中断服务程序}
+\end{bookexercise}
+\begin{bookanswerkey}
+\bookanswercell{orgCh08ChoiceQ01}{A}&\bookanswercell{orgCh08ChoiceQ02}{D}&\bookanswercell{orgCh08ChoiceQ03}{D}&\bookanswercell{orgCh08ChoiceQ04}{A}&\bookanswercell{orgCh08ChoiceQ05}{D}&\bookanswercell{orgCh08ChoiceQ06}{D}&\bookanswercell{orgCh08ChoiceQ07}{A}&\bookanswercell{orgCh08ChoiceQ08}{D}&\bookanswercell{orgCh08ChoiceQ09}{A}&\bookanswercell{orgCh08ChoiceQ10}{D}\\
+\bookanswercell{orgCh08ChoiceQ11}{C}&\bookanswercell{orgCh08ChoiceQ12}{A}&\bookanswercell{orgCh08ChoiceQ13}{C}&\bookanswercell{orgCh08ChoiceQ14}{A}&\bookanswercell{orgCh08ChoiceQ15}{B}&\bookanswercell{orgCh08ChoiceQ16}{D}&\bookanswercell{orgCh08ChoiceQ17}{D}&\bookanswercell{orgCh08ChoiceQ18}{A}&\bookanswercell{orgCh08ChoiceQ19}{D}&\bookanswercell{orgCh08ChoiceQ20}{B}\\
+\bookanswercell{orgCh08ChoiceQ21}{D}&\bookanswercell{orgCh08ChoiceQ22}{D}&\bookanswercell{orgCh08ChoiceQ23}{D}&\bookanswercell{orgCh08ChoiceQ24}{A}&\bookanswercell{orgCh08ChoiceQ25}{D}&\bookanswercell{orgCh08ChoiceQ26}{D}&\bookanswercell{orgCh08ChoiceQ27}{A}&\bookanswercell{orgCh08ChoiceQ28}{C}&\bookanswercell{orgCh08ChoiceQ29}{B}&\bookanswercell{orgCh08ChoiceQ30}{C}\\
+\bookanswercell{orgCh08ChoiceQ31}{D}&\bookanswercell{orgCh08ChoiceQ32}{A}&\bookanswercell{orgCh08ChoiceQ33}{B}&\bookanswercell{orgCh08ChoiceQ34}{D}&\bookanswercell{orgCh08ChoiceQ35}{A}&\bookanswercell{orgCh08ChoiceQ36}{A}&\bookanswercell{orgCh08ChoiceQ37}{A}&\bookanswercell{orgCh08ChoiceQ38}{C}&\bookanswercell{orgCh08ChoiceQ39}{A}&\bookanswercell{orgCh08ChoiceQ40}{C}\\
+\bookanswercell{orgCh08ChoiceQ41}{A}&\bookanswercell{orgCh08ChoiceQ42}{D}&\bookanswercell{orgCh08ChoiceQ43}{B}&\bookanswercell{orgCh08ChoiceQ44}{A}&\bookanswercell{orgCh08ChoiceQ45}{D}&\bookanswercell{orgCh08ChoiceQ46}{B}&\bookanswercell{orgCh08ChoiceQ47}{D}&\bookanswercell{orgCh08ChoiceQ48}{B}&\bookanswercell{orgCh08ChoiceQ49}{B}&\bookanswercell{orgCh08ChoiceQ50}{D}
+\end{bookanswerkey}
+\begin{bookselectedanalysis}
+\begin{bookanswerfor}{orgCh08ChoiceQ01}
+从系统 A 的能力来看，它每秒能够处理的事务数为 \(50000\,000/(10000\times5)=1000\)。但是，因为系统 A 每秒最多发出 1000 次 I/O 操作，因而每秒所包含的事务数最多仅有 \(1000/5=200\) 个。因此，答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh08ChoiceQ06}
+采用中断方式进行打印控制时，通常将打印机作为字符型设备（例如针式打印机）使用。对于这类打印机的控制过程通常是，CPU 先将需打印的字符编码送到打印控制接口%
+% Printed p253 continues answer 6.

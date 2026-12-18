@@ -1,0 +1,38 @@
+% Physical 266, printed 258.
+\noindent 以，每个数据块的“读出—处理—写回”操作时间都是相同的，其整个时间为 \(16.27\times2+0.04=32.58\mathrm{ms}\)。所以每秒可以完成这样的数据块操作次数是 \(1000/32.58\approx30\) 次。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ4]
+假定有两个用来存储 10TB 数据的 RAID 系统。系统 A 使用 RAID 1 技术，系统 B 使用 RAID 5 技术。
+\begin{booklabparts}
+\item 系统 A 比系统 B 需要多用多少存储容量？
+\item 假定某个应用需要向磁盘写入一块数据，若磁盘读或写一块数据的时间为 30ms，则最坏情况下，在系统 A 和系统 B 上写入一块数据分别需要多长时间？
+\item 哪个系统更可靠？为什么？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 系统 A 使用 RAID 1 技术，采用磁盘镜像方式存储，所以，所用磁盘容量为 \(10+10=20\mathrm{TB}\)。系统 B 使用 RAID 5 技术，采用一个奇偶校验盘，假设使用 5 个磁盘阵列，那么 10TB 的数据需要 2.5TB 来存放冗余的奇偶校验数据，所以系统 A 比系统 B 多用 7.5TB 存储容量。
+
+\item 系统 A 的写入速度取决于两个磁盘中速度慢的那个，因为所有盘写一块数据的时间都是 30ms，故系统 A 写入一块数据的时间是 30ms。对于系统 B，最坏的情况下，写一块数据的时间为 2 次读和 2 次写，即所用时间为 \(4\times30=120\mathrm{ms}\)。
+
+\item 系统 A 更可靠，因为系统对整个磁盘都进行了备份，所以即使所有的数据都损坏了也可以恢复。而系统 B 只是记录了部分冗余信息，如果两个磁盘的相同位都损坏了就恢复不出来了。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ5]
+假定在一个使用 RAID 5 的系统中，采用先更新数据块、再更新校验块的信息更新方式。如果在更新数据块和更新校验块的操作之间发生了掉电现象，那么会出现什么问题？采用什么样的信息更新方式可避免这个问题？
+\begin{bookanalysisfull}[tight]
+对于 RAID 5 来说，如果在写完数据块但未写入校验块时发生断电，则写入的数据和对应的校验信息不匹配，无法正确恢复数据。这种情况可以避免，因为 RAID 5 是大数据块交叉方式，每个盘独立进行操作，所以，只要同时写数据块所在盘和校验块所在盘即可。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ6]
+{\emergencystretch=2em 假设一个 32 位的处理器连接了一个 32 位宽的处理器总线，总线的时钟频率为 400MHz，支持多种总线事务类型。其中，最短的总线事务类型是存储器读事务，需要 4 个时钟周期完成，第 1 个时钟周期送地址和读命令，第 4 个时钟周期取数；最长的总线事务类型是突发传送 8 次数据，需要 11 个时钟周期完成，第 1 个时钟周期送地址和读命令，第 4 个时钟周期开始连续传送 8 个数据，每个时钟周期传送一次。请回答下列问题：\par}
+\begin{booklabparts}
+\item 该总线是同步总线还是异步总线？为什么？
+\item 该总线的最大数据传输率为多少？
+\item 若处理器一直持续发起最短总线事务类型，则此时总线的数据传输率是多少？
+\item 若处理器一直持续发起最长总线事务类型，则此时总线的数据传输率是多少？
+\item 若将处理器总线的总线宽度扩展为 64 位，则该总线的最大数据传输率提高到多少？
+\item 若将处理器总线的总线时钟频率提高到 800MHz，则该总线的最大数据传输率提高到多少？
+\end{booklabparts}
+% p259 continues with (7).

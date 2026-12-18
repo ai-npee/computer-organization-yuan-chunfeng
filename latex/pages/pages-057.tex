@@ -1,0 +1,25 @@
+尾数可能会在舍入时向前面一位进 1。例如，
+\[
+\begin{aligned}
+ 1.00\cdots01\times2^1+1.10\cdots00\times2^{-23}
+ &=1.00\cdots01\times2^1+0.00\cdots00\mathbf{11}\times2^1\\
+ &=1.00\cdots01\mathbf{11}\times2^1\text{。}
+\end{aligned}
+\]
+其中，加粗的两位为保留的附加位，最终需要根据这两位进行舍入，显然，舍入后的结果为 \(1.00\cdots10\times2^1\)，并不等于阶大的那个数。若 \(\lvert\Delta E\rvert\) 等于 25，则保留的附加位中，最左边第 1 位一定是 0，采用就近舍入时，这些附加位完全被丢弃。因此，\(\lvert\Delta E\rvert\) 大于等于 25 时，可以使运算结果直接取阶大的那个数。
+\end{bookanswerfor}
+\end{bookanswercommentary}
+\end{bookselectsection}
+\begin{bookselectsection}{分析应用题}
+\begin{bookexercise}[org_ch03_comp01]
+考虑下列 C 语言程序代码：
+\begin{bookcsource}
+int i=65535;
+short si=(short)i;
+int j=si;
+\end{bookcsource}
+假定上述程序段在某 32 位机器上执行，\(\mathrm{sizeof}(\mathrm{int})=4\)，则变量 i、si 和 j 的值分别是多少？为什么？
+\begin{bookanalysisfull}
+在一台 32 位机器上执行上述代码段时，i 为 32 位补码表示的定点整数，第 2 行要求强行将一个 32 位带符号数截断为 16 位带符号整数，65535 的 32 位补码表示为 0000 FFFFH，截断为 16 位后变成 FFFFH，它是 \(-1\) 的 16 位补码表示，因此 si 的值是 \(-1\)。再将该 16 位带符号整数扩展为 32 位时，就变成了 FFFF FFFFH，它是 \(-1\) 的 32 位补码表示，因此 j 的值也为 \(-1\)。也就是说，i 的值原来为 65535，经过截断、再扩展后，其值变成了 \(-1\)。
+\end{bookanalysisfull}
+\end{bookexercise}

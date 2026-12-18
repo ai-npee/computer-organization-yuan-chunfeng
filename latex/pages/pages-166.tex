@@ -1,0 +1,68 @@
+% PDF physical 174; printed 166.
+\item 任何时候各个流水段的功能部件都不可能执行空（nop）操作
+\end{bookstreamchoices}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ02]
+以下关于流水段寄存器的叙述中，正确的是\bookblank。
+\bookchoices[mode=vertical]
+{指令译码得到的控制信号需通过流水段寄存器传递到下一个流水段}
+{每个流水段之间的流水段寄存器位数一定相同}
+{每个流水段之间的流水段寄存器存放的信息一定相同}
+{用户程序可以通过指令指定访问哪个流水段寄存器}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ03]
+以下关于指令流水线和指令执行效率关系的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{加倍增加流水段个数不能成倍提高指令执行效率}
+{为了提高指令吞吐率，流水段个数可以无限制地增多}
+{加深流水线深度，可以提高处理器的时钟频率}
+{随着流水段个数的增加，流水段之间缓存开销的比例增大}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ04]
+以下有关流水线数据通路的描述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{每个流水段由执行指令子功能的功能部件和流水段寄存器组成}
+{控制信号仅作用在功能部件上，时钟信号仅作用在流水段寄存器上}
+{在没有阻塞的情况下，PC 的值在每个时钟周期都会改变}
+{取指令阶段和指令译码阶段不需要控制信号的控制}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ05]
+某计算机的指令流水线由 4 个功能段组成，指令流经各功能段的时间（忽略各功能段之间流水段寄存器的缓存时间）分别为 90ns、80ns、70ns 和 60ns，则该计算机的 CPU 时钟周期至少是\bookblank。
+\bookchoices[mode=four]{90ns}{80ns}{70ns}{60ns}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ06]
+假定执行最复杂的指令需要完成 6 个子功能，分别由对应的功能部件 A～F 来完成，每个功能部件所花的时间分别为 80ps、40ps、50ps、70ps、20ps、30ps，流水段寄存器延时为 20ps，现把最后两个功能部件 E 和 F 合并，以产生一个 5 段流水线。该 5 段流水线的时钟周期至少是\bookblank ps。
+\bookchoices[mode=four]{70}{80}{90}{100}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ07]
+以下有关流水段的功能部件的描述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{所有功能部件都是用组合逻辑实现的}
+{同一个功能部件可以在不同的流水段中被使用}
+{每个功能部件在每条指令中都只被使用一次}
+{寄存器写口只能在指令结束时的“写回”阶段被使用}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ08]
+以下给定的情况中，不会引起指令流水线阻塞的是\bookblank。
+\bookchoices[mode=two]{访存冲突}{指令数据相关}{执行空操作指令}{cache 缺失}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ09]
+以下给定的情况中，不会引起指令流水线阻塞的是\bookblank。
+\bookchoices[mode=two]{数据旁路（转发）}{TLB 缺失}{条件转移}{外部中断}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ10]
+以下是关于结构冒险的叙述：
+\begin{booksteps}
+\bookstep{orgCh06Q10StepA} 结构冒险是指同时有多条指令使用同一个资源
+\bookstep{orgCh06Q10StepB} 避免结构冒险的基本做法是使每个指令在相同流水段中使用相同的部件
+\end{booksteps}
+% Next two statements and options on the following printed page.

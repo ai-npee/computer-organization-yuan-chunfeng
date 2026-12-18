@@ -1,0 +1,49 @@
+% Original physical page 145: Fig. 5.9 single-bus data path.
+\begin{tikzpicture}[x=.178mm,y=-.178mm,
+ edge/.style={draw=black!80,line width=.40pt},
+ route/.style={edge,>=latex},
+ reg/.style={edge,minimum width=20mm,minimum height=5.45mm,inner sep=.45mm},
+ every node/.style={font=\fontsize{8.3pt}{9.4pt}\selectfont}]
+% Main two-ended bus; signal crossings meet the outer vertical lines.
+\draw[edge] (492,965)--(483,974)--(488,974)--(488,1258)--(483,1258)--(492,1267)
+ --(501,1258)--(496,1258)--(496,974)--(501,974)--cycle;
+\node[reg] (decoder) at (390,995) {指令译码器};
+\node[reg] (ir) at (390,1057) {IR};
+\node[reg] (pc) at (390,1101) {PC};
+\node[reg] (mar) at (390,1145) {MAR};
+\node[reg] (mdr) at (390,1191) {MDR};
+\draw[route,->] (decoder.east)--(488,995);
+\draw[route,->] (ir.north)--(decoder.south);
+\draw[route,->] (488,1057)--(ir.east);
+\draw[route,<->] (pc.east)--(488,1101);
+\draw[route,<->] (mar.east)--(488,1145);
+\draw[route,<->] (mdr.east)--(488,1191);
+\node[reg] (r0) at (595,994) {R0};
+\node[reg] (rn) at (595,1054) {\(\mathrm R(n-1)\)};
+\node at (594,1024) {\(\vdots\)};
+\draw[route,<->] (496,994)--(r0.west);
+\draw[route,<->] (496,1054)--(rn.west);
+\node[reg] (y) at (595,1115) {Y};
+\node[reg] (z) at (595,1242) {Z};
+\draw[route,->] (496,1115)--(y.west);
+\draw[route,->] (z.west)--(496,1242);
+\draw[edge] (552,1170)--(584,1170)--(593,1181)--(602,1170)--(634,1170)--(617,1204)--(571,1204)--cycle;
+\node at (593,1193) {ALU};
+\draw[route,->] (496,1146)--(567,1146)--(567,1170);
+\draw[route,->] (y.south)--(595,1146)--(621,1146)--(621,1170);
+\draw[route,->] (593,1205)--(z.north);
+\draw[route,->] (662,1174)--(632,1174);
+\draw[route,->] (659,1187)--(626,1187);
+\draw[route,->] (648,1201)--(619,1201);
+\node[anchor=west,inner sep=.1mm] at (665,1171) {加};
+\node[anchor=west,inner sep=.1mm] at (661,1190) {减};
+\node[anchor=west,inner sep=.1mm] at (652,1207) {\(1\!\to\! C_0\)};
+\draw[edge,decorate,decoration={brace,amplitude=1.3mm}] (699,1157)--(699,1211);
+\node[anchor=west,inner sep=.1mm] at (710,1185) {ALU控制};
+\draw[route,->] (mar.west)--(298,1145);
+\draw[route,<->] (mdr.west)--(298,1191);
+\node[anchor=east,inner sep=.1mm] at (297,1145) {地址线};
+\node[anchor=east,inner sep=.1mm] at (297,1191) {数据线};
+\draw[edge,decorate,decoration={brace,amplitude=1.3mm}] (241,1196)--(241,1139);
+\node[anchor=east,inner sep=.1mm] at (229,1170) {存储器总线};
+\end{tikzpicture}

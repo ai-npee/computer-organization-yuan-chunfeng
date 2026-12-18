@@ -1,0 +1,38 @@
+% Numbered C source continues p.102's single listing.
+\begin{bookanalysisfull}
+程序由两个过程组成，全局变量 sum 分配在 \texttt{\$s0}，在过程调用时，全局变量无须入栈保存。
+
+为了尽量减少指令条数，并减少访存次数。在每个过程的过程体中总是先使用临时寄存器 \texttt{\$t0}\(\sim\)\texttt{\$t9}，临时寄存器不够或者某个值在调用过程返回后还需要用，就使用保存寄存器 \texttt{\$s0}\(\sim\)\texttt{\$s7}。
+
+MIPS 指令系统中没有寄存器传送指令，为了提高汇编表示的可读性，引入一条伪指令 move 来表示寄存器传送，汇编器将其转换为具有相同功能的机器指令。伪指令“\texttt{move \$t0, \$s0}”对应的机器指令为“\texttt{add \$t0, \$zero, \$s0}”。
+\begin{booksubparts}
+\item 过程 \texttt{sum\_array}：过程中使用的 array 数组是入口参数，而不是局部变量，无须在该过程的栈帧中给它分配空间，array 数组的首地址作为入口参数被传递给过程 \texttt{sum\_array}（假定在 \texttt{\$a0} 中）。此外，还有另一个入口参数为 num（假定在 \texttt{\$a1} 中），最后有一个返回参数 sum。因为该过程中又调用了 compare 过程，因此它不是叶子过程。所以，其栈帧中除了保留所用的保存寄存器外，还必须保留返回地址 \texttt{\$ra}，以免在调用过程 compare 时被覆盖。是否保存 \texttt{\$fp} 要看具体情况，如果确保后面一直都用不到 \texttt{\$fp}，则可以不保存它，但编译器往往无法预测这种情况，所以通常采用统一的做法，即总是保存 \texttt{\$fp} 的值。因而，该过程的栈帧中要保存的信息有返回地址 \texttt{\$ra} 和帧指针 \texttt{\$fp}，其栈帧空间大小至少为 \(4\times2=8\mathrm B\)。
+
+汇编表示如下：
+\begin{bookisaannotated}
+           move $s0, $zero            #sum=0
+sum_array: addi $sp, $sp, -8          #generate stack frame
+           sw   $ra, 4($sp)           #save $ra on stack
+           sw   $fp, 0($sp)           #save $fp on stack
+           addi $fp, $sp, 4           #set $fp
+           move $t2, $a0              #base address of array
+           move $t0, $a1              #$t0=num
+           move $t3, $zero            #i=0
+loop:      slt  $t1, $t3, $t0         #if(i<num)$t1=1else $t1=0
+           beq  $t1, $zero, exit1     #if($t1=0)jump to exit1
+           move $a0, $t0              #$a0=num
+           move $a1, $t3              #$a1=i
+           addi $a1, $a1, 1           #$a1=i+1
+           jal  compare              #call compare
+           beq  $v0, $zero, else      #if($v0=0)jump to else
+           sll  $t1, $t3, 2           #i=i×4
+           add  $t1, $t2, $t1         #$t1=array[i]
+           lw   $t4, 0($t1)           #load array[i]
+           add  $s0, $s0, $t4         #sum+=array[i]
+else:      addi $t3, $t3, 1           #i=i+1
+           j    loop
+exit1:     lw   $ra, 4($sp)           #restore $ra
+           lw   $fp, 0($sp)           #restore $fp
+           addi $sp, $sp, 8           #free stack frame
+           jr   $ra                   #return to caller
+\end{bookisaannotated}

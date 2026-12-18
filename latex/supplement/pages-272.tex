@@ -1,0 +1,43 @@
+% Physical 280, printed 272.
+\noindent 加快，使得 CPU 频繁进行 DMA 预处理和后处理，因而 CPU 的开销从 0.01\% 上升到了 1\%。
+\item 对于字符型设备，在定时查询方式下，其数据传送过程如\bookfigref{orgCh08CharTimedPolling}所示。CPU 可以每隔 0.02ms 查询一次，这样总是在第一次查询时就发现就绪，马上启动设备进行下一个字节的传送，并读取和处理当前字节。因此，CPU 传送 1000B 所用时间至少为 \(1000\times(1000+60)\times1=1060000\mathrm{ns}=1060\,\mu\mathrm{s}=1.06\mathrm{ms}\)，而设备传输 1000B 所用时间为 \(0.02\times1000=20\mathrm{ms}\)，因此占用 CPU 时间的百分比至少为 \(1.06/20=5.3\%\)。
+\begin{booklabfigure}{字符型设备定时查询方式下的 I/O 过程}{orgCh08CharTimedPolling}
+\begin{tikzpicture}[x=.185mm,y=-.185mm,font=\small,line width=.4pt]
+\draw (0,0)--(651,0);\draw[densely dashed] (651,0)--(697,0);
+\foreach \x in {0,105,332,374,466}{\draw (\x,-10)--(\x,11);}
+\foreach \x/\c in {51/1000,210/执行其他用户程序,350/60,415/1000,558/执行其他用户程序}{\node[anchor=north,inner sep=0pt] at (\x,5) {\c};}
+\foreach \a/\m/\b in {10/186/365,381/543/651}{\draw[rounded corners=.7pt] (\a,27)--(\a,31)--(\m-5,31)--(\m,36)--(\m+5,31)--(\b,31);\node[anchor=north,inner sep=0pt] at (\m,41) {20000};}
+\draw[densely dashed] (651,31)--(697,31);
+\foreach \x in {0,374}{\draw[->] (\x,59)--(\x,17);\node[anchor=north,inner sep=0pt] at (\x,65) {就绪，启动外设};}
+\end{tikzpicture}
+\end{booklabfigure}
+在独占查询方式下，其数据传送过程如\bookfigref{orgCh08CharExclusivePolling}所示。第一个字节传送在第 334 次读取状态查询时检测到就绪，随后启动外设；在外设工作的同时，查询程序用 1000 个时钟周期进行相应的处理，然后周而复始地进行查询，因为 \((20000-1000)/60=316.7\)，所以，对于后面的 999B，每当进行到第 317 次状态查询时发现就绪；对于最后一个字节，外设就绪后 CPU 还需要 1000 个时钟对其进行处理。因此，在 1000B 的读取过程中，CPU 用在该设备的 I/O 操作上的时间为 \((334\times60+999\times(1000+60\times317)+1000)\times1=2002102\mathrm{ns}=20.02102\mathrm{ms}\)。这种情况下，该设备的 I/O 操作占用 CPU 的时间为 100\%。
+\begin{booklabfigure}{字符型设备独占查询方式下的 I/O 过程}{orgCh08CharExclusivePolling}
+\begin{tikzpicture}[x=.185mm,y=-.185mm,font=\small,line width=.4pt]
+\draw[densely dashed] (-39,0)--(0,0) (640,0)--(690,0);\draw (0,0)--(640,0);
+\foreach \x in {0,100,139,178,318,354,390,477,517,555}{\draw (\x,-10)--(\x,11);}
+\foreach \x/\c in {53/1000,119/60,158/60,336/60,373/60,435/1000,496/60,535/60}{\node[anchor=north,inner sep=0pt] at (\x,5) {\c};}
+\draw[rounded corners=.7pt] (103,20)--(103,25)--(238,25)--(244,30)--(250,25)--(384,25)--(384,20);
+\node[anchor=north,inner sep=0pt] at (245,38) {周而复始进行状态查询};
+\draw[rounded corners=.7pt] (9,58)--(9,63)--(183,63)--(189,68)--(195,63)--(364,63)--(364,58) (398,58)--(398,63)--(550,63)--(556,68)--(562,63)--(641,63);
+\draw[densely dashed] (641,63)--(690,63);
+\node[anchor=north,inner sep=0pt] at (187,72) {20000};
+\draw[->] (0,31)--(0,17) (390,31)--(390,17) (375,103)--(375,82) (390,103)--(390,82);
+\draw (0,49)--(0,76) (375,49)--(375,76) (390,49)--(390,76);
+\node[anchor=north,inner sep=0pt] at (0,38) {就绪};\node[anchor=north,inner sep=0pt] at (390,38) {就绪};
+\node[anchor=north west,inner sep=0pt] at (-15,81) {启动外设};
+\node[anchor=north east,inner sep=0pt] at (386,108) {完成};\node[anchor=north west,inner sep=0pt] at (395,108) {启动外设};
+\end{tikzpicture}
+\end{booklabfigure}
+在中断方式下，其数据传送过程如\bookfigref{orgCh08CharInterruptTiming}所示。CPU 传送 1000B 所用时间为 1.202ms。因为中断响应需 2 个时钟周期，并且中断服务程序执行了 20 条指令后开始启动外设，所以外设每次中断请求的时间间隔为 \((2+20\times5)\times1+20000=20102\mathrm{ns}\)，传送 1000B 所用时间为 \(1000\times20102=20102000\mathrm{ns}=20.102\mathrm{ms}\)。因此，中断方式下 CPU 占用时间的百分比约为 \(1.202/20.102=5.98\%\)。
+\begin{booklabfigure}{字符型设备中断方式下的 I/O 过程}{orgCh08CharInterruptTiming}
+\begin{tikzpicture}[x=.185mm,y=-.185mm,font=\small,line width=.4pt]
+\draw (0,0)--(649,0);\draw[densely dashed] (649,0)--(696,0);
+\foreach \x in {0,20,104,373,389,476}{\draw (\x,-10)--(\x,11);}
+\foreach \x/\c in {10/2,61/1200,223/执行其他用户程序,381/2,433/1200,589/执行其他用户程序}{\node[anchor=north,inner sep=0pt] at (\x,5) {\c};}
+\foreach \a/\m/\b in {55/214/367,432/564/649}{\draw[rounded corners=.7pt] (\a,31)--(\a,36)--(\m-5,36)--(\m,41)--(\m+5,36)--(\b,36);\node[anchor=north,inner sep=0pt] at (\m,46) {20000};}
+\draw[densely dashed] (649,36)--(696,36);
+\foreach \x in {0,49,373,425}{\draw[->] (\x,67)--(\x,25);}
+\foreach \x in {31,406}{\node[anchor=north,inner sep=0pt] at (\x,74) {中断请求\quad 启动外设};}
+\end{tikzpicture}
+\end{booklabfigure}

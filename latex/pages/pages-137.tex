@@ -1,0 +1,38 @@
+% Original physical page 145, printed 137: table from p136 continues.
+\begin{bookregistercontinuation}{orgCh05TableExec}
+\begin{bookgrid}{C{.265}|L{.332}|L{.396}}
+\bookgridhead
+时钟 & \multicolumn{1}{c|}{功\quad 能} & \multicolumn{1}{c}{有效控制信号}\\ \hline
+C7 & \bookregtransfer{AC}{\mathrm A+(\mathrm{MDR})} & MDRout, Add\\ \hline
+C8 & \bookregtransfer{MDR}{(\mathrm{AC})} & ACout, MDRin\\ \hline
+C9 & \(\mathrm{M}(\mathrm{MAR})\gets\mathrm{MDR}\) & MemW\\
+\bookgridfoot
+\end{bookgrid}
+\end{bookregistercontinuation}
+从\booktabref{orgCh05TableExec}可以看出，在 C6 节拍中同时进行了存储器读和寄存器之间传送，这样，该指令的执行阶段共有 5 个节拍。当然，也可将存储器读和寄存器之间传送操作安排在不同的节拍内进行，这样得到\booktabref{orgCh05TableExecAlt}。此时，执行阶段共有 6 个节拍。
+
+\begin{bookregistertable}{题 \bookquestionref{orgCh05CompQ2} 中指令执行阶段的控制信号}{orgCh05TableExecAlt}
+\begin{bookgrid}{C{.265}|L{.332}|L{.396}}
+\bookgridhead
+时钟 & \multicolumn{1}{c|}{功\quad 能} & \multicolumn{1}{c}{有效控制信号}\\ \hline
+C5 & \bookregtransfer{MAR}{(\mathrm{R1})} & R1out, MARin\\ \hline
+C6 & \bookregtransfer{MDR}{\mathrm M(\mathrm{MAR})} & MemR\\ \hline
+C7 & \bookregtransfer{A}{(\mathrm{MDR})} & MDRout, Ain\\ \hline
+C8 & \bookregtransfer{AC}{\mathrm A+(\mathrm{R0})} & R0out, Add\\ \hline
+C9 & \bookregtransfer{MDR}{(\mathrm{AC})} & ACout, MDRin\\ \hline
+C10 & \(\mathrm{M}(\mathrm{MAR})\gets\mathrm{MDR}\) & MemW\\
+\bookgridfoot
+\end{bookgrid}
+\end{bookregistertable}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ3]
+假定在如\bookfigref{orgCh05FigureSingleBus}所示的单总线数据通路中，总线传输延迟和 ALU 运算时间分别是 20ps 和 200ps，寄存器建立时间为 10ps，寄存器保持时间为 5ps，寄存器的锁存延迟（Clk-to-Q time）为 4ps，控制信号的生成延迟（Clk-to-signal time）为 7ps，三态门接通时间为 3ps，则从当前时钟到达开始算起，完成以下操作的最短时间是多少？各需要几个时钟周期？
+\begin{booksubparts}
+\item 将数据从一个寄存器传送到另一个寄存器。
+\item 将程序计数器 PC 加 1。
+\end{booksubparts}
+\begin{bookcircuitfigure}{单总线数据通路}{orgCh05FigureSingleBus}
+\input{assets/fig-ch05-single-bus}
+\end{bookcircuitfigure}
+% Analysis starts on printed page 138.

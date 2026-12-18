@@ -1,0 +1,33 @@
+% PDF physical 229; printed 221. Q21 and Q22 finish; Q23 begins.
+\noindent 程序所需时间为 \((N\times2.0+0.4N)\times420=1008N\)（单位为 ps）。
+
+对于处理器 3，额外开销为 \(N\times(2\%+3\%\times50\%)\times(4+6)=0.35N\) 个时钟周期，执行程序所需时间为 \((N\times2.0+0.35N)\times450=1057.5N\)（单位为 ps）。
+
+由此可见，处理器 1 的 cache 缺失引起的额外开销最大，处理器 2 的执行速度最快。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ22]
+假定某处理器带有一个数据区容量为 256B 的 cache，主存块大小为 32B。以下 C 语言程序段运行在该处理器上，sizeof(int)\(=4\)，编译器将变量 i,j,c,s 都分配在通用寄存器中，因此，只要考虑数组元素的访存情况。假定数组起始地址正好在一个主存块的开始处。若 cache 采用直接映射方式，则当 \(s=64\) 和 \(s=63\) 时，缺失率分别为多少？若 cache 采用 2 路组相联映射方式，则当 \(s=64\) 和 \(s=63\) 时，缺失率又分别为多少？
+\begin{bookcachecode}
+int i, j, c, s, a[128];
+...
+for(i=0; i<10000; i++)
+    for(j=0; j<128; j=j+s)
+        c=a[j];
+\end{bookcachecode}
+\begin{bookanalysisfull}[tight]
+因为块大小为 32B，数组起始地址正好是一个主存块的开始，所以每 8 个数组元素占一个主存块；cache 共有 \(256\mathrm{B}/32\mathrm{B}=8\) 行，在 2 路组相联映射时，cache 有 4 组。以下仅考虑数组访问情况。
+\begin{booklabparts}
+\item 直接映射，\(s=64\)：访存顺序为 \texttt{a[0]}、\texttt{a[64]}；\texttt{a[0]}、\texttt{a[64]}；…，共循环 10\,000 次。因为 \texttt{a[0]} 和 \texttt{a[64]} 正好相差 256B，即相差 8 个主存块，因而除 8 同余，直接映射方式下，\texttt{a[0]} 所在主存块和 \texttt{a[64]} 所在主存块正好被映射到同一个 cache 行，因而每次都会发生冲突，其缺失率为 100\%。
+
+\item 直接映射，\(s=63\)：访存顺序为 \texttt{a[0]}、\texttt{a[63]}、\texttt{a[126]}；\texttt{a[0]}、\texttt{a[63]}、\texttt{a[126]}；…，循环 10\,000 次。因为 \texttt{a[63]} 所在主存块的第一个数组元素 \texttt{a[56]} 和 \texttt{a[126]} 所在主存块的第一个数组元素 \texttt{a[120]} 之间正好相差 256B，即相差 8 个主存块，因而除 8 同余，直接映射方式下，这两个元素正好都映射到同一个 cache 行，因此每次都会发生冲突，而 \texttt{a[0]} 不会发生冲突，故缺失率约为 67\%。
+
+\item 2 路组相联，\(s=64\)：访存顺序为 \texttt{a[0]}、\texttt{a[64]}；\texttt{a[0]}、\texttt{a[64]}；…，共循环 10\,000 次。因为 \texttt{a[0]} 和 \texttt{a[64]} 之间正好相差 256B，即相差 8 个主存块，因而除 4 同余，在 2 路组相联映射方式下，这两个元素所在主存块会映射到同一个组，可放在同一组的不同 cache 行中，所以不会发生冲突，总缺失次数仅为 2 次，缺失率近似为 0。
+
+\item 2 路组相联，\(s=63\)：访存顺序为 \texttt{a[0]}、\texttt{a[63]}、\texttt{a[126]}；\texttt{a[0]}、\texttt{a[63]}、\texttt{a[126]}；…，共循环 10\,000 次。因为 \texttt{a[63]} 所在主存块的第一个数组元素 \texttt{a[56]} 和 \texttt{a[126]} 所在主存块的第一个数组元素 \texttt{a[120]} 之间正好相差 256B，即相差 8 个主存块，因而除 4 同余，这两个元素所在主存块被映射到同一个组，可放在同一组的不同 cache 行中，而 \texttt{a[0]} 不会发生冲突，所以总缺失次数仅为 3 次，缺失率近似为 0。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ23]
+假定一个分页虚拟存储系统的虚拟地址为 40 位，物理地址为 36 位，页大小为 16KB，按字节编址。若页表中有有效位、存储保护位、修改位、使用位，共占 4 位，磁盘地址不在页表中，则该存储系统中每个进程的页表大小为多少？如果按计算出来的实际大小构%
+% Q23 continues at p222.

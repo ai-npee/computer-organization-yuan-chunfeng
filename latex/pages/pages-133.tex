@@ -1,0 +1,38 @@
+% Printed p.133; original PDF physical p.141
+\newpage
+\begin{bookcpuchoicefragment}{4}
+\item 相对于水平型微指令，一条垂直型微指令中包含的微命令更多
+\end{bookcpuchoicefragment}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ20]
+下列有关指令和微指令之间关系的描述中，正确的是\bookblank。
+\bookchoices[mode=vertical]{一条指令的功能通过执行一条微指令来实现}{一条指令的功能通过执行一个微程序来实现}{一条微指令的功能通过执行一条指令来实现}{一条微指令的功能通过执行一个微程序来实现}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ21]
+相对于微程序控制器，硬布线控制器的特点是\bookblank。
+\bookchoices[mode=vertical]{指令执行速度慢，指令功能的修改和扩展容易}{指令执行速度慢，指令功能的修改和扩展难}{指令执行速度快，指令功能的修改和扩展容易}{指令执行速度快，指令功能的修改和扩展难}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ22]
+以下有关“自陷”（trap）异常的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{“自陷”是人为预先设定的一种特定处理事件}{由“访管指令”或“自陷指令”的执行进入“自陷”}{一定是出现了某种异常情况才会发生“自陷”}{“自陷”发生后 CPU 将进入操作系统内核程序执行}
+\end{bookexercise}
+\begin{bookanswerkey}
+\bookanswercell{orgCh05ChoiceQ1}{A}&\bookanswercell{orgCh05ChoiceQ2}{D}&\bookanswercell{orgCh05ChoiceQ3}{C}&\bookanswercell{orgCh05ChoiceQ4}{B}&\bookanswercell{orgCh05ChoiceQ5}{D}&\bookanswercell{orgCh05ChoiceQ6}{C}&\bookanswercell{orgCh05ChoiceQ7}{D}&\bookanswercell{orgCh05ChoiceQ8}{B}&\bookanswercell{orgCh05ChoiceQ9}{D}&\bookanswercell{orgCh05ChoiceQ10}{B}\\
+\bookanswercell{orgCh05ChoiceQ11}{A}&\bookanswercell{orgCh05ChoiceQ12}{D}&\bookanswercell{orgCh05ChoiceQ13}{C}&\bookanswercell{orgCh05ChoiceQ14}{A}&\bookanswercell{orgCh05ChoiceQ15}{D}&\bookanswercell{orgCh05ChoiceQ16}{D}&\bookanswercell{orgCh05ChoiceQ17}{A}&\bookanswercell{orgCh05ChoiceQ18}{C}&\bookanswercell{orgCh05ChoiceQ19}{D}&\bookanswercell{orgCh05ChoiceQ20}{B}\\
+\bookanswercell{orgCh05ChoiceQ21}{D}&\bookanswercell{orgCh05ChoiceQ22}{C}
+\end{bookanswerkey}
+\par\indent\textbf{【部分题目的答案解析】}\par
+\begin{bookanswerfor}{orgCh05ChoiceQ4}
+某个寄存器对于汇编语言程序员来说是透明的，含义是指汇编语言程序员在使用汇编指令编写程序时，无法感知到这个寄存器的存在，显然，汇编程序员无须知道 MAR、MDR 和 IR 是否存在，更无须了解这些寄存器和程序是什么关系，但是，汇编程序员肯定知道指令会如何改变程序计数器 PC 的内容，可以使用转移指令来改变程序计数器的顺序增量方式，因此，PC 对汇编程序员来说不是透明的。答案是选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh05ChoiceQ8}
+每条指令执行结束后（对于循环执行的指令，在完成所有次数的循环执行后，称为指令执行结束），总是要执行新的指令，否则程序就无法完成执行。因此，每条指令执行后程序计数器 PC 的内容一定会改变。如何改变 PC 的内容呢？主要看指令是顺序执行还是跳转执行，若是顺序执行，则 PC 的值总是自动加上当前执行指令的长度，通常用“1”表示，这里的“1”是指一条指令的长度，所以，选项 B 的说法是错误的。
+
+调用指令和无条件转移指令都是无条件跳转到转移目标地址执行，调用指令的转移目标地址就是被调用过程的首地址，因此，PC 的值都要改变为转移目标地址。
+
+综上所述，答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh05ChoiceQ11}
+处理器根据自身的时钟信号来对指令的执行进行定时，但是，并不是每来一个时钟信号就开始执行一条新的指令，例如，在多周期处理器中，一条指令的执行需要分解成多个阶段进行，每个阶段在一个时钟周期内完成一个特定的功能，因此，每来一个时钟开始执行一个阶段性操作。因此，选项 A 的说法是错误的。
+
+每来一个时钟开始进行阶段性操作，因此，必须确定时钟的哪一刻算开始，通常这个开

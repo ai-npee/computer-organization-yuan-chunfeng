@@ -1,0 +1,36 @@
+% Physical 269, printed 261.
+\noindent 数据速率更低。
+
+根据（4）中对突发传送 8 个数据时数据传输率的计算可知，采用数据/地址线复用技术，能够得到更大的突发数据传输率。因为在突发传送事务中需要连续传送多个数据，此时，64 位数据线肯定比 32 位数据线传得快。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ09]
+若前端总线（FSB）的工作频率为 1333MHz（实际时钟频率为 333MHz），总线宽度为 64 位，则总线带宽为多少？若存储器总线为三通道总线，总线宽度为 64 位，内存条的型号为 DDR3-1333，则整个存储器总线的总带宽为多少？若内存条型号改为 DDR3-1066，则存储器总线的总带宽是多少？
+\begin{bookanalysisfull}[tight]
+前端总线工作频率为 1333MHz，说明总线上每秒传送 1333M 次数据，每次在总线上传送 64 位，因而总线带宽为 \(8\times1333/1000\approx10.664\,\mathrm{GB/s}\)。
+
+若内存条型号为 DDR3-1333，说明存储器总线的工作频率为 1333MHz，即每秒传送 1333M 次数据，因而每个通道的带宽为 \(8\mathrm{B}\times1333/1000\approx10.66\,\mathrm{GB/s}\)，存储器总线的总带宽为 \(3\times10.66\approx32\,\mathrm{GB/s}\)。
+
+若内存条型号为 DDR3-1066，说明存储器总线的工作频率为 1066MHz，即每秒传送 1066M 次数据，因而每个通道的带宽为 \(8\times1066/1000\approx8.5\,\mathrm{GB/s}\)，因此存储器总线的总带宽为 \(3\times8.5=25.5\,\mathrm{GB/s}\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ10]
+总线的速度通常指每秒钟传输多少次，例如，QPI 总线的速度单位为 GT/s，表示每秒传输多少个 10 亿（\(1\mathrm{G}=10^9\)）次。若 QPI 总线的时钟频率为 2.4GHz，则其速度为多少？总带宽是多少？QPI 总线的速度也称为 QPI 频率，QPI 频率为 6.4GT/s 时的总带宽是多少？
+\begin{bookanalysisfull}[tight]
+QPI 总线是一种基于包传输的串行高速点对点连接协议，有 20 条数据线，其中 16 位是有效数据，4 位用于 CRC 校验，发送方（TX）和接收方（RX）有各自的时钟信号，每个时钟周期传输两次数据，并且发送方和接收方可以同时传输，因此总带宽的计算公式是
+\[
+\text{每秒传输次数}\times\text{每次传输的有效数据}\times2
+\]
+若 QPI 的时钟频率为 2.4GHz，则速度为 4.8GT/s，表示每秒钟传输 4.8G 次数据，即 QPI 频率为 4.8GT/s。此时总带宽是 \(4.8\times2\times2=19.2\,\mathrm{GB/s}\)。QPI 频率为 6.4GT/s 时的总带宽是 \(6.4\times2\times2=25.6\,\mathrm{GB/s}\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ11]
+{\emergencystretch=1.4em PCI-Express 总线采用串行传输方式，PCI-Express\(\times n\) 表示具有 \(n\) 个通路的 PCI-Express 链路。PCI-Express 1.0 规范支持通路中每个方向的发送或接收速率为 2.5Gb/s，则 PCI-Express\(\times8\) 和 PCI-Express\(\times32\) 的总带宽分别为多少？\par}
+\begin{bookanalysisfull}[tight]
+PCI-Express 的每条通路由发送和接收数据线构成，在发送和接收两个方向上都各有两条差分信号线，可同时发送和接收数据。在发送和接收过程中，每个数据字节实际上被转换成了 10 位信息被传输。PCI-Express 1.0 规范支持通路中每个方向的发送或接收速率为 2.5Gb/s。因此，PCI-Express 1.0 总线的总带宽计算公式（单位为 GB/s）是
+\[
+\text{总带宽}=2.5\times2\times\text{通路数}/10
+\]
+在 PCI-Express 1.0 规范下，PCI-Express\(\times8\) 的总带宽为 \(2.5\times2\times8/10=4\,\mathrm{GB/s}\)。\par
+% Q11 continues p262.

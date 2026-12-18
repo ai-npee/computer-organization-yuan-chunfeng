@@ -1,0 +1,100 @@
+% PDF physical 223; printed 215. Q14 finishes, Q15 complete, Q16 begins.
+\noindent \(256\times4=1024\) 的单元处，因此，依次访问的前后数组元素都不在同一个主存块中；因为数据 cache 只有 8 行，而每次内循环要调入 \(256\times4/64\mathrm{B}=16\) 个主存块，因此，以前被装入到 cache 的主存块，当需要再次访问其中的数组元素时，已经被替换出 cache，因而不能命中。由此可知，所有访问都不命中，命中率为 0。
+
+因为程序 A 的命中率高，因此，程序 A 的执行速度比程序 B 快。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ15]
+\bookfigref{orgCh07FigureThreeClear}给出了三个函数，分析比较它们的空间局部性，并指出哪个最好，哪个最差。
+\begin{booklabfigure}{题 \bookquestionref{orgCh07CompQ15} 中的伪代码程序}{orgCh07FigureThreeClear}
+\begin{bookmemtriptych}
+\begin{bookmemtripcell}
+\begin{bookmemtripcode}
+# define N 1000
+typedef struct {
+    int vel[3];
+    int acc[3];
+} point;
+point p[N];
+void clear1(point *p, int n)
+{
+    int i, j;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j<3; j++)
+            p[i].vel[j] = 0;
+        for (j = 0; j<3; j++)
+            p[i].acc[j] = 0;
+    }
+}
+\end{bookmemtripcode}
+\end{bookmemtripcell}&
+\begin{bookmemtripcell}
+\begin{bookmemtripcode}
+# define N 1000
+typedef struct {
+    int vel[3];
+    int acc[3];
+} point;
+point p[N];
+void clear2(point *p, int n)
+{
+    int i, j;
+    for (i=0; i<n; i++) {
+        for (j=0; j<3; j++) {
+            p[i].vel[j] = 0;
+            p[i].acc[j] = 0;
+        }
+    }
+}
+\end{bookmemtripcode}
+\end{bookmemtripcell}&
+\begin{bookmemtripcell}
+\begin{bookmemtripcode}
+# define N 1000
+typedef struct {
+    int vel[3];
+    int acc[3];
+} point;
+point p[N];
+void clear3(point *p, int n)
+{
+    int i, j;
+    for (j=0; j<3; j++) {
+        for (i=0; i<n; i++)
+            p[i].vel[j] = 0;
+        for (i=0; i<n; i++)
+            p[i].acc[j] = 0;
+    }
+}
+\end{bookmemtripcode}
+\end{bookmemtripcell}
+\end{bookmemtriptych}
+\end{booklabfigure}
+\begin{bookanalysisfull}[tight]
+对于函数 clear1，其数组访问顺序与在内存的存放顺序完全一致，因此，空间局部性最好。
+
+对于函数 clear2，其数组访问顺序在每个数组元素内跳越式访问，相邻两次访问的单元最大相差 3 个 int 型变量（假定 sizeof(int)\(=4\)，则相当于 12B），因此空间局部性比 clear1 差。若主存块大小比 12B 小，则大大影响命中率。
+
+对于函数 clear3，其数组访问顺序与在内存的存放顺序不一致，相邻两次访问的单元都相差 6 个 int 型变量（假定 sizeof(int)\(=4\)，则相当于 24B）因此，空间局部性比 clear2 还差。若主存块大小比 24B 小，则大大影响命中率。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ16]
+以下是计算两个向量点积的程序段：
+\begin{bookcachecode}
+float dotproduct(float x[8], float y[8])
+{
+    float sum=0.0;
+    int i;
+    for(i=0; i<8; i++)
+        sum +=x[i] * y[i];
+    return sum;
+}
+\end{bookcachecode}
+请回答下列问题。
+\begin{booklabparts}
+\item 访问数组 x 和 y 时的时间局部性和空间局部性各如何？你能否推断出命中率的高低？
+\end{booklabparts}
+% Bookexercise continues in source p216.

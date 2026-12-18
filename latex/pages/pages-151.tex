@@ -1,0 +1,14 @@
+% PDF physical 159; printed 151.
+\begin{bookcircuitfigure}{指令执行的有限状态转换图}{orgCh05FigureBcmpStates}
+\input{assets/fig-ch05-bcmp-states}
+\end{bookcircuitfigure}
+
+\begin{bookclocksteps}
+\bookclockstep{001\qquad Next \(\mu\)addr=ROM 1 中对指令译码得到的相应入口地址}
+\bookclockstep{010\qquad Next \(\mu\)addr=ROM2 中 lw/sw 对应的入口地址}
+\bookclockstep{011\qquad Next \(\mu\mathrm{addr}=\mu\mathrm{addr}+1\)}
+\bookclockstep{100\qquad Next \(\mu\)addr=该指令分支 1 处输出的地址}
+\bookclockstep{101\qquad Next \(\mu\)addr=该指令分支 2 处输出的地址}
+\bookclockstep{110\qquad Next \(\mu\)addr=该指令分支 3 处输出的地址}
+\end{bookclocksteps}
+执行到该指令时，则调出该指令对应的微程序执行。该指令对应的微程序是从第 12 状态开始的微指令序列。其中的三个分支点分别在第 12、17 和第 24 状态，都是根据标志 ZF 控制分支的。对于第 12 状态的分支 1，若 \(\mathrm{ZF}=1\)，则 Next \(\mu\mathrm{addr}=00000\)，否则 Next%

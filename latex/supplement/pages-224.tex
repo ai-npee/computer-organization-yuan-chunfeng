@@ -1,0 +1,8 @@
+% PDF physical 232; printed 224. End of Chapter 7.
+\noindent CPU 中有专门处理 TLB 缺失的逻辑部件，能够启动一次存储器读操作，到主存读取相应的页表项内容装入 TLB；如果是软件处理 TLB，则在 CPU 检测到发生了 TLB 缺失的情况下，就发出 TLB 缺失异常，调出操作系统内核中专门的异常处理程序进行处理。
+
+对于 cache 缺失，则通常采用硬件处理方式，CPU 中必须提供 cache 缺失处理逻辑。当 CPU 检测到 cache 缺失时，由硬件自动启动存储器读操作，读取一个主存块到 cache。
+\end{bookanalysisfull}
+\end{bookexercise}
+\end{bookscopedexercises}
+\end{bookchapter}

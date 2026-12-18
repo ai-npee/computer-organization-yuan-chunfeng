@@ -1,0 +1,43 @@
+% PDF physical 168; printed 160. Pipeline term from p.159 continues.
+现代计算机一般把复杂度相近的指令用同一条流水线完成，而把复杂度相差很大的指令安排在不同的流水线中。
+\end{bookterm}
+
+\begin{bookterm}{流水线深度}{pipeline depth}
+流水段的个数称为流水线深度或流水线级数。
+\end{bookterm}
+
+\begin{bookterm}{指令吞吐量}{instruction throughput}
+单位时间内处理器执行指令的条数。采用流水线指令执行方式能提高指令的吞吐率，但不能缩短每条指令的执行时间。
+\end{bookterm}
+
+\begin{bookterm}{流水段寄存器}{pipeline register}
+每两个相邻的流水段之间需要设置一个流水段寄存器，用来存放前一个流水段中产生的并需传输到其后所有流水段的信息，包括各种数据（PC、指令、立即数、运算结果、寄存器号等）和控制信号两大类信息。每个流水段的功能不一样，所需传递的信息也不同，因此各流水段寄存器的长度也不同。
+\end{bookterm}
+
+\begin{bookterm}{流水线冒险}{hazard}
+当若干指令都已进入流水线开始执行后，如果其中某些后续指令的某些流水段任务不能按时开始执行（若执行就会发生错误），则说明流水线被破坏，这种现象称为流水线冒险。有三种流水线冒险：结构冒险、控制冒险、数据冒险。
+\end{bookterm}
+
+\begin{bookterm}{结构冒险}{structural hazard}
+在指令流水线中，同一个部件同时被不同指令所使用的现象称为结构冒险，也称为资源冲突（resource conflicts）。
+\end{bookterm}
+
+\begin{bookterm}{控制冒险}{control hazard}
+在指令流水线中，转移指令或异常等情况改变了程序执行的流程，而使得在目标地址产生前已被取到流水线中的指令无效的现象称为控制冒险，也称为分支冒险（branch hazard）、控制相关（control dependency）或顺序相关（sequential dependency）。
+\end{bookterm}
+
+\begin{bookterm}{数据冒险}{data Hazard}
+在指令流水线中，后面指令用到前面指令的结果时，前面指令的结果还没产生的现象称为数据冒险，也称为数据相关（data dependency）。
+\end{bookterm}
+
+\begin{bookterm}{流水线阻塞（pipeline stall）/气泡}{bubble}
+流水线中下一条指令不能执行时，就在硬件上加入额外的电路来使得下一条指令延迟若干周期再执行，这种方式称为流水线阻塞或流水线停顿。有时也会形象地称这种做法为在流水线中插入气泡（bubble）。
+\end{bookterm}
+
+\begin{bookterm}{空操作}{nop}
+空操作就是不做任何动作，而只是在时间上延迟一段时间。有两种情况：\yrcircled{1}为了规整流水线，在某些指令的执行过程中加入空流水段，这种空流水段中的操作称为空操作；\yrcircled{2}为了避免流水线冒险，在相关指令的前后加入 nop 指令，使得流水线停顿若干时钟，等到需要的信息得到后再继续执行后面的指令。
+\end{bookterm}
+
+\begin{bookterm}{转发}{forwarding}
+当后面指令要用到前面指令的结果数据时，前面流水段部件中得到的数据直接通过连线传送到后面流水段的部件中，而不等待前面指令的结束。这种方式称为转发或旁路，它能解决部分数据冒险。
+\end{bookterm}

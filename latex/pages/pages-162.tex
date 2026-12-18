@@ -1,0 +1,51 @@
+% PDF physical 170; printed 162.
+\noindent 当发生流水线阻塞时，可以到后面找指令来执行。动态流水线的通用模型由以下主要单元组成：指令预取和分发单元、执行单元、提交单元。这种调整指令执行顺序的方式称为动态流水线调度（dynamic pipeline scheduling）。
+\end{bookterm}
+
+\begin{bookterm}{指令预取}{instruction prefetch}
+在指令执行前，预先把指令取到 CPU 的指令缓冲器中。这样，在指令执行时，不需要再去取指令，可以很快地直接执行指令。流水线指令执行方式中通常采用指令预取方式。
+\end{bookterm}
+
+\begin{bookterm}{指令分发}{instruction dispatch}
+对指令队列中的指令进行译码，根据译码结果将指令分派到相应的执行单元。用来进行指令译码和分发的部件称为分发单元。
+\end{bookterm}
+
+\begin{bookterm}{静态多发射}{static multiple issue}
+通过编译器静态推测来辅助完成指令打包和冒险处理。通常将一个周期内发射的多个指令预先组织为一条多个操作的长指令，称为一个“发射包”。静态多发射处理器主要考虑处理数据冒险和控制冒险。
+\end{bookterm}
+
+\begin{bookterm}{动态多发射}{dynamic multiple issue}
+通过在指令执行过程中由处理器硬件动态完成流水线调度来完成指令打包和冒险处理。目前的超标量处理器大多采用动态多发射流水线。
+\end{bookterm}
+
+\begin{bookterm}{按序发射}{in-order issue}
+按照程序中原来的指令顺序进行指令发射。
+\end{bookterm}
+
+\begin{bookterm}{无序发射}{out-of-order issue}
+不按程序中原来的顺序发射指令，把可能发生冒险的指令推后发射，而把后面无冒险的指令提前发射。
+\end{bookterm}
+
+\begin{bookterm}{指令执行单元}{instruction execute unit}
+用来执行指令的功能部件。在动态流水线中，不同的指令被分派到不同的指令执行单元中。例如整数运算单元、浮点运算单元、存数单元、取数单元等。
+\end{bookterm}
+
+\begin{bookterm}{存储站}{reservation station}
+在动态调度流水线中，每个执行单元都有自己的缓存，用来保存当前执行的指令、操作数和结果等，这个缓存称为存储站。
+\end{bookterm}
+
+\begin{bookterm}{乱序执行}{out-of-order execution}
+在指令执行单元有很多指令同时被执行，而且每种指令所用的执行时间也不一样，所以，无法按照程序中原来的顺序执行指令，因此，动态流水线中，指令一定是乱序执行的。
+\end{bookterm}
+
+\begin{bookterm}{重排序缓冲}{reorder buffer}
+因为指令执行是无序的，所以，需要对执行后的指令重新排序，在指令最后提交前先要将其存放在重排序缓存中。
+\end{bookterm}
+
+\begin{bookterm}{指令提交单元}{instruction commit unit}
+将指令执行的结果写到结果寄存器或存储单元中以完成指令最后一步操作。提交单元在重排序缓冲中保存所有挂起的指令，根据分支功能单元执行的结果确定预测是否成功，从而确定哪些指令需从重排序缓冲中清除，哪些指令可以写结果以提交。
+\end{bookterm}
+
+\begin{bookterm}{按序完成}{in-order completion}
+按照程序中原来的指令顺序完成指令的执行。
+\end{bookterm}

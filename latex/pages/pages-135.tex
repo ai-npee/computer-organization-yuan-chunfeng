@@ -1,0 +1,30 @@
+% Original physical page 143, printed page 135. Initial paragraph is a continuation.
+\begin{bookprose}
+\noindent 通路设计中，ALU 的两个输入都来自寄存器堆，ALU 的控制信号一定为 subu（即 ALU 做减法），并且，一定有一个加法器用于计算转移目标地址。因为转移目标地址的计算需要将 PC 的内容和偏移量（16 位立即数符号扩展为 32 位）相加，所以，数据一定会流经符号扩展部件。因此，\yrcircled{1}、\yrcircled{2}、\yrcircled{3} 的叙述是正确的，即正确选项为 A。
+\end{bookprose}
+
+\begin{bookanswerfor}{orgCh05ChoiceQ18}
+根据题目的描述可知，取数 Load 是最复杂的指令，在该单周期数据通路中，应该以 Load 所用时间作为时钟周期。因此，在不考虑多路复用器、控制单元、PC、符号扩展单元和传输线路等延迟的情况下，该计算机时钟周期为取指令时间（3ns）\(+\)寄存器堆的读取时间（1ns）\(+\)ALU 运算时间（2ns）\(+\)存储器取数时间（3ns）\(+\)寄存器堆写时间（1ns）\(=10\,\mathrm{ns}\)。选项 C 是正确的。
+\end{bookanswerfor}
+
+\begin{booksection}{分析应用题}
+\begin{bookexercise}[orgCh05CompQ1]
+某计算机主频为 800MHz，其 CPU 采用三级时序（机器周期—节拍—脉冲）进行定时，为单脉冲节拍方式，每个机器周期的基本宽度为 4 个节拍。该机每个指令周期平均有 5 个机器周期，并平均访问 2 次主存，采用非缓存（即无 cache）访问。请回答下列问题：
+\begin{booksubparts}
+\item 若采用异步方式访问内存，每个“存储器读”机器周期平均需 8 个节拍，每个“存储器写”机器周期平均需 6 个节拍，则执行一条指令的平均时间为多少？MIPS 数为多少？平均 CPI 为多少？
+\item 若采用同步方式访问内存，每个“存储器读”机器周期需在基本宽度的基础上再插入 4 个“等待”状态，每个“存储器写”机器周期无需“等待”状态，则执行一条指令的平均时间为多少？MIPS 数为多少？平均 CPI 为多少？（提示：一个“等待状态”即是一个节拍）
+\end{booksubparts}
+\begin{bookanalysisfull}[tight]
+早期的计算机中没有 cache，CPU 访存时，由于主存速度慢，无法像访问寄存器或 cache 那样能在一个节拍内存取好数据，因此，需要 CPU 等待若干个节拍才能完成存储访问。因而“存储器读”和“存储器写”机器周期比基本的无访存操作机器周期长。
+\begin{booksubparts}
+\item CPU 和主存之间采用异步方式通信时，CPU 每次发送读或写命令后，便在随后的每个节拍内采样主存送来的“存储操作完成”（MFC）信号，以便在主存数据准备好时，到存储器数据寄存器（MDR）中取数据。由题意可知，在异步方式下，每条指令的平均时钟周期（节拍）数为 \((5-2)\times4+2\times((8+6)/2)=26\)，所以 \(\mathrm{CPI}=26\)。执行一条指令的平均时间为 \(26\times1/(800\times10^{6}\,\mathrm{Hz})=0.325\,\mathrm{ns}\)。MIPS 数为 \(800/26\approx31\)。
+\item CPU 和主存之间采用同步方式通信时，CPU 每次发送读或写命令后，便按照同步通信协议，等待一个固定长度的时间（若干个节拍）后，到存储器数据寄存器（MDR）中取数据。由题意可知，在同步方式下，每条指令的平均时钟周期（节拍）数为 \((5-2)\times4+2\times((4+4+4)/2)=24\)，所以 \(\mathrm{CPI}=24\)。执行一条指令的平均时间为 \(24\times1/(800\times10^{6}\,\mathrm{Hz})=0.3\,\mathrm{ns}\)。MIPS 数为 \(800/24\approx33\)。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ2]
+某计算机字长 16 位，采用 16 位定长指令字结构，部分数据通路结构如\bookfigref{orgCh05FigureDatapath}所示。假设 MAR 的输出一直处于使能状态。加法指令“ADD（R1）, R0”的功能为 \(\mathrm M[\mathrm R[\mathrm{R1}]]\gets \mathrm M[\mathrm R[\mathrm{R1}]]+\mathrm R[\mathrm{R0}]\)。
+
+\booktabref{orgCh05TableFetch}给出了上述指令取指和译码阶段每个节拍（时钟周期）的功能和有效控制信号，
+% Problem 2 continues on printed page 136.

@@ -1,0 +1,58 @@
+\begin{booksolidtable}{整数的补码和移码表示}{org_ch02_tab_integer}
+\begin{bookgrid}{C{.256}|C{.256}|C{.469}}
+\bookgridhead
+数\quad 值 & 补\quad 码 & 移码（偏置常数\(=1\,0000000\)）\\ \hline
+\(+1001\) & 0 0001001 & 1 0001001 \\ \hline
+\(-1001\) & 1 1110111 & 0 1110111 \\ \hline
+\(+1\) & 0 0000001 & 1 0000001 \\ \hline
+\(-1\) & 1 1111111 & 0 1111111 \\ \hline
+\(+10100\) & 0 0010100 & 1 0010100 \\ \hline
+\(-10100\) & 1 1101100 & 0 1101100 \\ \hline
+\(+0\) & 0 0000000 & 1 0000000 \\ \hline
+\(-0\) & 0 0000000 & 1 0000000 \\
+\bookgridfoot
+\end{bookgrid}
+\end{booksolidtable}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp04]
+设 \(\booknotation{X}{补}=1.X_1X_2X_3X_4\)，当 \(X_1X_2X_3X_4\) 满足什么条件时，\(X<-1/2\) 成立？
+\begin{bookanalysisfull}
+补码的编码规则是：“正数的补码，其符号位为 0，数值位不变；负数的补码，其符号位为 1，数值位各位取反，末位加 1。”从形式上来看，\(\booknotation{X}{补}\) 的符号位为 1，故 \(X\) 一定是负数。因此，绝对值越大，数值越小，因而要满足 \(X<-1/2\)，则 \(X\) 的绝对值必须大于 \(1/2\)。因此，\(X_1\) 必须为 0，\(X_2X_3X_4\) 至少有一个为 1，这样，各位取反末尾加 1 后，\(X_1\) 一定为 1，\(X_2X_3X_4\) 中至少有一个为 1，使得 \(X\) 的绝对值保证大于 \(1/2\)。因此，\(X_1\) 必须为 0，\(X_2X_3X_4\) 至少有一个为 1。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp05]
+已知 \(\booknotation{X}{补}\)，求 \(X\)。
+\begin{bookconversion}
+\item \(\booknotation{X}{补}=1110\,0001\)
+\item \(\booknotation{X}{补}=1000\,0000\)
+\item \(\booknotation{X}{补}=0111\,1111\)
+\item \(\booknotation{X}{补}=1111\,1111\)
+\end{bookconversion}
+\begin{bookanalysisfull}
+\begin{bookconversion}
+\item \(X=-1\,1111\mathrm B=-31\)
+\item \(X=-1000\,0000\mathrm B=-128\)
+\item \(X=111\,1111\mathrm B=31\)
+\item \(X=-00000001\mathrm B=-1\)
+\end{bookconversion}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp06]
+将以下十进制数表示成无符号整数时至少需要几个二进制位？
+
+156，820，1200，4503
+\begin{bookanalysisfull}
+\(2^7-1<156<2^8-1\)，故至少需要 8 位。
+
+\(2^9-1<820<2^{10}-1\)，故至少需要 10 位。
+
+\(2^{10}-1<1200<2^{11}-1\)，故至少需要 11 位。
+
+\(2^{12}-1<4503<2^{13}-1\)，故至少需要 13 位。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp07]
+假定某程序中定义了 3 个变量 x、y 和 z，其中 x 和 z 为 int 型，y 为 short 型。当 \(\mathrm x=-258\)、\(\mathrm y=-20\) 时，执行赋值语句 \(\mathrm z=\mathrm x-\mathrm y\) 后，存放 z 的寄存器中的内容是多少？
+\begin{bookanalysisfull}
+现代计算机中的带符号整数都是用补码表示的，因此，本题可以直接计算 z 的值，然后将 z 的补码形式求出来；也可以先将 x 和 y 的补码求出，再通过补码加法求出 z 的补码表示。显然，前一种思路效率较高。对于前一种思路，执行赋值语句后，\(\mathrm z=-238\)，因此，问题%

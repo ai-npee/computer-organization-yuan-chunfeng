@@ -1,0 +1,36 @@
+% PDF physical 214; printed 206. End of remaining analyses, application exercises 1–2.
+\noindent 以看出 2593 单元所在主存块对应的 cache 行号为 010001B＝17。答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ29}
+因为按字节编址，主存块大小为 32B，所以块内地址占 5 位。采用 4 路组相联映射方式，共 64 行，分 \(64/4=16\) 组，故组号占 4 位。因为 2593＝0…0101 0001 00001B，根据主存地址划分的结果，可以看出 2593 单元所在主存块对应的 cache 组号为 0001B＝1。答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ30}
+一次缺失损失需要从主存读出一个主存块（64B），每个总线事务读取 4B，因此，需要 \(64\mathrm{B}/4\mathrm{B}=16\) 个总线事务。每个总线事务所用时间为 \(1+8+1=10\) 个时钟周期，总共需要 160 个时钟周期。答案为选项 D。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ31}
+一次缺失损失需要从主存读出一个主存块（64B），每个总线事务读取 8B，因此，需要 \(64\mathrm{B}/8\mathrm{B}=8\) 个总线事务。每个总线事务所用时间为 \(1+8+1=10\) 个时钟周期，总共需要 80 个时钟周期。答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ32}
+一次缺失损失需要从主存读出一个主存块（64B），每个突发传送总线事务可读取 \(8\mathrm{B}\times8=64\mathrm{B}\)，因此，只需要一个突发传送总线事务。每个突发传送总线事务所用时间为 \(1+8+8=17\) 个时钟周期，因此总共只需要 17 个时钟周期。答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ33}
+最初提出分页式虚拟存储管理的目的是为了让程序员可以在一个比主存地址空间大得多的虚拟（逻辑）地址空间中写程序，显然，逻辑地址空间比主存大，因而逻辑地址位数比物理地址位数多。在执行程序时，由 CPU 中的 MMU 进行虚拟（逻辑）地址到主存（物理）地址的转换，在进行转换过程中，MMU 需要查找对应的页表项，根据页表项中的装入（有效）位是否为 1 来确定是否发生了缺页。综上所述，选项 B 的说法是错误的，其他都是对的。答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ36}
+显然，选项 B 的说法是错误的。缺页是在 CPU 执行某条指令过程中进行取指令或读写数据时发生的一种故障，而不是由 CPU 外部向 CPU 提出的一种外部中断请求。答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ40}
+缺页、地址越界和除数为 0 都是执行某条指令时发生的故障，需要调出操作系统内核中相应的异常处理程序来处理，而 cache 缺失由 CPU 进行处理，无须调出异常处理程序进行处理。答案为选项 B。
+\end{bookanswerfor}
+\end{bookselectedanalysis}
+\end{bookscopedexercises}
+
+\begin{bookscopedexercises}{分析应用题}
+\begin{bookexercise}[orgCh07CompQ01]
+假定某计算机的主存地址空间大小为 512MB，按字节编址。若每次读写操作最多可以存取 32 位，则存储器地址寄存器 MAR 和存储器数据寄存器 MDR 的位数至少分别为多少？
+\begin{bookanalysisfull}[tight]
+主存地址空间大小为 512MB，按字节编址，说明每个存储单元有 8 位，共有 \(512\times2^{20}=2^{29}\) 个存储单元。所以，地址位数至少应有 29 位，故存放主存地址的存储器地址寄存器 MAR 至少应有 29 位。每次读写最多存取 32 位，因此，用来作为读/写数据缓冲的存储器数据寄存器 MDR 的位数至少应有 32 位。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ02]
+某计算机主存地址 16 位，每个存储单元有 8 位，即按字节编址。如果用 \(1\mathrm{K}\times4\) 位的 RAM 芯片构成该存储器，需要多少芯片？片选逻辑的输入需要多少位地址？\par

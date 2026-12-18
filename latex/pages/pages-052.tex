@@ -1,0 +1,61 @@
+\begin{bookfaq}{在计算机中，乘法和除法运算如何实现？}
+\begin{bookshortanswer}
+乘法和除法运算是通过加、减运算和左、右移位运算来实现的。只要用加法器和移位寄存器在控制逻辑的控制下就可以实现乘除运算。也可用专门的乘法器和除法器实现。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{浮点数如何进行舍入？}
+\begin{bookshortanswer}
+舍入方法选择的原则是：\begin{bookinlineitems}
+\item 尽量使误差范围对称，使得平均误差为 0，即有舍有入，以防误差积累；
+\item 方法要简单，以加快速度。
+\end{bookinlineitems}
+
+IEEE 754 有四种舍入方式。\begin{bookinlineitems}
+\item 就近舍入：舍入为最近可表示的数，若结果值正好落在两个可表示数的中间，则一般选择舍入结果为偶数；
+\item 正向舍入：朝 \(+\infty\) 方向舍入，即取右边的那个数；
+\item 负向舍入：朝 \(-\infty\) 方向舍入，即取左边的那个数；
+\item 截去：朝 0 方向舍入，即取绝对值较小的那个数。
+\end{bookinlineitems}
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{在 C 语言程序中，为什么以下程序段最终的 f 值为 0，而不是 2.5？}
+\begin{bookcsource}
+float f=2.5+1e10;
+f=f -1e10 ;
+\end{bookcsource}
+\begin{bookshortanswer}
+首先，float 类型采用 IEEE 754 单精度浮点数格式表示，因此，最多有 24 位二进制有效位数。因为 \(1\mathrm e10=10^{10}=10\times10^3\times10^6\)，在数量级上大约相当于 \(2^3\times2^{10}\times2^{20}=2^{33}\)，而 2.5 的数量级为 \(2^1\)，因此，在计算 \(2.5+1\mathrm e10\) 进行对阶时，两数阶码的差为 32，也就是说，2.5 的尾数要向右移 32 位，从而使得 24 位有效数字全部丢失，尾数变为全 0，再与 1e10 的尾数相加时结果就是 1e10 的尾数，因此 \(\mathrm f=2.5+1\mathrm e10\) 的运算结果仍为 1e10，这样，再执行 \(\mathrm f=\mathrm f-1\mathrm e10\) 时结果就为 0。这个例子就是典型的“大数吃小数”的例子。
+\end{bookshortanswer}
+\end{bookfaq}
+\end{booksection}
+\begin{bookselectsection}{单项选择题}
+\begin{bookexercise}[org_ch03_q01]
+8 位无符号整数 1001 0101 右移一位后的值为\bookblank。
+\bookchoices[mode=four]{0100 1010}{0100 1011}{1000 1010}{1100 101}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q02]
+8 位补码定点整数 1001 0101 右移一位后的值为\bookblank。
+\bookchoices[mode=four]{0100 1010}{0100 1011}{1000 1010}{1100 1010}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q03]
+8 位补码定点整数 1001 0101 左移一位后的值为\bookblank。
+\bookchoices[mode=four]{1010 1010}{0010 1010}{0010 1011}{溢出}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q04]
+8 位补码定点整数 1001 0101 扩展 8 位后的值用十六进制表示为\bookblank。
+\bookchoices[mode=four]{0095H}{9500H}{FF95H}{95FFH}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q05]
+原码定点小数 1.1001 0101 扩展 8 位后的值为\bookblank。
+\bookchoices[mode=two]{1.0000 0000 1001 0101}{1.1001 0101 0000 0000}
+ {1.1111 1111 1001 0101}{1.1001 0101 1111 1111}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q06]
+考虑以下 C 语言代码：
+\begin{bookcsource}
+short si=-8196;
+int i=si;
+\end{bookcsource}
+执行上述程序段后，i 的机器数表示为\bookblank。
+\bookchoices[mode=four]{0000 9FFCH}{0000 DFFCH}{FFFF 9FFCH}{FFFF DFFCH}
+\end{bookexercise}

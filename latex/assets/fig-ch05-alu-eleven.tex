@@ -1,0 +1,101 @@
+% Source figure 5.2. Data buses and control wires are deliberately distinct.
+\begin{bookcpuwirediagram}{.151}
+ \draw[densely dotted] (111,57) rectangle (940,642);
+ % ALU computing blocks and gates.
+ \draw (440,90)--(504,146)--(504,237)--(440,293)--(440,205)--(457,188)--(440,173)--cycle;
+ \bookcpuwirelabel{477}{193}{加\\法\\器}
+ \draw (233,262) rectangle (270,346);
+ \bookcpuwirelabel{251}{303}{位\\扩\\展}
+ \draw (315,241) rectangle (390,312);
+ \bookcpuwirelabel{352}{277}{异或门\\阵列}
+ \draw (315,376) rectangle (376,435);
+ \bookcpuwirelabel{346}{405}{或门\\阵列}
+ \draw (637,130)..controls(657,129)and(670,135)..(674,145)..controls(670,155)and(657,160)..(637,159)
+       ..controls(648,151)and(648,139)..(637,130);
+ \draw (630,130)..controls(641,137)and(641,152)..(630,159);
+ \draw (651,286)..controls(671,285)and(688,290)..(693,300)..controls(689,310)and(670,316)..(651,315)
+       ..controls(662,307)and(662,293)..(651,286);
+ \draw (644,286)..controls(655,293)and(655,307)..(644,315);
+ \draw (752,185)--(771,185)..controls(793,185)and(793,213)..(771,213)--(752,213)--cycle;
+ % Three multiplexers.
+ \draw (500,411)--(544,429)--(544,475)--(500,493)--cycle;
+ \bookcpuwirelabel{509}{437}{0}
+ \bookcpuwirelabel{509}{467}{1}
+ \bookcpuwirelabel[rotate=-90]{527}{453}{MUX}
+ \draw (654,349)--(706,367)--(706,456)--(654,475)--cycle;
+ \bookcpuwirelabel{663}{369}{0}
+ \bookcpuwirelabel{663}{406}{1}
+ \bookcpuwirelabel{663}{452}{2}
+ \bookcpuwirelabel[rotate=-90]{685}{410}{MUX}
+ \draw (836,313)--(880,332)--(880,376)--(836,396)--cycle;
+ \bookcpuwirelabel{845}{340}{0}
+ \bookcpuwirelabel{845}{371}{1}
+ \bookcpuwirelabel[rotate=-90]{861}{354}{MUX}
+ \draw[line width=.8pt] (596,546) rectangle (833,609);
+ \bookcpuwirelabel{715}{576}{ALU 操作控制信号\\生成部件}
+ % Operands, sign expansion, and adder result/flags.
+ \draw[cpu arrow] (125,693)--(125,110)--(439,110);
+ \draw[cpu arrow] (168,693)--(168,249)--(314,249);
+ \draw[cpu arrow] (125,386)--(314,386);
+ \draw[cpu arrow] (168,421)--(314,421);
+ \draw[cpu arrow] (200,303)--(232,303);
+ \draw[cpu arrow] (270,303)--(314,303);
+ \draw[cpu arrow] (390,273)--(439,273);
+ \draw[cpu arrow] (478,70)--(478,122);
+ \draw[cpu arrow] (504,153)--(637,153);
+ \draw[cpu arrow] (504,168)--(987,168);
+ \draw[cpu arrow] (504,190)--(751,190);
+ \draw[cpu arrow] (634,190)--(634,293)--(650,293);
+ \draw[cpu arrow] (504,212)--(620,212)--(620,308)--(650,308);
+ \draw[cpu arrow] (504,231)--(602,231)--(602,367)--(653,367);
+ \draw[cpu arrow] (789,199)--(987,199);
+ \draw[cpu arrow] (674,145)--(812,145)--(812,341)--(835,341);
+ \draw[cpu arrow] (693,300)--(778,300)--(778,372)--(835,372);
+ \draw[cpu arrow] (376,405)--(653,405);
+ \draw[cpu arrow] (461,435)--(499,435);
+ \draw[cpu arrow] (461,467)--(499,467);
+ \draw[cpu arrow] (544,451)--(653,451);
+ \draw[cpu arrow] (706,413)--(989,413);
+ \draw[cpu arrow] (880,353)--(917,353)--(917,504)--(523,504)--(523,485);
+ % Control generation and feedback.
+ \draw[cpu arrow] (605,546)--(605,523)--(200,523)--(200,70)--(611,70)--(611,137)--(637,137);
+ \draw[cpu arrow] (680,546)--(680,469);
+ \draw[cpu arrow] (725,546)--(725,207)--(751,207);
+ \draw[cpu arrow] (815,546)--(815,521)--(861,521)--(861,389);
+ \draw[cpu control] (714,693)--(714,609);
+ \bookcpunode{125}{386}\bookcpunode{168}{421}\bookcpunode{200}{303}
+ \bookcpunode{478}{70}\bookcpunode{634}{190}
+ \bookcpuslash{125}{659}\bookcpuslash{168}{659}\bookcpuslash{284}{303}\bookcpuslash{405}{273}
+ \bookcpuslash{602}{338}\bookcpuslash{475}{435}\bookcpuslash{475}{467}\bookcpuslash{603}{405}
+ \bookcpuslash{603}{451}\bookcpuslash{810}{413}\bookcpuslash{680}{515}\bookcpuslash{713}{659}
+ \bookcpuwirelabel{125}{707}{A}
+ \bookcpuwirelabel{168}{707}{B}
+ \bookcpuwirelabel[anchor=east]{118}{662}{32}
+ \bookcpuwirelabel[anchor=east]{160}{662}{32}
+ \bookcpuwirelabel{287}{320}{32}
+ \bookcpuwirelabel{412}{290}{32}
+ \bookcpuwirelabel[anchor=west]{481}{90}{\(C_{\rm in}\)}
+ \bookcpuwirelabel[anchor=south west]{507}{152}{Add-Carry}
+ \bookcpuwirelabel[anchor=south west]{507}{190}{Add-Overflow}
+ \bookcpuwirelabel[anchor=south west]{507}{212}{Add-Sign}
+ \bookcpuwirelabel[anchor=south west]{507}{231}{Add-Result}
+ \bookcpuwirelabel{587}{343}{32}
+ \bookcpuwirelabel[anchor=east]{460}{435}{0}
+ \bookcpuwirelabel[anchor=east]{460}{466}{1}
+ \bookcpuwirelabel{474}{418}{32}
+ \bookcpuwirelabel{474}{483}{32}
+ \bookcpuwirelabel{586}{418}{32}
+ \bookcpuwirelabel{586}{466}{32}
+ \bookcpuwirelabel{801}{429}{32}
+ \bookcpuwirelabel[anchor=south west]{950}{167}{Zero}
+ \bookcpuwirelabel[anchor=south west]{949}{197}{Overflow}
+ \bookcpuwirelabel[anchor=south west]{950}{413}{Result}
+ \bookcpuwirelabel[anchor=south west]{886}{352}{Less}
+ \bookcpuwirelabel{550}{539}{SUBctr}
+ \bookcpuwirelabel{647}{534}{OPctr}
+ \bookcpuwirelabel{696}{521}{2}
+ \bookcpuwirelabel{758}{532}{OVctr}
+ \bookcpuwirelabel{878}{538}{SIGctr}
+ \bookcpuwirelabel{700}{670}{3}
+ \bookcpuwirelabel{713}{706}{ALUctr}
+\end{bookcpuwirediagram}

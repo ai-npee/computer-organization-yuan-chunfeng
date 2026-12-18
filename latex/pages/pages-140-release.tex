@@ -1,0 +1,51 @@
+% Original physical page 148, printed 140.
+  \bookclockstep{MDRout, add, Zin}
+  \bookclockstep{Zout, R1in}
+\end{bookclocksteps}
+
+其中 R1out，Yin 这两个控制信号可以与 Read1 控制信息同时送出，并在 Read2 操作阶段保持不变，也可以延迟到与 Read2 同时送出。
+\item 指令功能为 \(\mathrm R[\mathrm{R1}]\gets\mathrm R[\mathrm{R1}]+\mathrm M[\mathrm M[\mathrm{Imm16}]]\) 时，执行阶段需要两次访存操作，因此，至少需要以下 8 个时钟周期：
+\begin{bookclocksteps}
+  \bookclockstep{MDRout, MARin}
+  \bookclockstep{Read1}
+  \bookclockstep{Read2}
+  \bookclockstep{MDRout, MARin}
+  \bookclockstep{Read1, (R1out, Yin)}
+  \bookclockstep{Read2, R1out, Yin}
+  \bookclockstep{MDRout, add, Zin}
+  \bookclockstep{Zout, R1in}
+\end{bookclocksteps}
+
+对 R1out，Yin 这两个控制信号的处理同\ref{orgCh05AnsQ4Sub2}中一样。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ5]
+\bookfigref{orgCh05FigureCall}给出了某 CPU 内部结构的一部分，MAR 和 MDR 直接连到存储器总线（图中省略）。
+
+\begingroup\emergencystretch=2em
+\begin{booksidepanel}{题 \bookquestionref{orgCh05CompQ5} 中的图示}{orgCh05FigureCall}{assets/fig-ch05-call-release}
+\noindent 在两个总线之间的所有数据传送都需经过算术逻辑部件 ALU。ALU 的部分功能及其控制信号如下：
+\begin{bookclocksteps}
+\bookclockstep{MOVa：\(\mathrm F=\mathrm A\)；MOVb：\(\mathrm F=\mathrm B\)；}
+\bookclockstep{a\( +1\)：\(\mathrm F=\mathrm A+1\)；b\( +1\)：\(\mathrm F=\mathrm B+1\)}
+\bookclockstep{a\( -1\)：\(\mathrm F=\mathrm A-1\)；b\( -1\)：\(\mathrm F=\mathrm B-1\)}
+\end{bookclocksteps}
+
+其中 A 和 B 是 ALU 的输入，F 是 ALU 的输出。假定调用指令 CALL 占两个字，第一个字是操作码，第二个字给出子程序的起始地址，返回地址保存在主存的栈中，用 SP（栈顶指针寄存器）指向栈顶，按字编址，每次按同步方式从主存读取一个字。请写出读取并执行 CALL 指令所要求的控制信号序列（提示：当前指令地址在 PC 中），并说明至少需要多少个时钟周期。
+\bookanalysisheading
+因为采用同步方式读写内存，所以在 read 和 write 信号后不需加等待信号 WMFC。CALL 指令有两个字，按
+\end{booksidepanel}
+\endgroup
+\begin{bookanalysiscontinuation}
+字编址，每次从主存读取一个字，因此，CALL 指令需要读两次主存，一次是读取指令中的操作码，另一次是读取指令中给出的子程序首地址。其指令周期分为以下三个阶段。
+\begin{booksubparts}
+\item 读取指令操作码：将 PC 的内容作为地址访问存储器，取出指令的操作码，送指令寄存器 IR，同时 \( \mathrm{PC}+1 \) 送 PC，以指向指令的第二个字，至少需要三个时钟周期（节拍）：
+\begin{bookclocksteps}
+\bookclockstep{PCout, MOVb, MARin}
+\bookclockstep{Read, b\( +1\), PCin}
+\bookclockstep{MDRout, MOVb, IRin}
+\end{bookclocksteps}
+\item 取子程序首地址：将 PC 的内容作为地址，取出指令的第二个字（即子程序入口地
+% The printed page break splits the word 地址; continuation has its final character.

@@ -1,0 +1,50 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrcpuintro}[2026/12/18 CPU synopsis machine-format diagrams]
+\RequirePackage{yrisa}
+\newcolumntype{K}[1]{>{\raggedright\arraybackslash}m{\dimexpr#1\linewidth-2\tabcolsep\relax}}
+\NewDocumentEnvironment{bookcpuinstructions}{}%
+ {\begingroup\fontsize{9.7pt}{12.8pt}\selectfont\setlength\tabcolsep{4pt}%
+ \begin{bookgrid}{K{.192}|K{.317}|K{.48}}\bookgridhead
+ \multicolumn{1}{c|}{指\qquad{}令}&\multicolumn{1}{c|}{功\qquad{}能}&\multicolumn{1}{c}{说\qquad{}明}\\\hline
+ }{\bookgridfoot\end{bookgrid}\endgroup}
+\NewDocumentCommand\bookcpucompare{}%
+ {if \((\bookisarm{\mathrm{rs}}<\bookisarm{\mathrm{rt}})\)\newline
+  \hspace*{1em}\(\bookisarm{\mathrm{rd}}\leftarrow1\)\newline else\newline
+  \hspace*{1em}\(\bookisarm{\mathrm{rd}}\leftarrow0\)}
+\NewDocumentCommand\bookcpureg{m}{\bookisarm{\mathrm{#1}}}
+\NewDocumentCommand\bookcpumem{m}{\bookisamem{\mathrm{#1}}}
+\NewDocumentCommand\bookcpuextimm{}{\mathrm{SignExt}(\mathrm{imm16})}
+\NewDocumentCommand\bookcpufieldrow{m m m m}{%
+ \bookisafieldrow{#1}{}{#2}
+ \foreach \atcell/\bitpos/\side in {#3}
+   \node[anchor=\side,inner sep=1.15pt] at (\atcell,{#1-2.6}) {\bitpos};%
+ \node at (55,{#1+9}) {#4};%
+}
+
+\usetikzlibrary{arrows.meta}
+\NewDocumentEnvironment{bookcpuwirediagram}{m}%
+ {\begin{tikzpicture}[x=#1mm,y=-#1mm,line width=.49pt,font=\fontsize{8.8pt}{10.2pt}\selectfont,
+  cpu arrow/.style={-{Triangle[length=1.45mm,width=.95mm]}},
+  cpu control/.style={dashed,cpu arrow},
+  cpu label/.style={inner sep=.9pt,align=center},
+  cpu branch/.style={circle,fill=black,inner sep=0pt,minimum size=1.12mm}]}%
+ {\end{tikzpicture}}
+\NewDocumentCommand\bookcpuwirelabel{O{} m m m}{\node[cpu label,#1] at (#2,#3) {#4};}
+\NewDocumentCommand\bookcpuslash{mm}{\draw ({#1-6},{#2-6})--({#1+6},{#2+6});}
+\NewDocumentCommand\bookcpunode{mm}{\node[cpu branch] at (#1,#2) {};}
+
+\newlist{yrcpuoptionpart}{enumerate}{1}
+\setlist[yrcpuoptionpart]{label=\Alph*.,leftmargin=5.0em,labelwidth=1em,
+  labelsep=.45em,topsep=0pt,itemsep=0pt,parsep=0pt}
+\NewDocumentEnvironment{bookcpuchoicefragment}{m}
+ {\begin{yrcpuoptionpart}[start=#1]}{\end{yrcpuoptionpart}}
+\newlist{yrcpustatements}{enumerate}{1}
+\setlist[yrcpustatements]{label=\protect\yrcircled{\arabic*},leftmargin=1.78em,
+  labelwidth=1em,labelsep=.32em,topsep=0pt,itemsep=0pt,parsep=0pt}
+\NewDocumentEnvironment{bookcpustatementlist}{}
+ {\begin{yrcpustatements}}{\end{yrcpustatements}}
+\NewDocumentCommand\bookcpuselectioncombos{}{%
+ \bookchoices[mode=four]{\yrcircled{1}、\yrcircled{2}和\yrcircled{3}}%
+ {\yrcircled{1}、\yrcircled{2}和\yrcircled{4}}%
+ {\yrcircled{2}、\yrcircled{3}和\yrcircled{4}}{全部}}
+\endinput

@@ -1,0 +1,33 @@
+% Physical 277, printed 269; Q22 continues around preceding Q21 figure.
+\begin{booklabfigure}{CPU 和 DMA 交替串行访问主存时的情况}{orgCh08FigCycleSteal}
+\begin{tikzpicture}[x=.19mm,y=-.19mm,line width=.43pt]
+\draw (0,0)--(740,0) (0,57)--(740,57);
+\foreach \x in {33,84,134,185,239,289,336,384,434,483,532,578,628,677}{\draw (\x,-10)--(\x,10);\draw (\x,49)--(\x,65);}
+\foreach \x in {33,289,578}{\draw (\x,-20)--(\x,10);}
+\foreach \x in {58,109,162,262,316,359,457,556}{\draw (\x,0) ellipse[x radius=16,y radius=10];}
+\foreach \x in {213,411,603}{\draw[line width=1.1pt] (\x,0) ellipse[x radius=16,y radius=10];\draw[line width=1.1pt] (\x,57) ellipse[x radius=16,y radius=10];}
+\foreach \x in {185,383,577}{\draw[->] (\x,100)--(\x,78);}
+\end{tikzpicture}
+\end{booklabfigure}
+\noindent 线周期用来存取数据。假定总线宽度为 8 位，每个总线周期为 250ns，因而每条指令的执行时间为 500ns。若该计算机中配置的磁盘每个磁道有 16 个 512B 的扇区，磁盘旋转一圈的时间是 8.192ms。请回答下列问题。
+\begin{booklabparts}
+\item 在磁盘不工作时，主存频带空闲百分比是多少？
+\item 若采用周期挪用法进行 DMA 传送，则该计算机执行指令的速度由于 DMA 传送而降低了多少？
+\item 若采用周期挪用法进行 DMA 传送，总线宽度改为 16 位，则该计算机执行指令的速度由于 DMA 传送而降低了多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 因为所有指令的每个阶段都要访问主存，所以即使没有磁盘访问主存，CPU 也把主存周期占满了。因此，主存频带空闲百分比是 0。
+\item 磁盘的平均数据传输率为 \(10^3\times16\times512\mathrm{B}/8.192=1000000\mathrm{B/s}=1\mathrm{MB/s}\)。当总线位宽为 8 位时，DMA 控制器每隔 \(1/(1\times10^6)=10^{-6}\mathrm{s}=1\,\mu\mathrm{s}\) 申请一次数据传送，在 \(1\,\mu\mathrm{s}\) 期间 CPU 共执行 \(1/(500/10^3)=2\) 条指令。因此，每两条指令的执行被插入一个总线周期用于一次数据传送，也即平均每条指令延长了 \(250/2=125\mathrm{ns}\)。因而，计算机执行指令的速度降低了 \(125/500=25\%\)。
+\item 当总线位宽为 16 位时，DMA 控制器每隔 \(2/(1\times10^6)=2\times10^{-6}\mathrm{s}=2\,\mu\mathrm{s}\) 申请一次数据传送，在 \(2\,\mu\mathrm{s}\) 期间 CPU 共执行 \(2/(500/10^3)=4\) 条指令，因此，每 4 条指令的执行被插入一个总线周期用于一次数据传送，也即平均每条指令延长了 \(250/4=62.5\mathrm{ns}\)。因而，计算机执行指令的速度降低了 \(62.5/500=12.5\%\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ23]
+假设一个主频为 1GHz、CPI 为 5 的 CPU 需要从某个成块传送的 I/O 设备读取 1000B 的数据到主存缓冲区中，该 I/O 设备一旦启动即按 50kB/s 的数据传输率向主机传送 1000B 数据，每个字节的读取、处理并存入内存缓冲区需要 1000 个时钟周期，则以下 4 种方式下，在 1000B 的读取过程中，CPU 用在该设备的 I/O 操作上的时间分别为多少？占整个 CPU 时间的百分比分别是多少？
+\begin{booklabparts}
+\item 采用定时查询方式，每次处理一个字节，一次状态查询至少需要 60 个时钟周期。
+\item 采用独占查询方式，每次处理一个字节，一次状态查询至少需要 60 个时钟周期。
+\item 采用中断 I/O 方式，外设每准备好一个字节发送一次中断请求。每次中断响应需要 2 个时钟周期，中断服务程序的执行需要 1200 个时钟周期。
+\item 采用周期挪用 DMA 方式，每挪用一次主存周期处理一个字节，一次 DMA 传送完成 1000B 的传送，DMA 初始化和后处理的时间为 2000 个时钟周期，CPU 和 DMA 之间没有访存冲突。
+\end{booklabparts}

@@ -1,0 +1,39 @@
+% PDF physical 197; printed 189. Glossary through memory blocks.
+\noindent 组独立的读写控制电路和两个读写端口，因而可以对两个数据进行并行的读写。
+\end{bookterm}
+\begin{bookterm}{多模块存储器}{multi-module memory}
+多模块存储器中包含多个存储模块，每个存储模块有其自己的 MAR、MDR 和读写电路。根据不同的编址方式可分为连续编址和交叉编址。
+\end{bookterm}
+\begin{bookterm}{低位交叉编址}{low-order interleaving}
+也称交叉编址，低位表示存储器模块号，高位表示存储器模块内地址，使地址交叉分散在各模块内。
+\end{bookterm}
+\begin{bookterm}{高位交叉编址}{high-order interleaving}
+也称连续编址，主存地址高位表示存储器模块号，低位表示存储器模块内地址，使地址在同模块内连续编址。
+\end{bookterm}
+\begin{bookterm}{高速缓存}{cache}
+在 CPU 和主存之间的一个高速小容量的存储器，在访问主存前先到该存储器访问。如果将当前正在访问的那个存储单元所在的主存块放到该存储器中，根据程序访问的局部化特性，这个主存块中的信息应该是最近经常要访问的，所以不必再到主存去访问，这样就可以很快得到所要的信息。
+\end{bookterm}
+\begin{bookterm}{程序访问的局部化}{}
+对大量程序调查发现，程序在执行过程中产生的访存要求，其地址具有局部化特性。也就是说，在一个小的时间段内，存储器访问的地址大多在一个局部空间内。体现在时间和空间两个方面，可分为时间局部性和空间局部性两种。
+\end{bookterm}
+\begin{bookterm}{时间局部性}{temporal locality}
+指刚刚被访问的单元很可能在一个很短的时间内被再次访问。
+\end{bookterm}
+\begin{bookterm}{空间局部性}{spatial locality}
+指刚刚被访问的单元的邻近单元很可能不久也会被访问。
+\end{bookterm}
+\begin{bookterm}{命中率}{hit rate}
+在快速的缓存中得到信息的概率。例如，在总共 100 次访问中，能在 cache 中访问到信息的次数为 99 次，则命中率为 99\%。
+\end{bookterm}
+\begin{bookterm}{命中时间}{hit time}
+在命中情况下的访问时间。包括判断是否命中的时间和在快速存储器中的访问时间两部分。
+\end{bookterm}
+\begin{bookterm}{缺失率}{miss rate}
+有些中文书翻译成“失靶率”或“失效率”。指没有命中的概率。例如，在总共 100 次访问中，能在 cache 中访问到信息的次数为 99 次，则缺失率为 1\%。
+\end{bookterm}
+\begin{bookterm}{缺失损失}{miss penalty}
+在缺失情况下，从主存取一个数据块到 cache 的时间。
+\end{bookterm}
+\begin{bookterm}{主存块}{block}
+主存和 cache 之间进行信息交换的单位。把主存分成大小相等的块，主存块从 0 开始编号。访问某个主存单元时，就把这个单元所在的一个主存块调到 cache，根据程序访问的局部性特点，在随后的一段时间内，CPU 很可能要经常访问这个主存块，因为该主存块已调到 cache，所以就不需访问主存了。
+\end{bookterm}

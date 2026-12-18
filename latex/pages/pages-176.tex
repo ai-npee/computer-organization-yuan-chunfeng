@@ -1,0 +1,36 @@
+% PDF physical 184; printed 176. Exercise 9 and 10, including Fig. 6.9.
+\begin{bookmipslisting}[3]
+\bookmipslabelrow{orgCh06LabQ09LineC}{}{lw}{\$3, 200(\$7)}{}
+\bookmipslabelrow{orgCh06LabQ09LineD}{}{add}{\$6, \$4, \$7}{}
+\bookmipslabelrow{orgCh06LabQ09LineE}{}{sub}{\$3, \$4, \$6}{}
+\bookmipslabelrow{orgCh06LabQ09LineF}{}{lw}{\$2, 300(\$8)}{}
+\bookmipslabelrow{orgCh06LabQ09LineG}{}{beq}{\$2, \$8, Loop}{}
+\end{bookmipslisting}
+\begin{bookanalysisfull}[tight]
+因为采用“转发”技术，所以，只要对 load-use 数据冒险进行指令序列调整。从上述指令序列来看，第 1 和第 2 条指令、第 6 和第 7 条指令之间存在 load-use 数据冒险，所以，可将与第 2 和第 3 条指令无关的第 4 条指令插入第 2 条指令之前；将无关的第 5 条指令插入第 7 条指令之前。调整顺序后的指令序列如下（粗体部分为变换了位置的指令）。
+\begin{bookmipslisting}
+\bookmipsreorderedrow{orgCh06LabQ09LineA}{}{lw}{\$2, 100(\$6)}
+\bookmipsmovedrow{orgCh06LabQ09LineD}{}{add}{\$6, \$4, \$7}
+\bookmipsreorderedrow{orgCh06LabQ09LineB}{}{add}{\$2, \$2, \$3}
+\bookmipsreorderedrow{orgCh06LabQ09LineC}{}{lw}{\$3, 200(\$7)}
+\bookmipsreorderedrow{orgCh06LabQ09LineF}{}{lw}{\$2, 300(\$8)}
+\bookmipsmovedrow{orgCh06LabQ09LineE}{}{sub}{\$3, \$4, \$6}
+\bookmipsreorderedrow{orgCh06LabQ09LineG}{}{beq}{\$2, \$8, Loop}
+\end{bookmipslisting}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ10]
+假设将分支指令中的分支比较操作放到五段流水线的译码/取数（ID）段进行，那么，下列指令序列的执行过程中，哪些数据冒险不能通过“转发”技术解决？
+\begin{bookmipslisting}
+\bookmipsrow{}{lw}{\$1, 100(\$2)}{}
+\bookmipsrow{}{addi}{\$1, \$1, 8}{}
+\bookmipsrow{}{beq}{\$1, \$3, 10}{}
+\end{bookmipslisting}
+\begin{bookanalysisfull}[tight]
+如\bookfigref{orgCh06LabQ10Timing}所示，在给出的指令序列中，第 1 和第 2 条指令之间的 load-use 数据冒险不能通过转发技术解决。对于第 2 和第 3 条指令之间的数据冒险，如果分支比较操作在执行（Ex）段以后进行，则完全可以将第 2 条指令的执行结果（在 Ex/Mem 流水段寄存器中）转发给在执行（Ex）段的 beq 指令所用的 ALU 输入端，但是，如果 beq 指令在 ID 段进行比较操作，因为在 ID 段的 beq 指令需要用到 \$1 的值时，第 2 条 addi 指令还没有将 \$1 的值在 ALU 中计算出来，因此来不及转发，因而 beq 指令的执行需要阻塞一个时钟周期。
+\begin{booklabfigure}{题 \bookquestionref{orgCh06CompQ10} 中的图示}{orgCh06LabQ10Timing}
+\input{assets/fig-ch06-labq10-timing}
+\end{booklabfigure}
+\end{bookanalysisfull}
+\end{bookexercise}

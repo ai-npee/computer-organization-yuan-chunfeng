@@ -1,0 +1,68 @@
+\begin{bookexercise}[org_ch02_q11]
+计算机内部的带符号整数大多用补码表示，以下是一些关于补码特点的叙述：
+\begin{booksteps}
+\bookstep{org_ch02_q11_op1} 零的表示是唯一的。
+\bookstep{org_ch02_q11_op2} 符号位可以和数值部分一起参加运算。
+\bookstep{org_ch02_q11_op3} 和其真值的对应关系简单、直观。
+\bookstep{org_ch02_q11_op4} 减法可用加法来实现。
+\end{booksteps}
+以上叙述中，\bookblank 是补码表示的特点。
+\bookchoices[mode=four]
+{\bookitemref{org_ch02_q11_op1}和\bookitemref{org_ch02_q11_op2}}
+{\bookitemref{org_ch02_q11_op1}和\bookitemref{org_ch02_q11_op3}}
+{\bookitemref{org_ch02_q11_op1}、\bookitemref{org_ch02_q11_op2}和\bookitemref{org_ch02_q11_op3}}
+{\bookitemref{org_ch02_q11_op1}、\bookitemref{org_ch02_q11_op2}和\bookitemref{org_ch02_q11_op4}}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q12]
+假定 \(X=-0100\,1010\mathrm B\)，在计算机内部的表示为 1011 0110B，则该数所用的编码方法是\bookblank
+\bookchoices[mode=four]{原码}{反码}{补码}{移码}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q13]
+设寄存器位数为 8 位，机器数采用补码形式（含一位符号位），则十进制数 \(-26\) 存放在寄存器中的内容为\bookblank。
+\bookchoices[mode=four]{26H}{9BH}{E6H}{5AH}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q14]
+\(-1029\) 的 16 位补码用十六进制表示为\bookblank。
+\bookchoices[mode=four]{0405H}{7BFBH}{8405H}{FBFBH}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q15]
+考虑以下 C 语言代码：
+\begin{bookcsource}
+short si=-8196;
+unsigned short usi=si;
+\end{bookcsource}
+执行上述程序段后，usi 的值是\bookblank。
+\bookchoices[mode=four]{8196}{34572}{57339}{57340}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q16]
+设 \(\booknotation{X}{原}=1.X_1 X_2 X_3 X_4\)，当满足\bookblank 时，\(X>-1/2\) 成立。
+\bookchoices[mode=vertical]
+{\(X_1\) 必须为 1，\(X_2\)、\(X_3\)、\(X_4\) 至少有一个为 1}
+{\(X_1\) 必须为 1，\(X_2\)、\(X_3\)、\(X_4\) 任意}
+{\(X_1\) 必须为 0，\(X_2\)、\(X_3\)、\(X_4\) 至少有一个为 1}
+{\(X_1\) 必须为 0，\(X_2\)、\(X_3\)、\(X_4\) 任意}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q17]
+设 \(X=-1011\)，则 8 位补码 \(\booknotation{X}{补}\) 为\bookblank。
+\bookchoices[mode=four]{1000 0101}{1000 1011}{1111 1010}{1111 1011}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q18]
+16 位无符号数所能表示的数值范围是\bookblank。
+\bookchoices[mode=two]{\(0\)～\((2^{16}-1)\)}{\(0\)～\((2^{15}-1)\)}{\(0\)～\(2^{16}\)}{\(0\)～\(2^{15}\)}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q19]
+16 位补码整数所能表示的范围是\bookblank。
+\bookchoices[mode=two]
+{\(-2^{15}\)～\(+(2^{15}-1)\)}{\(-(2^{15}-1)\)～\(+(2^{15}-1)\)}
+{\(-2^{16}\)～\(+(2^{16}-1)\)}{\(-(2^{16}-1)\)～\(+(2^{16}-1)\)}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q20]
+若浮点数尾数用补码表示，则下列数中为规格化尾数形式的是\bookblank。
+\bookchoices[mode=four]{1.110 0000}{0.011 1000}{0.010 1000}{1.000 1000}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q21]
+若浮点数尾数用原码表示，则下列数中为规格化尾数形式的是\bookblank。
+\bookchoices[mode=four]{1.110 0000}{0.011 1000}{0.01 01000}{1.000 1000}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q22]
+用于表示浮点数阶码的编码通常是\bookblank。

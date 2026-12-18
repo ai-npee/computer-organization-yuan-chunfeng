@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=.98mm,y=-.75mm,
+ w/.style={draw=black!79,line width=.41pt}, go/.style={w,->,>=latex},
+ proc/.style={w,fill=white,minimum height=5.7mm},
+ term/.style={proc,rounded corners=3mm,minimum width=16mm},
+ note/.style={w,fill=white,rounded corners=2.3mm,minimum width=20mm,minimum height=9mm},
+ every node/.style={font=\fontsize{8.65pt}{10.15pt}\selectfont,align=center,inner sep=.85mm}]
+\node at (9,28){主程序};
+\node at (9,44){\(T\)计时到};
+\node at (9,61){\(T\)计时到};
+\node at (39,36){DEVCHC};
+\draw[go,dashed] (9,31)--(9,40) (9,47)--(9,57) (9,64)--(9,75);
+\draw[go,dashed] (40,39)--(40,61);
+\draw[go] (16,44)--(37,38) (39,61)--(17,45) (16,60)--(38,39) (39,61)--(17,61);
+\node[term] at (81,5){开始};
+\node[proc,minimum width=20mm] at (81,16){\(1\to i\)};
+\draw[w] (81,25)--(94.5,30)--(81,35)--(67.5,30)--cycle;
+\node at (81,30){\(\mathrm{Done}_i=1\)};
+\node[proc,minimum width=45mm] at (81,43){\((\mathrm{RDBR}_i)\to(\mathrm{PTR}_i)\)};
+\draw[w] (81,52)--(94.5,57)--(81,62)--(67.5,57)--cycle;
+\node at (81,57){\(\mathrm{Ready}_i=1\)};
+\node[proc,minimum width=45mm] at (81,70){\(((\mathrm{PTR}_i))\to\mathrm{TDBR}_i\)，启动};
+\node[proc,minimum width=23mm] at (81,82){\(i+1\to i\)};
+\draw[w] (81,91)--(94.5,96)--(81,101)--(67.5,96)--cycle;
+\node at (81,96){\(i>20\)};
+\node[term] at (81,110){结束};
+\draw[go] (81,9.2)--(81,11.8) (81,20.3)--(81,25) (81,35)--(81,38.8)
+          (81,47.3)--(81,52) (81,62)--(81,65.8) (81,74.3)--(81,77.8)
+          (81,86.3)--(81,91) (81,101)--(81,105.8);
+\node[anchor=west] at (82.4,37.4){Y};
+\node[anchor=west] at (86.5,63.6){Y};
+\node[anchor=east] at (79.8,103.95){Y};
+\draw[go] (94.5,30)--(109.8,30)--(109.8,75.1)--(81,75.1);
+\node at (99.6,27.45){N};
+\draw[go] (67.5,57)--(58,57)--(58,48.3)--(81,48.3);
+\node at (61.6,52.3){N};
+\draw[go] (67.5,96)--(50,96)--(50,21)--(81,21);
+\node at (55,92.3){N};
+\node[note] at (122.5,34.3){自动复位\\Done标志};
+\draw[w] (112.1,33.2)--(104.0,41.6)--(112.25,36.6);
+\node[note] at (122.5,56.2){自动复位\\Ready标志};
+\draw[w] (115.2,61.6)--(104.0,70.1)--(120.7,61.6);
+\end{tikzpicture}

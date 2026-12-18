@@ -1,0 +1,50 @@
+% PDF physical 176; printed 168. Close question 15 and print the source answer key.
+\begin{bookmipslisting}[4]
+\bookmipsrow{}{add}{\$s3, \$s5, \$s4}{\#R[\$s3]\(\gets\)R[\$s5]+R[\$s4]}
+\bookmipsrow{exit:}{}{}{}
+\end{bookmipslisting}
+以上指令序列中，\bookblank 指令之间产生数据相关。
+\bookchoices[mode=two]{1 和 2、2 和 3}{1 和 2、2 和 3、3 和 4}{1 和 2、1 和 3}{1 和 2、1 和 3、2 和 3}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ16]
+以下是一段 MIPS 指令序列：
+\input{assets/code-ch06-load-use}
+以上指令序列中，第 1 和第 3、第 2 和第 3 条指令之间发生数据相关。假定采用“取指、译码/取数、执行、访存、写回”这种 5 段流水线方式，并控制在时钟的前半周期写寄存器堆，后半周期读寄存器堆，那么不采用“转发”技术时，需要在第 3 条指令前加入\bookblank 条空操作（nop）指令才能使这段程序不发生数据冒险。
+\bookchoices[mode=four]{1}{2}{3}{4}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ17]
+以下是一段 MIPS 指令序列：
+\input{assets/code-ch06-load-use}
+以上指令序列中，第 1 和第 3、第 2 和第 3 条指令之间发生数据相关。假定采用“取指、译码/取数、执行、访存、写回”这种 5 段流水线方式，那么在采用“转发”技术时，需要在第 3 条指令前加入\bookblank 条空操作（nop）指令才能使这段程序不发生数据冒险。
+\bookchoices[mode=four]{0}{1}{2}{3}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ18]
+以下有关超标量技术的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{超标量技术是指在流水线中采用更多的流水段个数}
+{超标量方式执行指令时可以同时发射多条指令至流水线中}
+{采用超标量技术的 CPU 中必须配置多个不同的功能部件}
+{采用超标量技术的目的是利用部件的并行性以提高指令吞吐率}
+\end{bookexercise}
+
+\begin{bookanswerkey}
+\bookanswercell{orgCh06ChoiceQ01}{D} & \bookanswercell{orgCh06ChoiceQ02}{A} &
+\bookanswercell{orgCh06ChoiceQ03}{B} & \bookanswercell{orgCh06ChoiceQ04}{B} &
+\bookanswercell{orgCh06ChoiceQ05}{A} & \bookanswercell{orgCh06ChoiceQ06}{D} &
+\bookanswercell{orgCh06ChoiceQ07}{B} & \bookanswercell{orgCh06ChoiceQ08}{C} &
+\bookanswercell{orgCh06ChoiceQ09}{A} & \bookanswercell{orgCh06ChoiceQ10}{D}\\
+\bookanswercell{orgCh06ChoiceQ11}{D} & \bookanswercell{orgCh06ChoiceQ12}{A} &
+\bookanswercell{orgCh06ChoiceQ13}{C} & \bookanswercell{orgCh06ChoiceQ14}{B} &
+\bookanswercell{orgCh06ChoiceQ15}{A} & \bookanswercell{orgCh06ChoiceQ16}{B} &
+\bookanswercell{orgCh06ChoiceQ17}{B} & \bookanswercell{orgCh06ChoiceQ18}{A}
+\end{bookanswerkey}
+
+\begin{bookselectedanalysis}
+\begin{bookanswerfor}{orgCh06ChoiceQ04}
+流水线数据通路中，控制信号也可以作用在流水段寄存器上，例如，当发生流水线阻塞时，通常需要保持流水段寄存器 IF/ID 中的指令不变，使得在随后的一个时钟周期内继续对其中的指令进行译码/取数，这样就需要有相应的控制信号作用在 IF/ID 上。同时，时钟信号也不是仅需要作用在流水段寄存器上，也需要作用于 PC 或其他功能部件上，例如，需要时钟信号作用于某个特定的电路，以产生前半个时钟周期写寄存器堆，后半个时钟周期读寄存器堆的控制信号。因此，选项 B 中的说法是错误的，答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh06ChoiceQ05}
+流水线 CPU 以最长功能段时间为基准确定时钟周期，通常要考虑流水段寄存器的%

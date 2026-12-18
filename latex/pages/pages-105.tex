@@ -1,0 +1,22 @@
+% The first instruction of this continuous listing is printed at the foot of p.104.
+\begin{bookisaannotated}
+fact:    addi $sp, $sp, -12          #generate stack frame
+         sw   $ra, 8($sp)            #save $ra on stack
+         sw   $fp, 4($sp)            #save $fp on stack
+         addi $fp, $sp, 0            #set $fp
+         sw   $a0, 0($fp)            #save $a0(n) on stack
+         slti $t0, $a0, 1            #if(n<1)$t0=1else $t0=0
+         bne  $t0, $zero, exit1      #if(n<1)goto exit1
+         addi $a0, $a0, -1           #n=n-1
+         jal  fact                   #call fact
+         lw   $t1, 0($fp)            #restore n
+         mul  $v0, $t1, $v0          #$v0=n*fact(n-1)
+         j    exit
+exit1:   addi $v0, $zero, 1           #$v0=1
+exit:    lw   $ra, 8($sp)            #restore $ra
+         lw   $fp, 4($sp)            #restore $fp
+         addi $sp, $sp, 12           #free stack frame
+         jr   $ra                   #return to caller
+\end{bookisaannotated}
+\end{bookanalysisfull}
+\end{bookexercise}

@@ -1,0 +1,27 @@
+% Assembly of sum_array begins on p.103 and is kept as one editable listing.
+\item 过程 compare：入口参数为 a 和 b，分别在 \texttt{\$a0} 和 \texttt{\$a1} 中，有一个返回参数，没有局部变量，是叶子过程，且过程体中没有用到任何保存寄存器，所以栈帧中不需要保留任何信息。
+\begin{bookisaannotated}
+compare:  move $v0, $zero           #起初返回值设定为0
+          beq  $a0, $a1, exit2      #if($a0=$a1)jump to exit2
+          slt  $t1, $a0, $a1        #if($a0<$a1)$t1=1else $t1=0
+          bne  $t1, $zero, exit2    #if($a0<$a1)jump to exit2
+          ori  $v0, $zero, 1        #返回值设定为1
+exit2:    jr   $ra
+\end{bookisaannotated}
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp22]
+以下是一个计算阶乘的 C 语言递归过程，请按照 MIPS 过程调用协议写出该递归过程对应的 MIPS 汇编语言程序，要求目标代码尽量短（提示：乘法运算可用乘法指令“\texttt{mul rd, rs, rt}”来实现）。
+\begin{bookisaannotated}
+int fact(int n)
+{
+    if  (n<1)
+        return(1);
+    else
+        return(n * fact(n-1));
+}
+\end{bookisaannotated}
+\begin{bookanalysisfull}
+过程 fact 有一个输入参数 n，按 MIPS 过程调用协议，n 应在 \texttt{\$a0} 中，返回参数应存放在 \texttt{\$v0} 中。过程内没有局部变量，故无须在其栈帧中保留局部变量所用空间；需递归调用 fact 过程，所以必须在其栈帧中保留返回地址 \texttt{\$ra}。过程体内全部使用临时寄存器 \texttt{\$t0}\(\sim\)\texttt{\$t9}，因而无须在其栈帧中保存通用寄存器。因为是递归调用，所以需在栈帧中保留输入参数。因而，该过程的栈帧中要保存的信息有返回地址 \texttt{\$ra}、帧指针 \texttt{\$fp} 和输入参数 \texttt{\$a0}，其栈帧空间大小至少为 \(4\times3=12\mathrm B\)。

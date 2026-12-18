@@ -1,0 +1,101 @@
+% Fig. 6.4, original physical 166: forwarding and load-use hardware.
+\begin{tikzpicture}[x=.189mm,y=-.179mm,
+ w/.style={draw=black!81,line width=.40pt},go/.style={w,->,>=latex},
+ tw/.style={w,<->,>=latex},ck/.style={w,dash pattern=on 2.7pt off 1.4pt},
+ en/.style={go,dash pattern=on 3pt off 1.35pt},
+ every node/.style={font=\fontsize{8.4pt}{9.8pt}\selectfont,align=center,inner sep=.35mm}]
+\def\pldot#1#2{\fill[black!80] (#1,#2) circle[radius=.52mm];}
+\foreach \x in {219,475,709}{\draw[ck] (\x,340)--(\x,390);\draw[w] (\x,392) circle[radius=.54mm];}
+\draw[tw] (220,355)--(474,355);
+\draw[tw] (476,355)--(708,355);
+\node[font=\bfseries\fontsize{8.5pt}{9.6pt}\selectfont] at (348,344) {Ex};
+\node[font=\bfseries\fontsize{8.5pt}{9.6pt}\selectfont] at (589,344) {Mem};
+\draw[w] (202,396) rectangle (237,665) (458,396) rectangle (493,665) (691,396) rectangle (727,665);
+\node[rotate=-90] at (218,525) {ID/Ex};
+\node[rotate=-90] at (476,525) {Ex/Mem};
+\node[rotate=-90] at (708,525) {Mem/Wr};
+
+% Forwarding select boxes and their ALU connections.
+\draw[w] (323,394)--(362,410)--(362,466)--(323,485)--cycle;
+\node[rotate=-90] at (353,440) {MUX};
+\node at (336,414) {00};\node at (336,440) {01};\node at (336,464) {10};
+\draw[go] (237,413)--(323,413);
+\draw[go] (289,440)--(323,440);
+\draw[go] (305,464)--(323,464);
+\draw[go] (362,441)--(393,441);
+\draw[w] (326,516)--(367,535)--(367,587)--(326,608)--cycle;
+\node[rotate=-90] at (355,561) {MUX};
+\node at (338,534) {00};\node at (338,553) {01};\node at (338,572) {10};\node at (338,591) {11};
+\draw[go] (237,533)--(326,533);
+\draw[go] (289,552)--(326,552);
+\draw[go] (305,572)--(326,572);
+\draw[go] (276,591)--(326,591);
+\draw[go] (367,560)--(393,560);
+\draw[w] (393,420)--(432,458)--(432,541)--(393,581)--(393,505)--(403,496)--(393,487)--cycle;
+\node at (403,448) {A};\node at (403,557) {B};
+\node[rotate=-90] at (414,497) {ALU};
+\foreach \y in {471,496,525}{\draw[go] (432,\y)--(458,\y);}
+
+% Register address select. Inputs and hazard-test source IDs preserve original taps.
+\node[anchor=east] at (231,586) {Rs};
+\node[anchor=east] at (231,603) {Rt};
+\node[anchor=east] at (231,621) {Rd};
+\draw[w] (401,602)--(431,614)--(431,645)--(401,658)--cycle;
+\node[rotate=-90] at (422,628) {MUX};
+\node at (409,617) {0};\node at (409,643) {1};
+\draw[go] (237,618)--(401,618);
+\draw[go] (251,643)--(401,643);
+\draw[go] (431,629)--(458,629);
+\draw[go] (237,586)--(263,586)--(263,693)--(556,693);
+\draw[go] (237,602)--(251,602)--(251,708)--(556,708);
+\pldot{251}{643}
+\draw[w] (235,727) rectangle (296,755);
+\node at (266,740) {扩展器};
+\draw[w] (276,727)--(276,591);
+\draw[en] (265,775)--(265,755);
+\node at (266,790) {\underline{ExtOp}};
+\draw[en] (414,777)--(414,657);
+\node at (414,790) {\underline{RegDst}};
+
+% Memory and writeback data paths.
+\draw[w] (568,438) rectangle (661,537);
+\node at (615,456) {DM};
+\node[anchor=west] at (572,493) {Adr};
+\node[anchor=west] at (572,519) {Di};
+\node[anchor=east] at (658,498) {Do};
+\draw[go] (493,496)--(568,496);
+\draw[go] (493,519)--(568,519);
+\draw[go] (661,499)--(691,499);
+\draw[go] (518,551)--(691,551);
+\draw[w] (518,496)--(518,679)--(289,679)--(289,440);
+\pldot{518}{496}\pldot{518}{551}\pldot{289}{552}
+\draw[w] (746,485)--(776,500)--(776,545)--(746,561)--cycle;
+\node[rotate=-90] at (765,524) {MUX};
+\node at (753,499) {1};\node at (753,549) {0};
+\draw[go] (727,499)--(746,499);
+\draw[go] (727,550)--(746,550);
+\draw[w] (776,523)--(795,523)--(795,758)--(305,758)--(305,464);
+\pldot{305}{572}
+\draw[en] (765,777)--(765,558);
+\node at (766,790) {\underline{MemtoReg}};
+
+% Forwarding detector's two destination IDs, write enables and operand selections.
+\draw[w] (556,668) rectangle (640,745);
+\node at (598,710) {转发检测\\单元};
+\draw[go] (493,629)--(691,629);
+\pldot{669}{629}
+\draw[go] (669,629)--(669,683)--(640,683);
+\node at (606,645) {Ex/Mem.regRd};
+\draw[go] (727,629)--(746,629)--(746,701)--(640,701);
+\node at (697,713) {Mem/Wr.regRd};
+\draw[go] (493,408)--(537,408)--(537,679)--(556,679);
+\node[anchor=south west] at (495,407) {Ex/Mem.RegWr};
+\draw[go] (727,406)--(819,406)--(819,730)--(640,730);
+\node[anchor=south west] at (729,404) {Mem/Wr.RegWr};
+\draw[go] (556,720)--(375,720)--(375,502)--(346,502)--(346,482);
+\draw[go] (556,737)--(342,737)--(342,607);
+\node[anchor=east] at (548,728) {ALUSrcA};
+\node[anchor=east] at (548,751) {ALUSrcB};
+\draw[en] (599,778)--(599,745);
+\node at (599,790) {\underline{ALUSrc}};
+\end{tikzpicture}

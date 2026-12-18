@@ -1,0 +1,47 @@
+\begin{bookexercise}[org_ch04_q23]
+假定编译器对 C 源程序中的变量和 MIPS 中寄存器进行了以下对应：变量 f、g、h、i 和 j 分别分配到寄存器 \texttt{\$s0}、\texttt{\$s1}、\texttt{\$s2}、\texttt{\$s3} 和 \texttt{\$s4}，并将一条 C 赋值语句编译后生成如下汇编代码序列：
+\begin{bookcsource}
+add     $t0, $s1, $s2
+add     $t1, $s3, $s4
+sub     $s0, $t0, $t1
+\end{bookcsource}
+请问这条 C 赋值语句是\bookblank。
+\bookchoices[mode=two,content=math]{\mathrm f=(\mathrm g+\mathrm i)-(\mathrm h+\mathrm j)}
+ {\mathrm f=(\mathrm g+\mathrm j)-(\mathrm h+\mathrm i)}
+ {\mathrm f=(\mathrm g+\mathrm h)-(\mathrm i+\mathrm j)}
+ {\mathrm f=(\mathrm i+\mathrm j)-(\mathrm g+\mathrm h)}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q24]
+以下有关调用指令（转子指令）的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+ {与高级语言源程序中的过程调用相对应，一次过程调用对应一条调用指令}
+ {指令执行时必须保留返回地址，调用指令随后一条指令的地址是返回地址}
+ {嵌套调用时返回地址通常保存在栈中，非嵌套调用时可保存在特定寄存器中}
+ {指令执行时将无条件转移到目标地址，转移目标地址无需在指令中明显给出}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q25]
+栈（stack）是一块采用\bookblank 方式进行数据存取的存储区，在大多数系统（如 MIPS）中，栈位于高端地址空间，向低地址方向动态增长。
+\bookchoices[mode=four]{顺序访问}{随机访问}{先进先出}{先进后出}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q26]
+以下有关栈（stack）和栈帧（stack frame）的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+ {栈区由若干个栈帧组成，每个栈帧对应一个过程或子程序}
+ {CPU 中必须有一个专门的栈指针寄存器，用来存放栈顶位置}
+ {访存指令不能访问栈中信息，必须提供专门的入栈和出栈指令}
+ {过程返回时，应通过修改栈指针寄存器将对应栈帧从栈中退出}
+\end{bookexercise}
+\begin{bookanswerkey}
+\bookanswercell{org_ch04_q01}{C} & \bookanswercell{org_ch04_q02}{D} & \bookanswercell{org_ch04_q03}{B} & \bookanswercell{org_ch04_q04}{D} & \bookanswercell{org_ch04_q05}{B} & \bookanswercell{org_ch04_q06}{C} & \bookanswercell{org_ch04_q07}{B} & \bookanswercell{org_ch04_q08}{A} & \bookanswercell{org_ch04_q09}{C} & \bookanswercell{org_ch04_q10}{B} \\
+\bookanswercell{org_ch04_q11}{D} & \bookanswercell{org_ch04_q12}{A} & \bookanswercell{org_ch04_q13}{C} & \bookanswercell{org_ch04_q14}{C} & \bookanswercell{org_ch04_q15}{D} & \bookanswercell{org_ch04_q16}{B} & \bookanswercell{org_ch04_q17}{A} & \bookanswercell{org_ch04_q18}{D} & \bookanswercell{org_ch04_q19}{D} & \bookanswercell{org_ch04_q20}{C} \\
+\bookanswercell{org_ch04_q21}{D} & \bookanswercell{org_ch04_q22}{C} & \bookanswercell{org_ch04_q23}{C} & \bookanswercell{org_ch04_q24}{D} & \bookanswercell{org_ch04_q25}{D} & \bookanswercell{org_ch04_q26}{C}
+\end{bookanswerkey}
+\begin{bookanswercommentary}
+\begin{bookanswerfor}{org_ch04_q01}
+CPU 在执行指令时，会根据指令中的操作码字段和寻址方式字段对寄存器中的内容进行解释，例如，若是基址寻址方式，则基址寄存器中的内容是一个基地址；若是寄存器直接寻址方式，则寄存器中的内容是操作数。答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch04_q02}
+所谓操作数为隐含指定方式，是指操作数的地址不在指令中明显给出，而是将操作数存放在一个默认的地方，如累加器中。CPU 执行指令时，总是到默认的特定的地方去取操作数。显然，单地址双目运算类指令中的一个操作数只能采用隐含指定方式。答案为选项 D。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch04_q03}
+指令长度为 16 位，每个地址码占 4 位，对于三地址指令，地址码占 12 位，操作码占 4 位，最多 16 种编码，15 条指令用掉 15 种编码 \(0000\sim1110\)，还剩一种编码 1111；对于二地址指令，高 4 位操作码一定是 1111，低位的地址码占 8 位，剩下的中间操作码还有 4 位，最多可以有 16 种编码，8 条指令用掉 8 种编码 1111 0 000\(\sim\)1111 0 111；对于一地址指令，高 5%

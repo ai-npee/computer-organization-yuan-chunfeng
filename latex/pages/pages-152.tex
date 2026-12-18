@@ -1,0 +1,18 @@
+% PDF physical 160; printed 152.
+\noindent \(\mu\mathrm{addr}=\mu\mathrm{addr}+1\)；对于第 17 状态的分支 2，若 \(\mathrm{ZF}=0\)，则 Next \(\mu\mathrm{addr}=00000\)，否则 Next \(\mu\mathrm{addr}=\mu\mathrm{addr}+1\)；对于第 24 状态的分支 3，若 \(\mathrm{ZF}=0\)，则 Next \(\mu\mathrm{addr}=01101\)，否则 Next \(\mu\mathrm{addr}=\mu\mathrm{addr}+1\)。因此，分支 1 和分支 2 处可以各用一个 MUX 实现，根据 ZF 的值选择将 00000 还是 \(\mu\mathrm{addr}+1\) 输出作为 Next \(\mu\)addr。分支 3 处用一个地址修改逻辑，当 \(\mathrm{ZF}=0\) 时，将输入 11001 改为 01101，当 \(\mathrm{ZF}=1\) 时不修改。
+
+对应的下条微地址生成逻辑如\bookfigref{orgCh05FigureNextBcmp}所示，在此假定采用计数器法。
+
+\begin{bookcircuitfigure}{题 \bookquestionref{orgCh05CompQ20} 中的下条微地址生成逻辑}{orgCh05FigureNextBcmp}
+\input{assets/fig-ch05-next-microaddr}
+\end{bookcircuitfigure}
+
+\item 假定 bcmp 指令的比较次数为 \(n(n\ne0)\)，根据上述有限状态机可知，最坏情况下用硬件实现该指令所需的时钟周期数为 \(2+1+12n+1=4+12n\)；而根据第 \bookquestionref{orgCh05CompQ19} 题给定的指令序列可知。最坏情况下用软件实现所需的时钟周期数为 \(10n+3+6n+4+12n=7+28n\)。因此，硬件实现比软件实现至少快一倍多。硬件实现比软件快的原因主要有两个：\yrcircled{1} 软件方式下，指令序列中的每条指令都要取指令、译码/取数；而硬件实现时不需要。\yrcircled{2} 软件方式下，每条指令都要保存结果，下条指令用时再取；而硬件方式下，中间数据可以直接使用，无须先存后取。
+\item 因为本指令在执行过程中可能需要多次写寄存器，因此，不能用单周期数据通路实现。假设能用的话，因为单周期数据通路的时钟周期以最复杂指令为准，因此，这个复杂指令会大大延长时钟周期，此时，用软件实现更合算。
+\item 如果 rt1 和 rt2 不用在指令中明显给出，即不用通用寄存器而改用内部寄存器的话，则可大大简化数据通路，减少控制信号和时钟周期数，并且可减少被该指令破坏的通用寄存器的个数。但是，因为要额外增加专用的内部临时寄存器，其硬件成本会更高。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ21]
+假设微程序控制器容量为 \(1024\times48\) 位，微程序可在整个控存内实现转移，反映所有指令执行状态转换的有限状态机中有 4 个分支点，采用水平型微指令格式，并采用断定法%

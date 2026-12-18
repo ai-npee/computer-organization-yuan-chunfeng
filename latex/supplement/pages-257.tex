@@ -1,0 +1,26 @@
+% Physical 265, printed 257.
+\noindent 子选择过小，则对应下一个逻辑扇区的物理扇区已转过磁头，需等待磁盘再转一圈后才能读写；如果交错因子选取过大，则对应下一个逻辑扇区的物理扇区还未转到磁头处，需要继续等待。因此，选择合适的交错因子，可使当前扇区到下一个待读写的逻辑扇区之间没有等待时间或具有最短的等待时间，从而明显提高硬盘的读写速度。因此，\bookfigpartref{orgCh08FigDiskSectorNumbering}{orgCh08FigDiskSectorInterleaved}{b}所示的交叉编号方式可能具有更好的性能。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ2]
+假定有一个磁盘存储器，磁盘片外径为 355.6mm，有 20 个记录面，每面有 51mm 区域用于记录信息，道密度为 3.92tpm（道/毫米），位密度为 90bpm（位/毫米），转速为 2400rpm，道间移动时间为 0.2ms。请问：
+\begin{booklabparts}
+\item 磁盘容量约为多少？如果道密度和位密度同时扩大为 100 倍，则容量约为多少？
+\item 平均存取时间和平均数据传输率各为多少？
+\item 如果在道密度和位密度同时扩大为 100 倍的同时转速扩大为 3 倍，则平均存取时间和平均数据传输率各为多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 每面磁道数为 \(51\times3.92\approx200\) 道，给出的位密度是指最内圈上的位密度。所以，最内圈周长为 \(3.14\times(355.6-2\times51)\approx796.3\mathrm{mm}\)，故每道信息量为 \(796.3\times90\approx71664\mathrm{b}\)，因此，磁盘容量为 \(20\times200\times71664=286656000\mathrm{b}\approx273\mathrm{Mb}\)（\(1\mathrm{M}=2^{20}\)）。若道密度和位密度同时扩大为 100 倍，则磁道数扩大为 100 倍，每道容量扩大为 100 倍，所以整个盘组容量扩大为 10000 倍，磁盘容量大约为 \(273\mathrm{M}\times10^4\) 位 \(\approx2666\mathrm{Gb}\approx333\mathrm{GB}\)（\(1\mathrm{G}=2^{30}\)）。
+
+\item 平均寻道时间为 \((199\times0.2+0)/2=19.9\mathrm{ms}\)；转一圈的时间为 \(60\times1000/2400=25\mathrm{ms}\)，平均（旋转）等待时间为 \((25+0)/2=12.5\mathrm{ms}\)。平均存取时间为平均寻道时间与平均寻道时间之和，即 \(19.9+12.5=32.4\mathrm{ms}\)。平均数据传输率为 \(71664\times10^3/25\approx2.87\mathrm{Mb/s}\)（\(1\mathrm{M}=10^6\)）。
+
+\item 道密度扩大为 100 倍，则平均寻道时间约为 \((19999\times0.002+0)/2=20\mathrm{ms}\)；转速扩大为 3 倍，则转一圈的时间缩短为 \(25/3=8.33\mathrm{ms}\)，平均等待时间缩短为 \(8.33/2=4.2\mathrm{ms}\)，故平均存取时间为 \(20+4.2=24.2\mathrm{ms}\)。位密度扩大为 100 倍，则每道容量扩大为 100 倍，转速扩大为 3 倍，则转一圈的时间缩短为 \(1/3\)，因此，平均数据传输率共扩大为 \(100\times3=300\) 倍，即平均数据传输率为 \(300\times2.87=861\mathrm{Mb/s}\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ3]
+假定一个程序重复完成以下操作：将磁盘上一个 4KB 的数据块读出，进行相应处理后，写回到磁盘的另外一个数据区。各数据块内信息在磁盘上连续存放，数据块随机地位于磁盘的一个磁道上。磁盘转速为 7200rpm，平均寻道时间为 10ms，磁盘最大数据传输率为 40MBps，磁盘控制器的开销为 2ms，没有其他程序使用磁盘和处理器，并且磁盘读写操作和磁盘数据的处理时间不重叠。若程序对磁盘数据的处理需要 20\,000 个时钟周期，处理器时钟频率为 500MHz，则该程序完成一次数据块“读出—处理—写回”操作所需的时间为多少？每秒可以完成多少次这样的数据块操作？
+\begin{bookanalysisfull}[tight]
+磁盘旋转一圈的时间为 \(1000/(7200/60)\approx8.33\mathrm{ms}\)，故平均旋转等待时间约为 \(8.33/2\approx4.17\mathrm{ms}\)。因为数据块内信息连续，所以，一个数据块的传输时间为 \(4\times2^{10}/(40\times10^6)=0.1024\mathrm{ms}\)，因而数据块的平均读取或写回时间为 \(2+10+4.17+0.1024\approx16.27\mathrm{ms}\)。数据块的处理时间为 \(20000/(500\times10^6)\times1000=0.04\mathrm{ms}\)。因为数据块随机存放在某个磁道上，所%
+% p258 continues.

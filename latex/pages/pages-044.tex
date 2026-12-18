@@ -1,0 +1,24 @@
+$S_2$ &0&0&1&1&0&0&1&1&0&0&1&1&0&0&1&1&0&0&1&1&0\\
+$S_1$ &1&0&1&0&1&0&1&0&1&0&1&0&1&0&1&0&1&0&1&0&1\\
+\end{bookbitmatrix}
+根据上表，得到各个校验位的计算公式如下：
+\[
+\begin{aligned}
+P_1&=M_1\oplus M_2\oplus M_3\oplus M_4\oplus M_5\oplus M_7\oplus M_9\oplus M_{11}\oplus M_{12}\oplus M_{14}\oplus M_{16}\\
+P_2&=M_1\oplus M_3\oplus M_4\oplus M_6\oplus M_7\oplus M_{10}\oplus M_{11}\oplus M_{13}\oplus M_{14}\\
+P_3&=M_2\oplus M_3\oplus M_4\oplus M_8\oplus M_9\oplus M_{10}\oplus M_{11}\oplus M_{15}\oplus M_{16}\\
+P_4&=M_5\oplus M_6\oplus M_7\oplus M_8\oplus M_9\oplus M_{10}\oplus M_{11}\\
+P_5&=M_{12}\oplus M_{13}\oplus M_{14}\oplus M_{15}\oplus M_{16}
+\end{aligned}
+\]
+当数据字为 0111 1000 1101 0010B 时，代入上述公式，得到校验位 \(P=P_5P_4P_3P_2P_1=00011\mathrm B\)。若第 5 位数据 \(M_5\) 出错时，数据字变为 0111 1000 1100 0010B，代入上述公式，得到 \(P'=P'_5 P'_4 P'_3 P'_2 P'_1=01010\mathrm B\)，因而，故障字 \(S=S_5S_4S_3S_2S_1=00011\oplus01010=01001\mathrm B\)，从上表可知，\(M_5\) 出错。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookclosingexercise}{org_ch02_comp28}
+假设要传送的数据信息为 111 0001B，若约定的生成多项式为：\(G(x)=x^3+1\)，则校验码为多少？假定在接收端接收到的数据信息为 111 0011B，说明如何正确检测其错误，写出检测过程。
+\begin{bookanalysisfull}
+原数据信息为 111 0001B，对应的报文多项式为 \(M(x)=x^6+x^5+x^4+1\)，生成多项式的位数为 4 位，因此，校验码的位数为 3 位。在原数据信息后面添加 3 个 0，得到 \(M'(x)=x^3M(x)=x^9+x^8+x^7+x^3\)，用 \(M'(x)\) 去模 2 除 \(G(x)\)，得到余数 110B，因此，在发送端要传送的 CRC 码为 111 0001 110B。在接收端收到的数据位为 111 0011B，假定 CRC 码中的校验位在传送过程中没有出错，在接收端还是 110B，则在接收端对数据校验时，将接收端的 CRC 码 111 0011 110B 用生成多项式 \(G(x)\) 进行模 2 除，得到的余数为 010B，余数不为 0，表明传输时发生了错误。
+\end{bookanalysisfull}
+\end{bookclosingexercise}
+\end{bookselectsection}
+\end{bookchapter}

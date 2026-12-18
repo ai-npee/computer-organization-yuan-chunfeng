@@ -1,0 +1,32 @@
+% Physical 264, printed 256. End of 8.5, start of 8.6.
+\enlargethispage{.65\baselineskip}
+\noindent 选项 D 的说法是错误的，在以下两种情况下不正确：\yrcircled{1}关中断（禁止中断）时，虽然有中断请求发生并在一条指令执行结束，CPU 因为不允许响应中断而不会进入中断响应周期；\yrcircled{2}当有中断请求的请求源被屏蔽（由中断控制器的中断屏蔽字寄存器的相应屏蔽位进行屏蔽）时，因为对应的中断请求源被屏蔽了，因此中断控制器无法向 CPU 发出中断请求信号。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh08ChoiceQ48}
+叙述\yrcircled{1}显然是正确的。DMA 控制器向 CPU 提出 DMA 请求，是希望 CPU 让出总线控制权，由 DMA 控制器控制总线，完成外设和主存之间的数据传送。
+
+叙述\yrcircled{2}显然是错误的。DMA 方式适合用于进行块传送的高速设备。
+
+叙述\yrcircled{3}是错误的。DMA 方式下，在 DMA 控制器进行具体的数据传送之前，需要 CPU 执行初始化程序，来对 DMA 控制器进行初始化处理，包括设置传送数据个数、内存起始地址等参数。
+
+叙述\yrcircled{4}是正确的。DMA 方式下，当 DMA 控制器完成具体的数据传送之后，会向 CPU 发送“DMA 结束”中断请求，CPU 执行相应的中断服务程序，进行数据校验等后处理工作。
+
+答案是选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh08ChoiceQ50}
+选项 D 的说法是不正确的。中断服务程序需要完成 CPU 与 I/O 接口之间的数据交换，因而要能够通过发送控制命令字来启动外设，即能够直接控制 I/O 硬件。因此，驱动程序和中断服务程序属于和设备相关的 I/O 软件部分。答案为选项 D。
+\end{bookanswerfor}
+\end{bookselectedanalysis}
+\end{bookscopedexercises}
+
+\begin{bookscopedexercises}{分析应用题}\label{orgCh08Applied}
+\begin{bookexercise}[orgCh08CompQ1]
+对于磁盘来说，扇区的编号方式直接影响磁盘数据的读写时间。\bookfigref{orgCh08FigDiskSectorNumbering}所示的两种扇区编号方式中，哪一种编号方式可能具有更好的性能？
+\begin{booklabfigure}{磁盘扇区编号方式}{orgCh08FigDiskSectorNumbering}
+\input{supplement/fig-ch08-disk-sector-numbering}
+\end{booklabfigure}
+\begin{bookanalysisfull}[tight]
+交错因子是指每两个连续逻辑扇区之间所间隔的物理扇区数。显然，\bookfigpartref{orgCh08FigDiskSectorNumbering}{orgCh08FigDiskSectorContiguous}{a}所示的交错因子是 0，\bookfigpartref{orgCh08FigDiskSectorNumbering}{orgCh08FigDiskSectorInterleaved}{b}所示的交错因子是 2。交错因子是硬盘低级格式化时需要给定的一个主要参数，其具体数值视硬盘类型而定。交错因子对硬盘的存取速度有很大影响。虽然硬盘的物理扇区在磁道上是连续排列的，但进行格式化后的逻辑扇区却是交叉排列的，也就是说，连续的物理扇区对应不连续的逻辑扇区。
+
+硬盘每当访问一个逻辑扇区后，需等待主机将该扇区的输出数据处理完毕后才能进行下一个扇区的读写。在这个等待过程中，硬盘可能已经转过了几个物理扇区。如果交错因%
+% p257 continues.

@@ -1,0 +1,35 @@
+% PDF physical 177; printed 169. End of 6.5, followed by first analysis exercise.
+\noindent 延时，但是，本题忽略这个时间，因此，该计算机 CPU 时钟周期至少是 90ns，答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh06ChoiceQ07}
+流水线数据通路中，所有功能部件都属于组合逻辑，每个功能部件在每条指令中都只被用一次，因而不可能在不同的流水段中被使用。选项 C 的说法是错误的，答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh06ChoiceQ08}
+执行空操作指令时只要保证最终没有信息写入任何寄存器和存储单元就行，因此，空指令的执行不会引起指令流水线阻塞，而访存冲突（两条以上指令同时要求访问同一个存储器）、指令数据相关和 cache 缺失这三种情况的发生都会导致指令无法正常执行下去，从而引起指令流水线阻塞。答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh06ChoiceQ16}
+不采用“转发”技术时，需要在第 3 条指令前加入两条空操作（nop）指令才能使这段程序不发生数据冒险，如\bookfigref{orgCh06PipelineTwoNops}所示。答案为选项 B。
+\end{bookanswerfor}
+
+\begin{bookcircuitfigure}{加入两条 nop 指令的情况}{orgCh06PipelineTwoNops}
+\input{assets/fig-ch06-two-nops}
+\end{bookcircuitfigure}
+\end{bookselectedanalysis}
+\end{bookscopedexercises}
+
+\begin{bookscopedexercises}{分析应用题}
+\begin{bookexercise}[orgCh06CompQ01]
+假定某计算机工程师想设计一个新 CPU，其中运行的一个典型程序的核心模块需要执行一百万条指令，每条指令执行时间为 100ps。
+\begin{booksubparts}
+\item 在非流水线处理器上执行该程序大约需要花多长时间？
+\item 若新 CPU 是一个 20 级流水线处理器，执行上述同样的程序，理想情况下，它比非流水线处理器快多少？
+\item 实际流水线并不是理想的，流水段之间的数据传送会有额外开销。这些开销是否会影响指令执行时间（instruction latency）和指令吞吐率（instruction throughput）？
+\end{booksubparts}
+\begin{bookanalysisfull}[tight]
+\begin{booksubparts}
+\item 非流水线处理器上执行该程序的时间大约为 \(100\,\mathrm{ps}\times10^{6}=100\,\mu\mathrm{s}\)。
+\item 若在一个 20 级流水线的处理器上执行，忽略流水段之间的寄存器延时，理想情况下，每个时钟周期为 \(100/20=5\,\mathrm{ps}\)，所以，程序执行时间大约为 \(5\times10^{6}=5\,\mu\mathrm{s}\)，因此，大约快 \(100/5=20\) 倍。
+\item 流水段之间数据的传递产生的额外开销，使得一条指令的执行时间被延长，即影响了指令执行时间；同时也延长了每个流水段的时间，即影响了指令吞吐率。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}

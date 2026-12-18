@@ -1,0 +1,22 @@
+% The original above Figure 7.1 is an unnumbered address-range diagram.
+\begin{tikzpicture}[x=1mm,y=-1mm,
+ every node/.style={font=\fontsize{9pt}{11pt}\selectfont,inner sep=.4mm},
+ memoryrange/.style={line width=.38pt,draw=black!84}]
+ \foreach \n in {0,...,15}{\node at ({4.5*\n},0){\(A_{\number\numexpr15-\n\relax}\)};}
+ \foreach \n/\romans/\romend/\ramstart/\ramend in
+ {0/0/0/0/0,1/1/1/1/1,2/1/1/1/1,3/0/0/0/0,4/0/0/1/1,5/0/1/0/0,
+  6/0/1/0/1,7/0/1/0/1,8/0/1/0/1,9/0/1/0/1,10/0/1/0/1,11/0/1/0/1,
+  12/0/1/0/1,13/0/1/0/1,14/0/1/0/1,15/0/1/0/1}{%
+  \node at ({4.5*\n},4.7){\romans};
+  \node at ({4.5*\n},14.3){\romend};
+  \node at ({4.5*\n},22.5){\ramstart};
+  \node at ({4.5*\n},32.4){\ramend};}
+ \draw[memoryrange] (6.9,2.1) rectangle (19.8,16.8);
+ \draw[memoryrange] (6.9,19.9) rectangle (24.8,35.0);
+ \node at (35.4,9.1){\(\vdots\)};
+ \node at (35.4,27.1){\(\vdots\)};
+ \draw[memoryrange,decorate,decoration={brace,amplitude=1.65mm}] (71.2,3.4)--(71.2,15.7);
+ \draw[memoryrange,decorate,decoration={brace,amplitude=1.65mm}] (71.2,21.0)--(71.2,33.5);
+ \node[anchor=west,align=center] at (75,9.2){ROM区\\\(2\mathrm{K}\times8\)位};
+ \node[anchor=west,align=center] at (75,27.4){RAM区\\\(1\mathrm{K}\times8\)位};
+\end{tikzpicture}

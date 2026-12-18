@@ -1,0 +1,35 @@
+% PDF physical 219; printed 211. Last locality example (printed open braces retained), Q11 begins.
+\begin{booklabparts}[4]
+\item 时间局部性和空间局部性都差的程序片段：
+\begin{bookcachecode}
+for(j=0; j<1000; j++)
+    for(i=0; i<1000; i++){
+        sum=sum+a[i][j];
+for(j=0; j<1000; j++)
+    for(i=0; i<1000; i++){
+        product=product*a[i][j];
+for(j=0; j<1000; j++)
+    for(i=0; i<1000; i++){
+        square=square+a[i][j]*a[i][j];
+\end{bookcachecode}
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ11]
+假定某计算机的主存地址空间大小为 64KB，按字节编址；cache 采用 4 路组相联映射、LRU 替换和写回（write back）策略，能存放 4KB 数据，主存与 cache 之间交换的主存块的大小为 64B。请回答下列问题：
+\begin{booklabparts}
+\item 主存地址字段如何划分？要求说明每个字段的含义、位数和在主存地址中的位置。
+\item cache 的总容量有多少位？
+\item 若 cache 初始为空，CPU 依次从 0 号地址单元顺序访问到 4344 号单元，共重复访问 16 次。cache 存取时间为 20ns，主存存取时间为 200ns，试估计 CPU 访存的平均时间。
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item cache 的行数为 \(4\mathrm{KB}/64\mathrm{B}=64\)；因为采用 4 路组相联，所以每组有 4 行，共 16 组。主存地址空间大小为 64KB，按字节编址，所以主存地址有 16 位，其中低 6 位为块内地址，中间 4 位为组号（组索引），高 6 位为标记。
+\item 因为采用写回策略，所以 cache 每行中要有一个修改位（dirty bit）；因为每组有 4 行，所以每行有两位 LRU 位。此外，每行还有 6 位标记、1 位有效位和 64B 数据，共有 64 行，故总容量为 \(64\times(6+1+1+2+64\times8)=33408\) 位。
+\item 因为块大小为 64B，CPU 总共访问了 4345 个单元，因为 \(4345/64\approx67.89\)，所以第 0～4344 单元应该对应前 68 块（第 0～67 块），也即 CPU 访问过程是对主存的前 68 块连续访问 16 次。\bookfigref{orgCh07CacheGroupMapping}给出了访问过程中主存块和 cache 行之间的映射关系。图中列方向是 cache 的 16 个组，行方向是每组的 4 行。
+\begin{booklabfigure}{题 \bookquestionref{orgCh07CompQ11} 中 cache 组和主存块之间的映射}{orgCh07CacheGroupMapping}
+\input{assets/fig-ch07-cache-group-mapping}
+\end{booklabfigure}
+\end{booklabparts}
+
+主存的第 0～15 块分别对应 cache 的第 0～15 组，可以放在对应组的任意一行中，在此\par

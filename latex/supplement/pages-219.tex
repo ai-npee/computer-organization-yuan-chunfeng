@@ -1,0 +1,22 @@
+% PDF physical 227; printed 219. Q18 solution, Fig. 7.6, Q19 begins.
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 程序段 A、B 和 C 中，都是每个数组元素只被访问一次，所以都没有时间局部性；程序段 A 访问顺序和存放顺序一致，所以，空间局部性好；程序段 B 访问顺序和存放顺序不一致，所以，空间局部性不好；程序段 C 的访问顺序和存放顺序部分一致，所以空间局部性的优劣介于程序 A 和 B 之间。
+
+\item cache 的行数为 \(512\mathrm{B}/32\mathrm{B}=16\)；square 数组首地址为 \(00000\mathrm{C}80\mathrm{H}=0\cdots01100100\)\linebreak \(00000\mathrm{B}\)，因为最低 5 位地址为全 0，说明 square 数组正好是主存第 1100100B（100）块的起始地址。所以数组从主存第 100 块开始存放，一个数组元素占 \(4\times4\mathrm{B}=16\mathrm{B}\)，所以每 2 个数组元素占用一个主存块。\(8\times8\) 的数组共占用 32 个主存块，正好是 cache 数据区大小的 2 倍。因为 \(100\bmod16=4\)，所以主存第 100 块映射到的 cache 行号为 4。主存中的数组元素与 cache 行的映射关系如\bookfigref{orgCh07FigureSquareCacheMap}所示。
+\begin{booklabfigure}{主存中数组元素与 cache 行的映射关系}{orgCh07FigureSquareCacheMap}
+\input{supplement/fig-ch07-square-cache-map}
+\end{booklabfigure}
+
+\item 对于程序段 A：每两个数组元素（共涉及 8 次写操作）装入到一个 cache 行中，总是第一次访问时未命中，后面 7 次都命中，所以，总的写操作次数为 \(64\times4=256\) 次，写不命中次数为 \(256\times1/8=32\) 次，因而写缺失率为 12.5\%。
+
+对于程序段 B：每两个数组元素（共涉及 8 次写操作）装入到一个 cache 行中，但总是只有一个数组元素（涉及 4 次写操作）在被淘汰之前被访问，并且总是第一次不命中，后面 3 次都命中。即写不命中次数为 \(256\times1/4=64\) 次，因而写缺失率为 25\%。
+
+对于程序段 C：第一个循环共访问 64 次，每次装入两个数组元素，第一次不命中，第二次命中；第二个循环，共访问 \(64\times3\) 次，每两个数组元素（共涉及 6 次写操作）装入到一个 cache 行中，并且总是第一次不命中，后面 5 次都命中。所以总的写不命中次数为 \(32+(3\times64)\times1/6=64\) 次，因而总的写缺失率为 25\%。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ19]
+已知 cache1 采用直接映射方式，共 16 行，块大小为 1 个字，缺失损失为 8 个时钟周期；cache2 也采用直接映射方式，共 4 行，块大小为 4 个字，缺失损失为 11 个时钟周期。假%
+% p220 begins with “定开始时…”

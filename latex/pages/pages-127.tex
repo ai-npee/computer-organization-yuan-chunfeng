@@ -1,0 +1,34 @@
+% Printed p.127; original PDF physical p.135
+\newpage\noindent
+下个时钟到来后，数据能存储在状态单元中。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{如何确定单周期数据通路的时钟周期长度？}
+\begin{bookshortanswer}
+单周期数据通路指每条指令的执行在一个时钟周期内完成，即 CPI$=1$。因此，在单周期数据通路中，每当一个时钟有效边沿到来时，开始一条指令的执行，所有指令都要求在一个时钟周期内能够完成，下个时钟有效边沿到来时，上个时钟周期完成的指令的结果被写到目的寄存器或存储器，同时上个时钟周期内计算出的指令的地址被打入 PC，一段时间（clock-to-Q）延迟后，PC 的值被送到指令存储器，开始取下条指令并执行。所以，单周期数据通路的时钟周期的长度应该以最复杂的指令所需的执行时间为准来确定，以保证所有指令都能在一个时钟周期内完成。
+
+因为单周期数据通路中指令的执行结果总是在下个时钟到来时才被写到状态单元，所以，整个指令执行过程都是在组合逻辑电路中进行的，没有中间结果的保存。以 MIPS 中复杂的 lw 指令为例，一个时钟的宽度应该包括：PC 的锁存时间（PC’s clock-to-Q）、取指时间（instruction memory access time）、寄存器堆存取时间（register file access time）、ALU 运算延时（ALU delay）、数据存储器存取时间（data memory access time）、寄存器堆建立时间（register file setup time）和时钟偏移（clock skew）。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{单周期数据通路中，控制信号何时发出？}
+\begin{bookshortanswer}
+单周期数据通路中，每条指令在一个周期内完成，所有控制信号同时产生，在指令取出后，指令操作码字段及相关的控制字段送到控制逻辑，由控制逻辑统一得到各个控制信号，每个控制信号被送到相应的控制点，一直作用在数据通路中，直到下一条指令执行过程中产生新的控制信号。例如，假定作用在 ALU 上的控制信号 ALUCtrl 为 001 时，ALU 做加法；为 010 时，做减法；为 011 时做与操作……那么，执行加法指令 Add 时，操作信号 ALUCtrl 一直以 001 作用在 ALU 的操作控制端上，若下一条为减法指令 Sub，则该指令被取出译码后从控制逻辑送出的 ALUCtrl 信号的取值就变为 010，在执行减法过程中，操作信号 ALUCtrl 一直以 010 作用在 ALU 的操作控制端上。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{如何确定多周期数据通路的时钟周期长度？}
+\begin{bookshortanswer}
+多周期数据通路通过把指令的执行分成多个阶段来实现，即 CPI$\geq 1$。规定每个阶段在一个时钟周期内完成，时钟周期以最复杂的阶段所花时间为准，阶段的划分原则是：将一条指令的执行过程尽量分成大致相等的若干阶段。这样，可以使得时钟周期尽量短。
+
+在多周期数据通路中，一条指令的执行由多个时钟周期来控制。不同的指令所含的时钟周期数不同。复杂指令所含的时钟周期数多于简单指令的时钟周期数。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{多周期数据通路中，控制信号何时发出？}
+\begin{bookshortanswer}
+多周期数据通路中，每条指令的执行分成若干个阶段完成，每来一个时钟，就进入到下一个阶段。因为在数据通路中每个不同的阶段将完成不同的功能，所以控制信号在每个时钟到来的时候改变其值。因此，和单周期数据通路不同，同一个控制信号的取值在一个指令周期中可能改变多次。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{为什么很少有机器采用单周期数据通路？}
+\begin{bookshortanswer}
+因为单周期数据通路以最复杂指令所需时间为准来设计时钟周期，每条指令的执行时间都一样，是极大的浪费。
+\end{bookshortanswer}
+\end{bookfaq}

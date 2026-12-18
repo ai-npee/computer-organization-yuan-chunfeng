@@ -1,0 +1,30 @@
+% PDF physical 201; printed 193. Page fault, TLB, and memory-management terminology.
+\noindent 而决定是否马上被替换。所以，也称为替换控制位。
+\end{bookterm}
+\begin{bookterm}{访问方式位}{access bit}
+用来表示该页的读写权限。例如，代码段所在页的访问方式一般是“执行/只读”；共享数据段所在页一般是“只读”；私有数据段所在页一般是“可读可写”。也称为访问控制位或存取权限位。
+\end{bookterm}
+\begin{bookterm}{缺页}{page fault}
+需要访问的页不在内存中时，则发生“缺页”异常。通过检查“有效位”就可以判断是否“缺页”。
+\end{bookterm}
+\begin{bookterm}{交换（swapping）/页面调度}{paging}
+缺页时，需要把所缺页面从磁盘调到主存中，这个过程称为“页面换入”（或磁盘调入）；当需要从主存淘汰一页到磁盘时，称为“页面换出”（或调出磁盘）。页面换入/换出称为交换（swapping）或页面调度（paging）。
+\end{bookterm}
+\begin{bookterm}{按需调度页面}{demand paging}
+只有发生“缺页”时才换入页面。大部分现代计算机系统都使用这种策略进行存储管理。
+\end{bookterm}
+\begin{bookterm}{LRU 页}{Least Recently Used page}
+指最近最少使用的页。通过检查“使用位”可以找到 LRU 页。
+\end{bookterm}
+\begin{bookterm}{快表}{Translation Lookaside Buffer，TLB}
+用一个特殊的 cache 来跟踪记录最近用过的页表表项。因为页表表项主要用于地址转换，所以把这种特殊的 cache 称为转换后援缓冲器（Translation-Lookaside Buffer，TLB）。因为在 TLB 中查找页表项速度很快，所以 TLB 也被称为快表。TLB 通常很小，在高端机器中也通常不超过 128～256 项，一般用全相联方式，中等性能机器多用小的组相联方式。
+\end{bookterm}
+\begin{bookterm}{分页式虚拟存储器}{paging VM}
+分页式虚拟存储器的主要思想是，把主存储器分成固定长且比较小的存储块（称为页框），虚拟地址空间也被划分成等长的程序块（称为页）。操作系统把当前用到的页装入到空闲的主存存储块中。所以分页方式是按固定长的页进行分配和调度的。逻辑地址由页号和页内偏移量组成。
+\end{bookterm}
+\begin{bookterm}{分段式虚拟存储器}{segmentation VM}
+分段式虚拟存储器与分页式不同。分页式使用固定大小的块进行管理，而分段方式采用变长块的机制管理存储器。“段”是按照程序的逻辑结构划分而成的多个相对独立的部分，例如过程、子程序、数据表、阵列等。操作系统在进行虚拟空间和主存空间对应时，按程序中实际的段来分配主存空间，每个段在主存中的起始位置记录在段表中，并附以“段长”项。段表本身也是主存中的一个可再定位段。一个大程序由多个代码段和多个数据段构成。逻辑地址由段号和段内地址组成。
+\end{bookterm}
+\begin{bookterm}{段页式虚拟存储器}{paged segmentation VM}
+分段和分页相结合的方式。程序按独立模块分段，段内再分成固定大小的页，主存分配时仍以页为基本单位。用段表和页表（每段一个）进行两级定位管理。逻辑地址由段地址、页地址和偏移量三个字段构成。根据段地址到段表中查阅与该段相应的页表指针，转向页表，然后根据页地址从页表中查到该页在主存中的实页号，与偏移量相加得到物理地址。
+\end{bookterm}

@@ -1,0 +1,23 @@
+% Physical 278, printed 270. Q23 continued.
+\begin{booklabparts}[5]
+\item 如果设备的速度提高到 5MB/s，则上述 4 种方式中，哪些是不可行的？为什么？对于可行的方式，计算出 CPU 在该设备 I/O 操作上所用的时间占整个 CPU 时间的百分比。
+\item 如果外设不是成块传送设备，而是字符型设备，CPU 每处理完一个字节后都要重新启动外设，外设在启动后 0.02ms 时间准备好一个字节。每个字节的读取、处理（包括启动下次操作）并存入内存缓冲区还是需要 1000 个时钟周期，假定 CPU 总是在查询到就绪后立即启动外设或在中断服务程序执行了 20 条指令后启动外设，则在（1）～（3）三种方式下，CPU 在该设备的 I/O 操作上所用的时间占整个 CPU 时间的百分比分别是多少？
+\item 根据对以上各种数据进行分析，你可以得出哪些结论？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+主频为 1GHz，所以，时钟周期为 \(1/(1\times10^9)=10^{-9}\mathrm{s}=1\mathrm{ns}\)。因为每个字节的读取、处理并存入内存缓冲区需要 1000 个时钟周期，所以，对于像程序查询和中断等用软件实现输入输出的方式，CPU 为每个字节传送所用的时间至少为 \(1000\times1=1000\mathrm{ns}=1\,\mu\mathrm{s}\)。在 50kB/s 的数据传输率下，设备每隔 \(1/(50\times10^3)=2\times10^{-5}\mathrm{s}=20\,\mu\mathrm{s}\) 准备好一个字节，因而读取 1000B 的时间为 \(1000\times20=20000\,\mu\mathrm{s}=20\mathrm{ms}\)。
+\begin{booklabparts}
+\item 定时查询方式下的 I/O 过程如\bookfigref{orgCh08TimedPolling}所示。可以设置每隔 20000ns 查询一次，这样使得查询程序的开销达到最小，即第一次读取状态时就可能会发现就绪，然后用 1000 个时钟周期进行相应处理，因此，对于每个字节的传送，CPU 所用时钟周期数为 \(60+1000=1060\)。因此，在 1000B 的读取过程中，CPU 用在该设备的 I/O 操作上的时间至少为 \(1000\times1060\times1=1.06\times10^6\mathrm{ns}=1.06\mathrm{ms}\)，占整个 CPU 时间的百分比至少为 \(1.06/20=5.3\%\)。
+\begin{booklabfigure}{定时查询方式下的 I/O 过程}{orgCh08TimedPolling}
+\begin{tikzpicture}[x=.19mm,y=-.19mm,font=\small,line width=.4pt]
+\draw (0,0)--(670,0);\draw[densely dashed] (670,0)--(716,0);
+\foreach \x in {0,38,137,358,398,487,670}{\draw (\x,-11)--(\x,11);}
+\foreach \x in {0,38,358,398}{\draw[->] (\x,68)--(\x,15);}
+\foreach \x/\t in {18/60,88/1000,244/执行其他用户程序,377/60,443/1000,575/执行其他用户程序}{\node[anchor=north,inner sep=0pt] at (\x,7) {\t};}
+\foreach \a/\m/\b in {2/177/352,363/517/667}{\draw (\a,29) .. controls +(0,5) and +(-4,0) .. +(10,5) -- (\m-6,34) -- (\m,40) -- (\m+6,34) -- (\b-8,34) .. controls +(4,0) and +(0,5) .. (\b,29);\node[anchor=north,inner sep=0pt] at (\m,44) {20000};}
+\node[anchor=north,align=center,inner sep=0pt] at (0,48) {开始\\查询};
+\node[anchor=north,inner sep=0pt] at (37,64) {就绪};\node[anchor=north,inner sep=0pt] at (398,66) {就绪};
+\end{tikzpicture}
+\end{booklabfigure}
+\item 独占查询方式下的 I/O 过程如\bookfigref{orgCh08ExclusivePolling}所示。启动设备后，CPU 就开始查询，因为 \(333\times60+20=20000\)，所以第一个字节传送在第 334 次读取状态查询时检测到就绪，随后用 1000 个时钟周期进行相应的处理，然后继续第二个字节的状态查询，因为 \(40+1000+316\times60=20000\)，所以，第二个字节的传送在第 316 次读取状态查询时检测到就绪，第一个和第二个字节的传送过程如\bookfigpartref{orgCh08ExclusivePolling}{orgCh08ExclusivePollingA}{a}所示。每次检测到就绪后，就进行相应的处理，然后周而复始地进行查询，因为 \((20000-1000)/60\approx316.7\)，所以，第 317 次状态查询时发现就绪。因为 \(1000+60\times317-20000=20\)，所以，每 3B 可多 60 个时钟周期，正好进行一次状态查询，因此，在剩下的 998B 的读取过程中，前 996B 的传送正好用了 \(996\times20000\) 个时钟周期，如\bookfigpartref{orgCh08ExclusivePolling}{orgCh08ExclusivePollingB}{b}所示。最后两个字节的传送过程如\bookfigpartref{orgCh08ExclusivePolling}{orgCh08ExclusivePollingC}{c}所示，因为 \(2\times(1000+60\times317-20000)=40\)，此外，最后一个字节的处理还有 1000 个时钟周期，所以最后两个字节总的时间为 \(2\times20000+40+1000=41040\) 个时钟周期。综上所述，CPU 用在该设备的 I/O 操作上的总时间为 \((1000\times20000+1040)\times1=2000104\mathrm{ns}=20.00104\mathrm{ms}\approx20\mathrm{ms}\)。即在 1000B 的整个传输过程中，CPU 一直为该设备服务，所用时间占整个 CPU 时间的 100\%。
+\item 中断方式下的 I/O 过程如\bookfigref{orgCh08IoInterruptTiming}所示。中断方式下，外设每准备好一个字节请求%

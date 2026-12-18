@@ -1,0 +1,10 @@
+% Original figure 4.1: separate instruction-type field.
+\begin{bookisaencoding}
+\bookisafieldrow{0}{RR型}{11/0000,20/{OP（6位）},14/{Rt（3位）},14/{Rs（3位）}}
+\bookisafieldrow{8}{RI型}{11/0010,20/{OP（6位）},14/{Rt（3位）},14/000,24/{Imm16（16位）}}
+\bookisafieldrow{16}{RS型}{11/0100,20/{OP（6位）},14/{Rt（3位）},14/{Rs（3位）}}
+\bookisafieldrow{24}{RX型}{11/0110,20/{OP（6位）},14/{Rt（3位）},14/{Rx（3位）},24/{Offset16（16位）}}
+\bookisafieldrow{32}{XI型}{11/1000,20/{OP（6位）},14/{Rx（3位）},14/000,24/{Offset16（16位）},24/{Imm16（16位）}}
+\bookisafieldrow{40}{SI型}{11/1010,20/{OP（6位）},14/{Rt（3位）},14/000,24/{Imm16（16位）}}
+\bookisafieldrow{48}{SS型}{11/1100,20/{OP（6位）},14/{Rt（3位）},14/{Rs（3位）}}
+\end{bookisaencoding}

@@ -1,0 +1,38 @@
+% PDF physical 179; printed 171. Completion of exercise 3 and exercise 4.
+\begin{booklabparts}[2]
+\item 若 ALU 操作时间增加 20\%，对流水线的性能有何影响？
+\item 若 ALU 操作时间增加 40\%，对流水线的性能又有何影响？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item ALU 操作时间缩短 20\% 不能加快流水线指令速度。因为指令流水线的执行速度取决于最慢的功能部件所用时间，最慢的是存储器，只有缩短了存储器的操作时间才可能加快流水线速度。
+\item ALU 操作时间延长 20\% 时，变为 180ps，比存储器所用时间 200ps 还小，因此，对流水线性能没有影响。
+\item ALU 操作时间延长 40\% 时，变为 210ps，比存储器所用时间 200ps 大，因此，在不考虑流水段寄存器延时的情况下，流水线的时钟周期从 200ps 变为 210ps，流水线执行速度降低了 \((210-200)/200=5\%\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ04]
+下面是一段 MIPS 指令序列：
+\begin{bookmipslisting}
+\bookmipsrow{}{add}{\$t1, \$s1, \$s0}{}
+\bookmipsrow{}{sub}{\$t2, \$s0, \$s3}{}
+\bookmipsrow{}{add}{\$t1, \$t1, \$t2}{}
+\end{bookmipslisting}
+
+假定在一个采用“取指、译码/取数、执行、访存、写回”的 5 段流水线处理器中执行上述指令序列，请回答下列问题：
+\begin{booklabparts}
+\item 以上指令序列中，哪些指令之间发生数据相关？
+\item 不采用“转发”技术的话，需要在何处、加入几条 nop 指令才能使这段指令序列的执行避免数据冒险？
+\item 如果采用“转发”技术，是否可以完全解决数据冒险？不行的话，需要在何处、加入几条 nop 指令才能使这段指令序列的执行避免数据冒险？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 因为第 1 条和第 2 条指令都会更新第 3 条指令用到的寄存器的值，有可能导致第 3 条指令取操作数时得到的是更新前的数据，这样第 3 条指令就不能正确执行，因此，第 1 和第 3 条指令、第 2 和第 3 条指令之间发生数据相关。
+\item 不进行“转发”的话，就只能通过在第 3 条指令前加 nop 指令来延迟第 3 条指令的执行。因为只有第 2 条指令把数据写回到 \$t2，第 3 条指令才能从 \$t2 取到正确的值，所以，第 2 条指令的写回（Wr）流水段后面才应该是第 3 条指令的译码/取数（ID）流水段，为此，在第 2 和第 3 条指令之间必须插入 3 条 nop 指令，如\bookfigref{orgCh06LabQ04ThreeNops}所示。
+
+若将寄存器写口和寄存器读口分别安排在一个时钟周期的前、后半个周期内独立工作，使得前半周期写入寄存器的内容在后半周期能够正确读出，那么，只要加入两条 nop 即可，如\bookfigref{orgCh06LabQ04TwoNops}所示。
+\item 采用“转发”技术，上述程序段可以完全避免数据冒险。只要把第 1 条指令访存（Mem）段结束时在流水段寄存器中的 \$t1 的值和第 2 条指令执行（Ex）段结束时在流水段寄存器中的 \$t2 的值同时“转发”到第 3 条指令的执行（Ex）段中 ALU 的两个输入端，这样，在 ALU 中运算的两个操作数都是正确的值，不会发生数据冒险，无须再插入 nop 指令，如\bookfigref{orgCh06LabQ04Forward}所示。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}

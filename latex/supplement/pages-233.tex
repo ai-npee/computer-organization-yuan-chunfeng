@@ -1,0 +1,30 @@
+% Physical 241, printed 233. Continuation of 8.3.
+\noindent 在设备之间被传送。总线按其所在的位置分为片内总线、系统总线和通信总线。
+\end{bookterm}
+\begin{bookterm}{片内总线}{internal bus}\phantomsection\label{orgCh08TermInternalBus}
+指芯片内部连接各元件的总线。例如，在 CPU 芯片内部，存在连接在各个寄存器、ALU 等各元件之间的总线。
+\end{bookterm}
+\begin{bookterm}{系统总线}{system bus}\phantomsection\label{orgCh08TermSystemBus}
+是用来连接计算机硬件系统中若干主要部件（如 CPU、主存、I/O 模块）的总线。系统总线上传输的有数据、地址和控制信息。因此把系统总线也分成三组传输线：数据线、地址线和控制线，有时也把它们分别称为数据总线、地址总线和控制总线。系统总线可分为处理器总线、存储器总线和 I/O 总线。
+
+注：Intel 公司推出的芯片组中，对系统总线赋予了特定的含义，把 CPU 连接到北桥芯片的总线称为系统总线，也称为处理器总线或前端总线（Front Side Bus, FSB）。CPU 通过前端总线连接到北桥芯片，进而通过北桥芯片和内存、显卡交换数据。
+\end{bookterm}
+\begin{bookterm}{处理器总线}{processor bus}\phantomsection\label{orgCh08TermProcessorBus}
+早期的 Intel 微处理器的处理器总线称为前端总线（FSB），它是主板上最快的总线，主要用作处理器与北桥芯片进行信息交换。
+
+Intel 公司推出 Core i7 时，北桥芯片的功能被集成到了 CPU 芯片内，CPU 通过存储器总线（即内存条插槽）直接和内存条相连，而在 CPU 芯片内部的核与核之间、CPU 芯片与其他 CPU 芯片之间，以及 CPU 芯片与 IOH（Input/Output Hub）芯片之间，则通过 QPI（QuickPath Interconnect）总线相连。
+\end{bookterm}
+\begin{bookterm}{存储器总线}{memory bus}\phantomsection\label{orgCh08TermMemoryBus}
+在 Intel 公司早期推出的芯片组中，在 CPU 和主存之间有一个北桥芯片组，CPU 连接到北桥芯片的总线被称为处理器总线，也称为系统总线或前端总线；北桥芯片连到主存的总线被称为存储器总线。Core i7 以后的处理器芯片中集成了原先北桥芯片中的功能逻辑，包括内存控制器等，因而，在这种处理器架构的系统中，处理器通过存储器总线（内存条插槽）直接连接到内存条上。
+\end{bookterm}
+\begin{bookterm}{I/O 总线}{I/O bus}\phantomsection\label{orgCh08TermIOBus}
+用于各种外设控制器（即 I/O 接口，如显卡、网卡等）与主机相连，通常是标准总线，如 PCI 总线、AGP 总线、PCI-Express 总线等。
+\end{bookterm}
+\begin{bookterm}{通信总线}{communication bus}\phantomsection\label{orgCh08TermCommunicationBus}
+通信总线用于主机和 I/O 设备之间或计算机系统之间的通信。由于这类连接涉及许多方面，包括距离远近、速度快慢、工作方式等，差异很大，所以通信总线的种类很多，如 RS-232 串行总线、USB 串行总线、SCSI 总线等。
+\end{bookterm}
+\begin{bookterm}{底板总线}{backplane bus}\phantomsection\label{orgCh08TermBackplaneBus}
+总线按连线类型可分为电缆式、主板式和底板式。通常，通信总线采用电缆式总线，处理器总线和存储器总线采用主板式总线，而 I/O 总线采用底板式总线。
+
+底板式总线在主板上提供相应的扩展总线插槽，各种 I/O 接口模块（如网卡、显卡等）可以 I/O 插件板卡的形式插入相应的插槽，以进行外部设备的扩展。为使各 I/O 插件板的插座之间具有通用性，底板总线通常是标准总线，使得不同厂家的 I/O 插件板可以互连、互换。
+\end{bookterm}

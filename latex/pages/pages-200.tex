@@ -1,0 +1,44 @@
+% PDF physical 208; printed 200. Remaining FAQ, then the first questions in 7.5.
+\noindent 系统中的缺页异常处理程序，实现从磁盘读入一个页面的功能。缺页处理结束后，重新执行当前指令。此时，一定能在主存中找到需访问的信息。
+\bookmemstage{orgCh07MemoryAccessFill} 当 cache 缺失时，则 CPU 根据物理地址到主存读一块信息到 cache，然后再取到 CPU 或 CPU 写信息到 cache。
+\end{bookmemoryworkflow}
+
+从上述过程来看，CPU 进行一次存储访问操作，最好的情况下（TLB 命中、cache 命中），无须访问内存；最坏的情况下（缺页），不仅要多次访问内存，还要读写磁盘数据。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{具有 TLB、cache 和虚拟存储器的计算机系统中，有没有可能出现“cache 命中但缺页”的情况？“TLB 命中但缺页”的情况有没有可能发生呢？}
+\begin{bookshortanswer}
+不可能出现“cache 命中但缺页”的情况。如果缺页，说明当前页不在主存中，那么，也一定不在 cache 中。同样，“TLB 命中但缺页”的情况也不可能发生。因为若当前页不在主存中，那么，TLB 中不可能有该页对应的有效页表项。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{TLB 缺失、cache 缺失和页面缺失（缺页）的处理有什么异同点？}
+\begin{bookshortanswer}
+cache 缺失的处理是由硬件来实现的。当发生 cache 缺失时，CPU 使当前指令阻塞，并根据主存地址继续到主存中去访问主存块，从主存中取到信息后指令继续执行，因而 CPU 不会切换到其他程序执行。
+
+TLB 缺失可以用软件也可以用硬件来处理，处理过程相当简单，只要根据虚页号和页表基址寄存器的内容到主存中找到相应的页表项。若有效位为 1，则把该项取到 TLB 中即可；若有效位为 0，则发出缺页异常。如果用软件来处理 TLB 缺失，则通过产生 TLB 缺失异常，引出操作系统中相应的异常处理程序进行处理，异常处理结束后，重新执行当前指令。
+
+页面缺失（缺页）处理是由软件来实现的。缺页时，需要调出操作系统中的缺页异常处理程序进行处理，实现从磁盘读入一个页面的功能。缺页处理结束后，重新执行当前指令。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{存储器分层结构中，各层次上的存储器的速度如何？}
+\begin{bookshortanswer}
+在计算机系统中，存储器采用的是一种分层结构，包括寄存器—cache—主存—磁盘。它们之间的相对速度若用一个 CPU 时钟周期来表示的话，则 1 个时钟周期不到就能从寄存器访问到信息，1～10 个时钟周期能够在 cache 中访问到信息，50～100 个时钟周期能在主存中访问到信息；如果要从磁盘读信息，则大约需要几十万到几百万个时钟周期。因此，程序员必须能够充分理解存储器的分层结构，它对程序的性能有巨大的影响。随着技术的进步，各类存储器的速度可能会发生变化，但它们之间的差异总是存在的。
+\end{bookshortanswer}
+\end{bookfaq}
+\end{booksection}
+
+\begin{bookscopedexercises}{单项选择题}
+\begin{bookexercise}[orgCh07ChoiceQ01]
+下面有关半导体存储器组织的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{存储器的核心部分是存储阵列，由若干存储单元构成}
+{存储单元由若干个存放 0 或 1 的存储元件构成}
+{一个存储单元有一个编号，就是存储单元的地址}
+{同一个存储器中，每个存储单元的宽度可以不同}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07ChoiceQ02]
+\bookblank 是目前已被淘汰的存储器。
+\bookchoices[mode=four]{半导体存储器}{磁表面存储器}{磁芯存储器}{光盘存储器}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07ChoiceQ03]
+若计算机的主存储器容量为 1GB，也就等于\bookblank。\par

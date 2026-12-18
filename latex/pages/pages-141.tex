@@ -1,0 +1,40 @@
+% PDF physical 149; printed 141. Completes the word split at the end of p.140.
+\noindent 址）送 PC，以使下一个指令周期从子程序的第一条指令开始执行。同时，计算 \(\mathrm{PC}+1\) 以得到返回地址，送 Y 寄存器，至少需要 3 个时钟周期：
+\begin{bookclocksteps}
+\bookclockstep{PCout, MOVb, MARin}
+\bookclockstep{Read, b\( +1\), Yin}
+\bookclockstep{MDRout, MOVb, PCin}
+\end{bookclocksteps}
+\item 保存返回地址至栈中：将临时保存在 Y 寄存器的返回地址送到栈顶保存，并自动调整栈顶指针。至少需要 3 个时钟周期：
+\begin{bookclocksteps}
+\bookclockstep{SPout, MOVb, MARin}
+\bookclockstep{Yout, MOVb, MDRin}
+\bookclockstep{Write, SPout, b\( -1\), SPin}
+\end{bookclocksteps}
+\end{booksubparts}
+显然，上述每个节拍中执行的操作所需要的时间不等，其中，存储访问（read/write）时间最长，时钟周期以最长的存储访问时间为准，CALL 指令的指令周期至少有 9 个时钟周期（节拍）。
+
+如果将第一次 \(\mathrm{PC}+1\) 的结果送到 Y 寄存器，第二阶段以 Y 的内容作为地址访问主存，并继续对 Y 寄存器加 1，结果送 PC，则也能实现 CALL 指令的功能。这种方式下，也是 9 个时钟周期。
+\end{bookanalysiscontinuation}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ6]
+某计算机字长 16 位，标志寄存器 Flag 中的 ZF、SF 和 OF 分别是零标志、符号标志和溢出标志，采用双字节定长指令字。假定 bgt（大于零转移）指令的第一个字节指明操作码和寻址方式，第二个字节为偏移地址 Imm8，用补码表示。指令功能是：若 \((\mathrm{ZF}+(\mathrm{SF}\oplus\mathrm{OF})=0)\)，则 \(\mathrm{PC}=\mathrm{PC}+2+\mathrm{Imm8}\times2\)，否则 \(\mathrm{PC}=\mathrm{PC}+2\)。请回答下列问题或完成相应任务。
+\begin{booksubparts}
+\item 该计算机的编址单位是多少？
+\item bgt 指令执行的是带符号整数比较还是无符号整数比较？偏移地址 Imm8 的含义是什么？转移目标地址的范围是什么？
+\item 画出实现 bgt 指令的数据通路。
+\end{booksubparts}
+\begin{bookanalysisfull}[tight]
+\begin{booksubparts}
+\item 因为 PC 的增量是 2，且每条指令占 2 个字节，所以编址单位是字节。
+\item 根据“大于”条件判断表达式，可以看出该 bgt 指令实现的是带符号整数比较。因为无符号数比较时，其判断表达式中没有溢出标志 OF。偏移地址 Imm8 为补码表示，说明转移目标指令可能在 bgt 指令之前，也可能在 bgt 指令之后。计算转移目标地址时，偏移量为 \(\mathrm{Imm8}\times2\)，说明 Imm8 不是相对地址，而是相对指令条数。Imm8 的范围为 \(-128\sim127\)，故转移目标地址的范围是 \(\mathrm{PC}+2+(-128\times2)\)～\(\mathrm{PC}+2+127\times2\)，也即转移目标地址的范围是相对于 bgt 指令的前 254 个单元到后 256 个单元之间，用指令条数来衡量的话，就是相对于 bgt 指令的前 127 条指令到后 128 条指令之间。
+\item 实现 bgt 指令的数据通路如\bookfigref{orgCh05FigureBgt}所示。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ7]
+如果\bookcontextfig{orgCh05FigureSingleCycle}{5.4}给出的单周期数据通路对应的控制逻辑发生错误，使得控制信号 RegWr、RegDst、Branch、MemWr、ExtOp 中某一个在任何情况下总是为 0，则该控制信号为 0 时哪些指令不能正确执行？要求分别对每个控制信号进行讨论。
+\begin{bookanalysisfull}[tight]
+若 \(\mathrm{RegWr}{=}0\)，则所有需写结果到寄存器的指令（如 R-型指令、load 类指令等）都不能正%

@@ -1,0 +1,13 @@
+16 位；任何通用寄存器都可作变址寄存器，所以指令中要明显指定变址寄存器，其编号占 3 位；指令总位数是 16 的倍数。此外，指令格式应尽量规整，指令长度应尽量短。按照上述要求设计出的指令格式可以有很多种。以下是采用二地址指令格式的两种指令格式设计方案，RI、XI 和 SI 三种指令格式中添了 3 个 0，是为了补足位数，以使指令长度为 16 的倍数。这两种方案得到的 RR、RS 和 SS 型指令都是 16 位，RI、RX 和 SI 型指令都是 32 位，XI 型指令是 48 位。
+
+指令格式示例 1：如\bookfigref{org_ch04_fig_instruction_format_one}所示，用专门的“类型”字段（最左边 4 位）说明不同的指令类型，无须对两个操作数的寻址方式分别说明。7 种指令类型只要 3 位编码即可，所以最后一位总是 0。
+\begin{bookfigure}{第一种指令格式示例}{org_ch04_fig_instruction_format_one}
+\input{assets/fig-ch04-format-one}
+\end{bookfigure}
+指令格式示例 2：如\bookfigref{org_ch04_fig_instruction_format_two}所示，用专门的“寻址方式”字段分别说明两个操作数的寻址方式。其定义为：00—立即；01—寄直；10—寄间；11—变址。
+\begin{bookfigure}{第二种指令格式示例}{org_ch04_fig_instruction_format_two}
+\input{assets/fig-ch04-format-two}
+\end{bookfigure}
+存储器存取宽度为 16 位，每次从存储器取出 16 位。因此，读取 16、32 和 48 位指令分别需要 1、2 和 3 次存储器访问。各类指令的功能和访存次数分别说明如下（\(\bookisamem{x}\) 表示存储器地址 \(x\) 中的内容，\(\bookisarm{x}\) 表示寄存器 \(x\) 中的内容）。
+
+RR 型指令功能为 \(\bookisarm{\mathrm{Rt}}\leftarrow\bookisarm{\mathrm{Rt}}\bookisaop\bookisarm{\mathrm{Rs}}\)，取指令时访存 1 次；RI 型指令功能为 \(\bookisarm{\mathrm{Rt}}\leftarrow\bookisarm{\mathrm{Rt}}\bookisaop\mathrm{Imm16}\)，取指令时访存 2 次；RS 型指令功能为 \(\bookisarm{\mathrm{Rt}}\leftarrow\bookisarm{\mathrm{Rt}}\bookisaop

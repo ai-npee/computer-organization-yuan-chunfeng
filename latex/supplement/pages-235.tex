@@ -1,0 +1,36 @@
+% Printed 235; physical 243.
+\noindent 钟周期数，因此 \(F/N\) 实际上为总线工作频率）。
+\end{bookterm}
+\begin{bookterm}{突发传送方式}{burst transmission}\phantomsection\label{orgCh08TermBurstTransmission}
+是一种连续的、成批数据传送方式。只需在传送开始时给出数据块的首地址，然后连续传送多个数据，后续数据的地址默认为前面数据地址加 1，实际上这些连续的数据一般在存储阵列的同一行上。在主存储器中有一个行缓冲（row buffer），在突发传送事务中，每次访问第一个数据时，都会读出一行数据到行缓冲，后面的连续数据就只要从行缓冲中源源不断地取出即可。所以，这种方式下，总线上能够实现一个时钟周期内传送多个数据。在总线宽度和工作频率相同的情况下，数据传输率大大高于不支持突发传送的总线。这种方式也称为背对背（back-to-back）传送方式。
+\end{bookterm}
+\begin{bookterm}{总线裁决}{bus arbitration}\phantomsection\label{orgCh08TermArbitration}
+决定哪个总线主控设备将在下次得到总线使用权的过程被称为总线裁决。进行总线裁决有多种方案，主要分为集中式和分布式两大类。
+\end{bookterm}
+\begin{bookterm}{总线裁决器}{bus arbiter}\phantomsection\label{orgCh08TermArbiter}
+总线裁决器也叫总线控制器，当多个设备同时请求使用总线时，需要通过总线裁决器决定由哪个设备控制总线。
+\end{bookterm}
+\begin{bookterm}{总线请求信号}{bus request signal}\phantomsection\label{orgCh08TermBusRequest}
+在总线上传输的一种控制信号，设备要求使用总线时发出，用于表明发出该请求信号的设备需要使用总线。
+\end{bookterm}
+\begin{bookterm}{\mdseries 总线响应/总线允许信号}{bus acknowledge/bus grant signal}\phantomsection\label{orgCh08TermBusGrant}
+在总线上传输的一种控制信号，总线控制器在接收到设备的总线请求后，根据优先级选择向一个设备发送总线响应信号，表示允许该设备在下个总线周期使用总线。
+\end{bookterm}
+\begin{bookterm}{集中裁决}{centralized arbitration}\phantomsection\label{orgCh08TermCentralizedArbitration}
+集中裁决方式将总线控制逻辑做在一个专门的总线控制器或总线裁决器中，通过将所有的总线请求集中起来利用一个特定的裁决算法进行裁决。
+\end{bookterm}
+\begin{bookterm}{分布裁决}{distributed arbitration}\phantomsection\label{orgCh08TermDistributedArbitration}
+分布裁决方式没有专门的总线控制器，其控制逻辑分散在各个总线部件或设备中。
+\end{bookterm}
+\begin{bookterm}{同步总线}{synchronous bus}\phantomsection\label{orgCh08TermSynchronousBus}
+各部件采用时钟信号进行同步，协议简单，因而速度快，接口逻辑很少。但总线上的每个部件必须在规定的时间内完成要求的动作，因此一般按最慢的部件来设计公共时钟。
+\end{bookterm}
+\begin{bookterm}{异步总线}{asynchronous bus}\phantomsection\label{orgCh08TermAsynchronousBus}
+为了协调异步总线在发送和接收者之间的数据传送，异步总线使用一种握手协议（应答信号）进行通信。允许各设备之间的速度有较大的差异，所以异步总线大多用于具有不同存取速度的设备之间进行通信。通常，异步方式被通信总线采用。
+\end{bookterm}
+\begin{bookterm}{握手信号}{handshaking signal}\phantomsection\label{orgCh08TermHandshaking}
+握手协议由一系列步骤组成，在每一步中，只有当双方都同意时，发送者或接收者才会进入到下一步，协议是通过一组附加的控制线来实现的。握手协议中的信号被称为握手信号或应答信号。
+\end{bookterm}
+\begin{bookterm}{半同步总线}{semi-synchronous bus}\phantomsection\label{orgCh08TermSemisynchronousBus}
+半同步通信总线既保留了同步通信的特点，又能采用异步应答方式连接速度相差较大%
+% Printed p236 continues the term.

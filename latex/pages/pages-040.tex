@@ -1,0 +1,29 @@
+0.1 的二进制表示是一个无限循环序列：0.00011[0011]\(\cdots\)（方括号中的序列是重复的）。请问：
+\begin{bookconversion}
+\item 假定用一个类型为 float 的变量 x 来表示 0.1，则变量 x 在机器中的机器数是什么（要求写成十六进制形式）？绝对值 \(\lvert x-0.1\rvert\) 的值是什么（要求用十进制表示）？
+\end{bookconversion}
+\begin{bookanalysisfull}
+\begin{bookconversion}
+\item \(0.1=0.0\,0011[0011]\mathrm B=+1.1\,0011\,0011\,0011\,0011\,0011\,00\mathrm B\times2^{-4}\)，float 类型采用 IEEE 754 单精度浮点数格式。符号位 s 为 0，阶码 \(\mathrm e=127-4=123=0111\,1011\mathrm B\)，尾数的小数部分为 0.100 1100 1100 1100 1100 1100，因此，在机器中 float 型变量 x 表示为 0 011 1101 1 100 1100 1100 1100 1100 1100，用十六进制形式表示为 3DCC CCCCH。由于 float 类型的精度有限，只有 24 位有效位数，尾数从最前面的 1 开始一共只能表示 24 位，后面的有效数字全部被截断，故 x 与 0.1 之间的误差为 \(\lvert x-0.1\rvert=\)0.000 0000 0000 0000 0000 0000 0000 1100 [1100]B。这个值约等于 \(0.11\mathrm B\times2^{-27}\)，大约为 \(5.59\times10^{-9}\)。
+\end{bookconversion}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp20]
+假定浮点数的阶码用 \(m\) 位移码表示，偏置常数为 \(2^{m-1}-1\)，规格化尾数的整数部分为 1，是隐藏位，小数部分有 \(n\) 位，用原码表示，基为 2。请回答下列问题。
+\begin{bookconversion}
+\item 能用这种浮点数格式精确表示的最小正整数是多少？
+\item 不能用这种浮点数格式精确表示的最小正整数是多少？
+\end{bookconversion}
+\begin{bookanalysisfull}
+\begin{bookconversion}
+\item 能用这种浮点数格式表示的最小正整数为 1。
+\item 这种浮点数格式的有效位数为 \(n+1\) 位，因此，当某个正整数的有效位数大于 \(n+1\) 位时，则 \(n+1\) 位后的有效数字被截断，也即不能用这种浮点数格式精确表示。因此，不能用这种浮点数格式精确表示的最小正整数为 \(+10\cdots01\mathrm B\)（中间有 \(n\) 位 0），其值为 \(2^{n+1}+1\)。
+\end{bookconversion}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp21]
+\bookfigref{org_ch02_fig_float_example}（a）是某个 C++ 程序，\bookfigref{org_ch02_fig_float_example}（b）是该程序的若干组执行结果。请根据 IEEE 754 标准的舍入规定对运行结果进行解释说明，并通过分析得出 float 变量的有效位数。
+\begin{bookanalysisfull}
+该程序的功能非常简单，就是从键盘上输入一个实数，赋给一个 float 型变量后再从屏幕上输出。从运行结果来看，61.419998 和 61.420002 是两个可表示数，两者之间相差 0.000004。当输入数据是一个不可表示数时，机器将其转换为最邻近的可表示数。
+
+目前几乎所有机器中 float 型变量都是采用 IEEE 754 单精度浮点数格式表示，其二进制有效位数为 24 位，因此能精确表示的十进制有效位数为 7 位。因为 \(61=111101\mathrm B=1.11101\mathrm B\times2^5\)，如果将 float 型数据的规格化正数的表示范围以 \(2^i\)（\(-126\le i\le127\)）为分割点划分成若干区间，61.419998 应该位于区间 \([2^5,2^6]\)，该区间相邻可表示数之间的间隔为 \(2^{-23}\times2^5=2^{-18}=0.0000038\cdots\approx0.000004\)，从上述分析结果来看，该区间相邻两个可表示数%

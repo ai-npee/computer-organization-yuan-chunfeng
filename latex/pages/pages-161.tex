@@ -1,0 +1,47 @@
+% PDF physical 169; printed 161.
+\begin{bookterm}{旁路}{bypassing}
+是数据转发技术的别称。
+\end{bookterm}
+
+\begin{bookterm}{分支条件满足（branch taken）/分支条件不满足}{branch not taken}
+对于条件转移指令（即分支指令 branch），其执行结果总有两种可能性：一种是条件满足（称为 branch taken），此时转到转移目的地址处继续执行；另一种是条件不满足（称为 branch not taken），此时则继续取下条指令执行。
+\end{bookterm}
+
+\begin{bookterm}{分支预测}{branch predict}
+在流水线执行过程中，对每条分支指令进行预测，可以简单地预测 branch taken 或 branch not taken，也可以根据历史情况动态预测。这样，只要预测成功，流水线就不会发生阻塞。如果预测不成功，则流水线要退回到正确的分支地址处重新启动流水线执行，原先不该取出执行的指令要排除出流水线，称为清洗或冲刷（flush）流水线。
+\end{bookterm}
+
+\begin{bookterm}{分支延迟}{delayed branch}
+分支延迟调度方法采用编译优化方法调整指令执行顺序，将分支指令前面与分支指令无关的指令放到分支指令后面执行以填充延迟损失时间片（分支延迟槽），不够时再用 nop 操作填充，这样，使得分支指令能在足够的时间内得到跳转地址计算结果，从而避免流水线的阻塞。
+\end{bookterm}
+
+\begin{bookterm}{分支延迟损失时间片}{penalty for branch delay}
+由于分支指令引起流水线阻塞而带来的延迟执行时钟周期数，也称为分支延迟时间片。
+\end{bookterm}
+
+\begin{bookterm}{分支延迟槽}{branch delay slot}
+分支延迟调度方法中，分支指令后面被填充的指令位置称为分支延迟槽。需要填入的指令条数（即分支延迟槽数）等于分支延迟损失时间片。
+\end{bookterm}
+
+\begin{bookterm}{指令级并行}{Instruction Level Parallelism, ILP}
+在 CPU 执行程序时，通过多条指令之间的并行执行来提高处理器性能的一种技术。
+\end{bookterm}
+
+\begin{bookterm}{IPC}{Instruction Per Clock}
+每个时钟周期内可以执行完成的指令条数，是 CPI 的倒数。
+\end{bookterm}
+
+\begin{bookterm}{超流水线}{superpipelining}
+是指具有更多级流水段的一种流水线。理想情况下，流水线阶段越多，则指令的吞吐率越高，所以一些处理器采用 8 个或更多流水阶段，称为超流水线。
+\end{bookterm}
+
+\begin{bookterm}{超长指令字}{Very Long Instruction Word, VLIW}
+通过编译器静态推测来辅助完成指令打包和冒险处理时，通常将一个周期内发射的多个指令预先组织为一条具有多个操作的长指令，这种将多条指令打包生成的指令称为超长指令字，执行这种超长指令字的处理器称为 VLIW 处理器。
+\end{bookterm}
+
+\begin{bookterm}{超标量流水线}{superscalar}
+若干条指令（如整数运算、浮点运算、装入/存储等）同时启动并独立进入流水线执行。即：每个时钟周期发射多条指令，有多套取指部件和指令译码部件，并且同时有多条指令执行，所以应有多个执行部件，如定点处理部件、浮点处理部件、乘/除法部件、取数/存数部件等。超标量流水线是一种多指令发射（multiple-instruction issue）方式。
+\end{bookterm}
+
+\begin{bookterm}{动态流水线}{dynamic pipelining}
+动态流水线通过指令相关性检测和动态分支预测等手段，投机性地不按指令顺序执行，%

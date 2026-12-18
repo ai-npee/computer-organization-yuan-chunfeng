@@ -1,0 +1,54 @@
+% PDF physical 212; printed 204. Choices 36–40, 40 keyed answers, analyses 1/4/5.
+\begin{bookexercise}[orgCh07ChoiceQ36]
+以下是有关缺页处理的叙述，其中错误的是\bookblank。
+\bookchoices[mode=vertical]
+{若对应页表项中的有效位为 0，则发生缺页}
+{缺页是一种外部中断，需要调用操作系统提供的中断服务程序来处理}
+{缺页处理过程中需根据页表中给出的磁盘地址去读磁盘数据}
+{缺页处理完后要重新执行发生缺页的指令}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07ChoiceQ37]
+以下是有关页式存储管理的叙述，其中错误的是\bookblank。
+\bookchoices[mode=vertical]
+{进程被划分成等长的页，内存被划分成同样大小的页框}
+{采用全相联映射，每个页可以映射到任何一个空闲的页框中}
+{当从磁盘装入的信息不足一页时会产生页内碎片}
+{相对于段式存储管理，分页式更利于存储保护}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07ChoiceQ38]
+以下是有关段式存储管理的叙述，其中错误的是\bookblank。
+\bookchoices[mode=vertical]
+{段是逻辑结构上相对独立的程序块，因此段是可变长的}
+{按程序中实际的段来分配主存，所以分配后的存储块是可变长的}
+{每个段表项必须记录对应段在主存的起始位置和段的长度}
+{分段方式对低级语言程序员和编译器来说是透明的}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07ChoiceQ39]
+以下是有关快表的叙述，其中错误的是\bookblank。
+\bookchoices[mode=vertical]
+{快表的英文缩写是 TLB，称为转换后援缓冲器}
+{快表中存放的是当前进程的常用页表项}
+{在快表中命中时，在 L1 cache 中一定命中}
+{快表是一种高速缓存，一定在 CPU 中}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07ChoiceQ40]
+以下给出的事件中，无需异常处理程序进行处理的是\bookblank。
+\bookchoices[mode=four]{缺页故障}{cache 缺失}{地址越界}{除数为 0}
+\end{bookexercise}
+
+\begin{bookanswerkey}
+\bookanswercell{orgCh07ChoiceQ01}{D}&\bookanswercell{orgCh07ChoiceQ02}{C}&\bookanswercell{orgCh07ChoiceQ03}{A}&\bookanswercell{orgCh07ChoiceQ04}{A}&\bookanswercell{orgCh07ChoiceQ05}{A}&\bookanswercell{orgCh07ChoiceQ06}{D}&\bookanswercell{orgCh07ChoiceQ07}{A}&\bookanswercell{orgCh07ChoiceQ08}{B}&\bookanswercell{orgCh07ChoiceQ09}{B}&\bookanswercell{orgCh07ChoiceQ10}{B}\\
+\bookanswercell{orgCh07ChoiceQ11}{B}&\bookanswercell{orgCh07ChoiceQ12}{D}&\bookanswercell{orgCh07ChoiceQ13}{A}&\bookanswercell{orgCh07ChoiceQ14}{C}&\bookanswercell{orgCh07ChoiceQ15}{C}&\bookanswercell{orgCh07ChoiceQ16}{D}&\bookanswercell{orgCh07ChoiceQ17}{B}&\bookanswercell{orgCh07ChoiceQ18}{B}&\bookanswercell{orgCh07ChoiceQ19}{B}&\bookanswercell{orgCh07ChoiceQ20}{B}\\
+\bookanswercell{orgCh07ChoiceQ21}{D}&\bookanswercell{orgCh07ChoiceQ22}{C}&\bookanswercell{orgCh07ChoiceQ23}{C}&\bookanswercell{orgCh07ChoiceQ24}{C}&\bookanswercell{orgCh07ChoiceQ25}{B}&\bookanswercell{orgCh07ChoiceQ26}{C}&\bookanswercell{orgCh07ChoiceQ27}{D}&\bookanswercell{orgCh07ChoiceQ28}{B}&\bookanswercell{orgCh07ChoiceQ29}{A}&\bookanswercell{orgCh07ChoiceQ30}{D}\\
+\bookanswercell{orgCh07ChoiceQ31}{C}&\bookanswercell{orgCh07ChoiceQ32}{A}&\bookanswercell{orgCh07ChoiceQ33}{B}&\bookanswercell{orgCh07ChoiceQ34}{D}&\bookanswercell{orgCh07ChoiceQ35}{D}&\bookanswercell{orgCh07ChoiceQ36}{B}&\bookanswercell{orgCh07ChoiceQ37}{D}&\bookanswercell{orgCh07ChoiceQ38}{D}&\bookanswercell{orgCh07ChoiceQ39}{C}&\bookanswercell{orgCh07ChoiceQ40}{B}
+\end{bookanswerkey}
+\begin{bookselectedanalysis}
+\begin{bookanswerfor}{orgCh07ChoiceQ01}
+半导体存储器中用于存储 0 或 1 的是记忆单元（也称存储元），每个记忆单元由一个存储元件实现，所有存储元件构成一个存储阵列。若干个存储元件构成一个存储单元，每个存储单元有一个地址，因而构成同一个存储单元的存储元件的地址是相同的，具有相同地址的存储元件的个数就是编址单位。例如，若编址单位是字节，则每个存储单元都是一个字节的宽度。综上所述，选项 D 的说法是错误的。答案为选项 D。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ04}
+存储器芯片的容量为 \(1024\times4\) 位，说明有 1024 个存储单元，每个存储单元占 4 位。SRAM 芯片不采用地址引脚复用方式，因此，存储单元数和地址引脚数 \(n\) 的关系为：存储单元数\(=2^n\)。因此，答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ05}
+主存地址空间大小是 64KB，按字节编址，说明主存空间中的存储单元数为 \(64\mathrm{KB}/\allowbreak1\mathrm{B}=64\mathrm{K}\)，计算机中地址的编号总是从 0 开始，因此，寻址范围是 0～（64K\(-1\)），答案为选项 A。
+\end{bookanswerfor}

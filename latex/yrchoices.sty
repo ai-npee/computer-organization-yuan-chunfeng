@@ -1,0 +1,59 @@
+% Optional portable semantic helper, use only if the original includes four-choice items.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrchoices}[2026/12/18 semantic option layouts]
+\RequirePackage{expl3,xparse,tabularx,array}
+\ExplSyntaxOn
+\tl_new:N \l_yr_choices_mode_tl
+\tl_new:N \l_yr_choices_label_tl
+\tl_new:N \l_yr_choices_content_tl
+\bool_new:N \l_yr_choices_trace_bool
+\dim_new:N \l_yr_choices_max_dim
+\box_new:N \l_yr_choices_measure_box
+\keys_define:nn { yr / choices } {
+ mode .choices:nn={auto,four,two,vertical,display,figure,graphics}
+   {\tl_set:NV \l_yr_choices_mode_tl \l_keys_choice_tl},
+ label .choices:nn={period,paren,cnparen}
+   {\tl_set:NV \l_yr_choices_label_tl \l_keys_choice_tl},
+ content .choices:nn={text,math}
+   {\tl_set:NV \l_yr_choices_content_tl \l_keys_choice_tl},
+ trace .bool_set:N=\l_yr_choices_trace_bool
+}
+\cs_new:Npn \yr_choices_marker:n #1 {
+ \str_case:Vn \l_yr_choices_label_tl
+  {{period}{\int_to_Alph:n{#1}.}{paren}{(\int_to_Alph:n{#1})}{cnparen}{（\int_to_Alph:n{#1}）}}
+}
+\cs_new:Npn \yr_choices_cell:nn #1#2 {
+ \yr_choices_marker:n{#1}\hspace{.4em}
+ \str_if_eq:VnTF \l_yr_choices_content_tl {math}
+   {\(\displaystyle #2\)}{#2}
+}
+\cs_new_protected:Npn \yr_choices_measure:nn #1#2 {
+ \hbox_set:Nn \l_yr_choices_measure_box {\yr_choices_cell:nn{#1}{#2}}
+ \dim_set:Nn \l_yr_choices_max_dim {\dim_max:nn{\l_yr_choices_max_dim}{\box_wd:N \l_yr_choices_measure_box}}
+}
+\NewDocumentCommand \bookchoices { O{} m m m m } {
+ \par\noindent\group_begin:
+ \keys_set:nn {yr/choices}{mode=auto,label=period,content=text,trace=false,#1}
+ \str_if_eq:VnT \l_yr_choices_mode_tl {auto}
+  {\dim_zero:N \l_yr_choices_max_dim
+   \yr_choices_measure:nn{1}{#2}\yr_choices_measure:nn{2}{#3}
+   \yr_choices_measure:nn{3}{#4}\yr_choices_measure:nn{4}{#5}
+   \dim_compare:nNnTF {4\l_yr_choices_max_dim + 6\tabcolsep} < {\linewidth}
+    {\tl_set:Nn \l_yr_choices_mode_tl {four}}
+    {\dim_compare:nNnTF {2\l_yr_choices_max_dim + 2\tabcolsep} < {\linewidth}
+      {\tl_set:Nn \l_yr_choices_mode_tl {two}}{\tl_set:Nn \l_yr_choices_mode_tl {vertical}}}}
+ \bool_if:NT \l_yr_choices_trace_bool {\typeout{CHOICES-MODE:~\tl_use:N\l_yr_choices_mode_tl}}
+ \str_case:VnF \l_yr_choices_mode_tl {
+ {four}{\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+      \yr_choices_cell:nn{1}{#2}&\yr_choices_cell:nn{2}{#3}&
+      \yr_choices_cell:nn{3}{#4}&\yr_choices_cell:nn{4}{#5}
+      \end{tabularx}}
+ {two}{\begin{tabularx}{\linewidth}{@{}XX@{}}
+      \yr_choices_cell:nn{1}{#2}&\yr_choices_cell:nn{2}{#3}\\
+      \yr_choices_cell:nn{3}{#4}&\yr_choices_cell:nn{4}{#5}
+      \end{tabularx}}
+ }{\yr_choices_cell:nn{1}{#2}\par\noindent\yr_choices_cell:nn{2}{#3}\par\noindent
+    \yr_choices_cell:nn{3}{#4}\par\noindent\yr_choices_cell:nn{4}{#5}}
+ \par\group_end:
+}
+\ExplSyntaxOff

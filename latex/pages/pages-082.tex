@@ -1,0 +1,34 @@
+（从高地址向低地址增长）。MIPS 处理器为了方便地实现对静态数据区的访问，把地址 \texttt{0x10008000} 放在一个专门的寄存器 \texttt{\$gp} 中，将其作为指向静态数据段的全局指针。这样在 load 和 store 指令中用 16 位偏移量就可以对静态数据段的前 64KB 的区域进行方便的存取。
+\end{bookterm}
+\Needspace{5\baselineskip}
+\begin{bookterm}{伪指令}{pseudo instruction}
+是指在汇编语言程序中使用的但并不存在的“假”指令。假定在汇编语言程序中需要经常使用某个基本功能，但是，该功能并不能用单条机器指令来实现，而是需要用多条指令来实现，此时，一般用一条简洁自然的伪指令来表示多条机器指令，它们在功能上等价。汇编程序在对汇编语言源程序进行汇编时，将伪指令转换为等价的机器指令序列。
+\end{bookterm}
+\begin{bookterm}{CISC}{Complex Instruction Set Computer}
+复杂指令集计算机。早期的计算机为了增加功能和更好地支持高级语言而不断地增加新的指令类型，使 CPU 可以直接实现复杂的指令操作。这种指令系统中的指令功能复杂，寻址方式多，指令长度可变，指令格式多样。因而采用这种指令系统的计算机被称为复杂指令集计算机。
+\end{bookterm}
+\begin{bookterm}{RISC}{Reduced Instruction Set Computer}
+精简指令集计算机。这种计算机采用简化的指令系统，指令集中只包含程序中常用的指令，只有 Load 和 Store 指令才能访存，运算类指令只能是 R-R 型，提供大量通用寄存器以减少访存次数，采用流水线方式执行指令，控制器用硬连阵列逻辑实现，并采用优化的编译技术。
+\end{bookterm}
+\end{booksection}
+
+\begin{booksection}{常见问题解答}
+\begin{bookfaq}{一台计算机中的所有指令都是一样长吗？}
+\begin{bookshortanswer}
+不一定。有\booktermref{org_ch04_term_fixed}{定长指令字}和\booktermref{org_ch04_term_variable}{不定长指令字}两种指令格式。定长指令字格式机器中所有指令都一样长，称为规整型指令，目前定长指令字大多是 32 位指令字。不定长指令字格式机器的指令有长有短，但每条指令的长度一般都是 8 的倍数。所以，一个指令字在存储器中存放时，可能占用多个存储单元；从存储器读出并通过总线传输时，可能分多次进行，也可能一次读多条指令。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{每一条指令中都包含操作码吗？}
+\begin{bookshortanswer}
+是的。每一条指令都必须告诉 CPU 该指令做什么操作，所以必须指定\booktermref{org_ch04_term_opcode}{操作码}。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{每条指令中的地址码个数都一样吗？}
+\begin{bookshortanswer}
+不一定，有的没有地址码，有的包含一个\booktermref{org_ch04_term_address}{地址码}，有的是两个或三个。地址码个数不一样的主要原因有三个：\begin{bookinlineitems}
+\item 每条指令操作数的个数可能不同。有的指令是双目运算指令，涉及两个源操作数和目的操作数，有的是单目运算，只涉及一个源操作数和目的操作数，还有的指令只是控制操作，不涉及操作数，如停机、复位、空操作等指令。所以每条指令涉及的操作数个数不同。
+\item 每个操作数的寻址方式可能不同。不同的寻址方式给出的地址码个数也不同。
+\item 地址码的省略方式可能不同。有的操作数或地址码用的是隐含指定方式，在指令中省略，不明显给出，如：累加器、栈顶等。
+\end{bookinlineitems}综上所述，每条指令的地址码个数可能相差很大。
+\end{bookshortanswer}
+\end{bookfaq}

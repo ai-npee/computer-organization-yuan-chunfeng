@@ -1,0 +1,36 @@
+% PDF physical 195; printed 187. Memory terms from CAM through access time.
+\noindent 元的存取时间与存储单元的物理位置无关。
+\end{bookterm}
+\begin{bookterm}{相联存储器}{Associate memory，Content Addressed Memory，CAM}
+已知要访问信息的部分内容，通过比较找到需访问信息的位置，然后读写信息，如全相联 cache。相联存储器的特点就是按内容访问，而不是像 RAM 或 ROM 那样按地址访问。
+\end{bookterm}
+\begin{bookterm}{静态随机访问存储器}{Static RAM，SRAM}
+靠触发器的双稳态的正负反馈电路存储信息，因而速度快，是非破坏性读出，但电路中元器件多，因而集成度小，适合做高速小容量的高速缓冲存储器（cache）。
+\end{bookterm}
+\begin{bookterm}{动态随机访问存储器}{Dynamic RAM，DRAM}
+靠电容存储电荷来保存信息。若电容上存有足够多的电荷表示存 1，电容上无电荷表示存 0。是破坏性读出，读后需要再生，而且需要定时刷新。
+\end{bookterm}
+\begin{bookterm}{刷新}{refresh}
+DRAM 芯片中，MOS 管栅极电容会逐渐放电，只能维持几到几十毫秒，因此，即使电源不掉电，电荷也会自动消失。所以需要定时对所有存储单元进行充/放电，以恢复原来的电荷，这个过程称为刷新。
+\end{bookterm}
+\begin{bookterm}{易失性存储器}{volatile memory}
+电源掉电后，存储器中的信息全部消失，如 cache、RAM 等。
+\end{bookterm}
+\begin{bookterm}{非易失性存储器}{nonvolatile memory}
+存储器中的信息不会因为电源掉电而消失，如 ROM、磁盘、光盘、闪存（Flash 存储器）等。
+\end{bookterm}
+\begin{bookterm}{记忆单元}{memory cell}
+也称为存储基元、存储元。具有两种稳态的能够表示二进制数码 0 和 1 的物理器件，一个记忆单元表示 1 位信息。
+\end{bookterm}
+\begin{bookterm}{存储单元}{memory unit}
+主存中具有相同地址的那些位构成一个存储单元。因此，存储单元的宽度等于一个编址单位的长度，可以是 8 位、16 位、32 位等。现在，大多数计算机是按字节编址的，即每一个字节（8 位）有一个地址，编址单位就是一个字节，所以一个存储单元的宽度是 8 位。
+\end{bookterm}
+\begin{bookterm}{存储器地址寄存器}{Memory Address Register，MAR}
+CPU 中用来存放存储器地址的寄存器。地址在送到存储器总线的地址线之前，先寄存在 MAR 中。因此，它的宽度应该等于地址线的宽度，也等于主存地址位数，其值决定了主存最大的寻址空间。
+\end{bookterm}
+\begin{bookterm}{存储器数据寄存器}{Memory Data Register，MDR}
+CPU 中用来存放写入主存或从主存读出的数据的寄存器，数据在送到存储器总线的数据线之前，或从主存读到 CPU 时，都先寄存在 MDR 中。因此，它的宽度应该等于数据线的宽度。
+\end{bookterm}
+\begin{bookterm}{存取时间}{access time}
+执行一次读操作或写操作的时间，分读出时间和写入时间。读出时间为从主存接收到有效地址开始到数据取出有效为止的时间，写入时间是从主存接收到有效地址开始到数据写入被写单元为止的时间。
+\end{bookterm}

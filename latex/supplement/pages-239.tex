@@ -1,0 +1,26 @@
+% Physical 247, printed 239. End of 8.3; 8.4 begins.
+\noindent 改变。
+\end{bookterm}
+\begin{bookterm}{中断响应}{interrupt response}\phantomsection\label{orgCh08TermInterruptResponse}
+是指 CPU 发现有中断请求到取出中断服务程序的入口地址准备执行中断服务程序的过程。CPU 总是在一条指令执行完、取下条指令之前去查询有无中断请求。如果此时是开中断状态，并有未被屏蔽的中断请求发生，则 CPU 自动执行一条隐指令，进入中断响应周期，以完成关中断、保护断点、取中断向量三个操作。
+\end{bookterm}
+\begin{bookterm}{中断服务程序}{interrupt handler}\phantomsection\label{orgCh08TermInterruptHandler}
+也称为中断处理程序、异常处理程序等。当 CPU 发现中断或异常时，就会把当前正在执行的用户程序停下来，调出处理异常或中断的程序来执行，这个程序就是中断服务程序。中断服务程序属于操作系统内核部分，所以，发生中断或异常时，CPU 的状态要从用户态（即执行用户程序的状态，也称为目态）切换到管理态（即执行操作系统管理程序，也称为管态）。
+\end{bookterm}
+\begin{bookterm}{DMA I/O 方式}{}\phantomsection\label{orgCh08TermDMAIO}
+DMA 是 Direct Memory Access（直接存储器存取）的缩写。每次需要进行外设数据读写时，首先 CPU 把要传送的数据个数、数据块在内存的首址、数据传送的方向（是读操作还是写操作）、设备的地址等参数送给 DMA 控制器，然后发送一个命令给 DMA 接口，启动外设进行数据准备工作。在这些工作完成后，CPU 就继续进行其他工作。此时，外设和 CPU 并行工作。而 I/O 设备和主存交换数据的事情就交给了 DMA 控制器。DMA 控制器在需要的时候申请总线控制权，占用总线完成 I/O 设备和主存间的数据传送。传送结束后，向 CPU 发送“DMA 结束”中断请求，让 CPU 进行数据校验等后处理工作。
+
+DMA 方式适合于像磁盘一类的高速设备（外存），以成批的方式和内存直接交换数据。
+\end{bookterm}
+\begin{bookterm}{周期挪用}{cycle stealing}\phantomsection\label{orgCh08TermCycleStealing}
+周期挪用法的基本思想是，当外设准备好一个数据时，DMA 控制器就向 CPU 申请一次总线控制权，CPU 在一次总线操作结束时一旦发现有 DMA 请求，就立即释放总线，让出一个周期给 DMA 控制器，由 DMA 控制器控制总线在主存和外设之间传送一个数据，传送结束后立即释放总线，下次外设准备好数据时，又重复上述过程，直到所有数据传送完毕。这种情况下，CPU 的工作几乎不受影响，只是在万一出现访存冲突（即 CPU 和 DMA 控制器同时要求访问同一个主存）时，CPU 挪出一个周期给 DMA，由 DMA 访问主存，而 CPU 延迟访问主存。这里 CPU 挪用的是主存存取周期。
+\end{bookterm}
+\begin{bookterm}{DMA 控制器}{DMA controller}\phantomsection\label{orgCh08TermDMAController}
+把 DMA 接口中控制数据传送的硬件逻辑称为 DMA 控制器。它能像 CPU 一样控制总线，完成 I/O 设备和主存间的数据传送。
+\end{bookterm}
+\end{booksection}
+\begin{booksection}{常见问题解答}\label{orgCh08FAQ}
+\begin{bookfaq}{机器字长、编址单位、存取单位、传输单位、指令字长各指什么？它们之间有何关系？}\label{orgCh08FAQQ1}
+\begin{bookshortanswer}
+在计算机内部，有指令和数据两大类信息。指令和数据都以二进制形式存放在存储器中，运行程序时，需要把指令和数据从存储器读出，通过总线传输到 CPU，然后，CPU 再通过执行指令来对操作数进行相应的运算，最后把结果数据送到寄存器或存储器中。所%
+% Printed p240 continues Q1.

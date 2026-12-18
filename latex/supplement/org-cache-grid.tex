@@ -1,0 +1,16 @@
+\RequirePackage{multirow}
+\newcommand\bookcachetransposecorner{%
+ \multirow{2}{*}{\begin{tikzpicture}[x=1mm,y=1mm,baseline=-.5ex]
+   \path[use as bounding box] (0,0) rectangle (13.5,8);
+   \draw[black!55,line width=.30pt] (0,8)--(13.5,0);
+   \node[inner sep=0pt,anchor=north east] at (12.8,7.3){列};
+   \node[inner sep=0pt,anchor=south west] at (.7,.7){行};
+ \end{tikzpicture}}}
+\NewDocumentEnvironment{bookcachetransposegrid}{mm}
+ {\begingroup\fontsize{9.5pt}{12.2pt}\selectfont\setlength{\tabcolsep}{2.1pt}%
+  \begin{booktable}{#1}{#2}%
+  \begin{bookgrid}{C{.107}|*{3}{C{.110}|}C{.110}|*{3}{C{.110}|}C{.110}}%
+  \bookgridhead
+  \bookcachetransposecorner&\multicolumn{4}{c|}{src 数组}&\multicolumn{4}{c}{dst 数组}\\\cline{2-9}
+  &col$=0$&col$=1$&col$=2$&col$=3$&col$=0$&col$=1$&col$=2$&col$=3$\\\hline
+ }{\bookgridfoot\end{bookgrid}\end{booktable}\endgroup}

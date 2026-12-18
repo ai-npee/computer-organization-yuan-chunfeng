@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+  w/.style={draw=black!78,line width=.40pt},
+  every node/.style={font=\fontsize{9pt}{11pt}\selectfont,inner sep=.8mm}]
+\draw[w] (0,0) ellipse [x radius=17mm,y radius=16.2mm];
+\foreach \x in {-4.45,4.45}{
+  \draw[w] (\x,12.75)--(\x,17.7) (\x,-12.75)--(\x,-17.7);}
+\foreach \y in {-3.8,3.8}{
+  \draw[w] (-19.0,\y)--(-14.15,\y) (14.15,\y)--(19.0,\y);}
+\node at (-16.9,15.5){区4}; \node at (17.1,15.5){区1};
+\node at (-16.9,-15.5){区3}; \node at (17.1,-15.5){区2};
+\node[anchor=east] at (43,-10.6){磁盘读入};
+\draw[w,->,>=latex] (43,-10.6)--(56.2,-10.6);
+\node[w,minimum width=29mm,minimum height=5.4mm,anchor=west] at (56.2,-10.6){16位移位寄存器};
+\end{tikzpicture}

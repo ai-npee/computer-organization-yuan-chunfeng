@@ -1,0 +1,56 @@
+\bookchoices[mode=two]{寄存器编号}{判断程序}{指令操作码或寻址方式位}{时序信号}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q02]
+单地址双目运算类指令中，除地址码指明的一个操作数以外，另一个操作数通常采用\bookblank。
+\bookchoices[mode=four]{栈寻址方式}{立即寻址方式}{间接寻址方式}{隐含指定方式}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q03]
+某计算机为定长指令字结构，采用扩展操作码编码方式，指令长度为 16 位，每个地址码占 4 位，三地址指令 15 条，二地址指令 8 条，一地址指令 127 条，则剩下的零地址指令最多有\bookblank 条。
+\bookchoices[mode=four]{15}{16}{31}{32}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q04]
+在计算机系统中，描述系统运行状态的部件是\bookblank。
+\bookchoices[mode=two]{程序计数器}{累加器}{通用寄存器}{程序状态字寄存器}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q05]
+下列有关标志寄存器的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+ {可用它来存放执行指令得到的各种标志信息}
+ {可通过指令直接访问标志寄存器并修改其值}
+ {条件转移指令根据其中的标志位确定 PC 的值}
+ {不需像通用寄存器那样对标志寄存器进行编号}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q06]
+以下给出的 4 种指令类型中，执行时间最长的指令类型是\bookblank。
+\bookchoices[mode=four]{RR 型}{RS 型}{SS 型}{RI 型}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q07]
+假定指令地址码给出的是操作数的存储地址，则该操作数采用的是\bookblank 寻址方式。
+\bookchoices[mode=four]{立即}{直接}{基址}{相对}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q08]
+假定指令地址码给出的是操作数本身，则该操作数采用的是\bookblank 寻址方式。
+\bookchoices[mode=four]{立即}{直接}{基址}{相对}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q09]
+假定指令地址码给出的是操作数所在的寄存器的编号，则该操作数采用的是\bookblank 寻址方式。
+\bookchoices[mode=four]{直接}{间接}{寄存器直接}{寄存器间接}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q10]
+寄存器间接寻址方式的操作数存放在\bookblank 中。
+\bookchoices[mode=four]{通用寄存器}{存储单元}{程序计数器}{堆栈}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q11]
+若指令地址码为 \(D\)，则相对寻址方式下操作数的有效地址为\bookblank。
+\bookchoices[mode=four,content=math]{D}{\mathrm M[D]}{\mathrm R[D]}{\mathrm{PC}+D}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q12]
+若变址寄存器编号为 \(X\)，形式地址为 \(D\)，则变址寻址方式的有效地址为\bookblank。
+\bookchoices[mode=two,content=math]
+ {\mathrm R[X]+D}{\mathrm R[X]+\mathrm R[D]}
+ {\mathrm M[\mathrm R[X]+D]}{\mathrm M[\mathrm R[X]+\mathrm M[D]]}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q13]
+假定采用相对寻址方式的转移指令占两个字节，第一字节是操作码，第二字节是相对位移量（用补码表示）。取指令时，每次 CPU 从存储器取出一个字节，并自动完成 \(\mathrm{PC}+1\to\mathrm{PC}\)。假设执行到某转移指令时（取指令前）PC 的内容为 200CH，该指令的转移目标地址为 1FB0H，则该转移指令第二字节的内容应为\bookblank。
+\bookchoices[mode=four]{5CH}{5EH}{A2H}{A4H}
+\end{bookexercise}

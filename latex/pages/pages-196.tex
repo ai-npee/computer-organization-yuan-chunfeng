@@ -1,0 +1,39 @@
+% PDF physical 204; printed 196. FAQ 11–17.
+\begin{bookfaq}{高速缓存（cache）对程序员来说是透明的吗？}
+\begin{bookshortanswer}
+cache 的访问过程对程序员来说是透明的。执行一条指令时，CPU 需要到内存取指令，有些指令还要访问内存来取操作数或将运算结果保存到内存。采用 cache 的计算机系统中，总是先到 cache 去访问指令或数据，当 cache 缺失时才到主存去访问。这个过程是 CPU 在执行指令过程中自动完成的。程序员不需要知道要找的指令和数据在不在 cache 中，在 cache 的哪一行中，也不需要知道 cache 的访问过程，只要在指令中给定存储单元地址（即变量的指针或指令的标号）就行了。事实上，现代计算机都采用虚拟存储器机制，所以，在程序员编写的程序或编译生成的程序中，指令给出的地址还不是真正的内存单元地址，而是一个虚地址（逻辑地址），操作系统需要对程序进行重定位，以页或段为单位把程序装载到内存中，并由 CPU 把逻辑地址转换为真正的内存地址（物理地址）。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{主存和 cache 之间按主存块为单位传送数据时，是否主存块越大越好？}
+\begin{bookshortanswer}
+不是。主存块大可充分利用程序访问的空间局部性特点，使得一个比较大的局部空间被一起调到 cache 中，因而可以增加命中机会。但是，主存块不能太大，主要原因有两个：\begin{bookinlineitems}
+\item 主存块变大，使得缺失损失也变大，因为需要花费更多时间从主存读一个较大的块；
+\item 主存块变大，则 cache 行数变少，因而需要替换的可能性增加，从而导致命中的可能性变小。
+\end{bookinlineitems}
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{指令和数据都是放在同一个 cache 中的吗？}
+\begin{bookshortanswer}
+现代计算机系统中，一般采用多级 cache 系统。CPU 执行指令时，先到速度最快的一级 cache（L1 cache）中寻找指令或数据，找不到时，再到速度次快的二级 cache（L2 cache）中找……最后到主存中找。对于一级 cache，指令和数据一般分开存放，分别称为 L1 Data Cache 和 L1 Code Cache；而对于二级以上的 cache，其指令和数据是放在一起的。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{cache 可以做在 CPU 芯片里面吗？}
+\begin{bookshortanswer}
+可以。早期的计算机，其 cache 是做在 CPU 芯片外的。但随着 CPU 芯片技术的提高，cache 可以做在 CPU 芯片里面。从逻辑上来说，cache 是位于 CPU 和主存之间的部件，但在物理上，cache 被封装在 CPU 芯片内。目前，一级 cache、二级 cache 甚至三级 cache 都可以封装在 CPU 芯片中。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{直接映射方式下是否需要考虑替换方式？为什么？}
+\begin{bookshortanswer}
+无须考虑。因为在直接映射方式下，一个给定的主存块只能映射到一个固定的 cache 槽中，所以，在对应 cache 槽已有一个主存块的情况下，新的主存块毫无选择地把原先已有的那个主存块替换掉，因而无须考虑替换算法。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{在 CPU 和主存间加入了多个 cache，计算机总存储量就增加了，对吗？}
+\begin{bookshortanswer}
+不对。虽然 cache 是存储器，具有几百 KB 甚至几 MB 的容量，但因为它存放的是主存信息的副本，所以，并不能增加系统的存储容量。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{怎样保证 CPU 要找的指令和数据大都能在 cache 中访问到呢？}
+\begin{bookshortanswer}
+根据程序访问的局部性特点可知，不管是访问指令还是数据，CPU 在执行程序的过程中，若某个地址在 \(T\) 时刻被访问，则该地址及其邻近地址在 \(T+\Delta t\) 时间段内很可能也被访问。因而，在访问到某个内存地址时，把该地址及其邻近的内存单元内容（就是一个主存块，block）一起复制到 cache 中。这样，在接下来的一段时间内，CPU 所要访问的指令或数据就基本上能在 cache 中找到了。
+\end{bookshortanswer}
+\end{bookfaq}

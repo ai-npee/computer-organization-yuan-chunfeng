@@ -1,0 +1,48 @@
+% The first two source lines of the listing from the foot of p.99 are grouped here.
+\begin{bookisaannotated}
+        sll  $a2, $a2, 2            #$a2的内容左移2位,即乘4
+        sll  $a3, $a3, 2            #$a3的内容左移2位,即乘4
+        add  $v0, $zero, $zero      #$v0初始化为0
+        add  $t0, $zero, $zero      #$t0初始化为0
+outer:  add  $t4, $a0, $t0          #计算数组1当前元素的地址
+        lw   $t4, 0($t4)            #数组1当前元素存放在$t4
+        add  $t1, $zero, $zero      #$t1初始化为0
+inner:  add  $t3, $a1, $t1          #计算数组2当前元素的地址
+        lw   $t3, 0($t3)            #数组2当前元素存放在$t3
+        bne  $t3, $t4, skip         #$t3和$t4的内容不相等,则转skip
+        addi $v0, $v0, 1            #$v0加1
+skip:   addi $t1, $t1, 4            #$t1加4
+        bne  $t1, $a3, inner        #数组2未处理完,继续转inner执行
+        addi $t0, $t0, 4            #$t0加4
+        bne  $t0, $a2, outer        #数组1未处理完,继续转outer执行
+\end{bookisaannotated}
+\begin{bookanalysisfull}
+该过程的功能是统计两个数组中相同元素的个数，多次相等则重复计数。过程执行时最坏的情况是两个数组的所有元素都相等，这样，指令“\texttt{addi \$v0, \$v0, 1}”在每次循环中都被执行。因为 add、addi 和 sll 指令的 CPI 为 1，lw 和 bne 指令的 CPI 为 2，所以，在最坏情况下所需的时钟周期总数为 \(\{4+[4+(6+3)\times2500+3]\times2500\}=56267506\)，时钟周期为 \(1/2\mathrm{GHz}=0.5\mathrm{ns}\)，因此，执行该过程的总执行时间最多为 \(56267506\times0.5\mathrm{ns}=28133753\mathrm{ns}\approx0.028\mathrm s\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp18]
+以下程序段是某个过程对应的 MIPS 指令序列，其功能为复制一个存储块数据到另一个存储块中，存储块中每个数据的类型为 float，源数据块和目的数据块的首地址分别存放在 \texttt{\$a0} 和 \texttt{\$a1} 中，复制的数据个数存放在 \texttt{\$v0} 中，作为返回参数返回给调用过程。在复制过程中遇到 0 则停止，最后一个 0 也需要复制，但不被计数。已知该程序段中有多个 Bug，请找出它们并修改之。
+\begin{bookisaannotated}
+        addi $v0, $zero, 0
+loop:   lw   $v1, 0($a0)
+        sw   $v1, 0($a1)
+        addi $a0, $a0, 4
+        addi $a1, $a1, 4
+        beq  $v1, $zero, loop
+\end{bookisaannotated}
+\begin{bookanalysisfull}
+修改后的代码如下：
+\begin{bookisaannotated}
+        addi $v0, $zero, 0
+loop:   lw   $v1, 0($a0)
+        sw   $v1, 0($a1)
+        beq  $v1, $zero, exit
+        addi $a0, $a0, 4
+        addi $a1, $a1, 4
+        addi $v0, $v0, 1
+        j    loop
+exit:
+\end{bookisaannotated}
+\end{bookanalysisfull}
+\end{bookexercise}

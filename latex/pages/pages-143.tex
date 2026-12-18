@@ -1,0 +1,43 @@
+% PDF physical 151; printed 143. Exercise 9 analysis continues from 142.
+若 \(\mathrm{RegWr}=0\)，则所有需要写结果到寄存器的指令（如 R-型指令、lw 等部分 I-型指令）都不能正确执行，因为寄存器不发生写操作。
+
+若 \(\mathrm{PCSource}=00\)，则除 j 指令之外的其他指令都不能正确得到下条指令地址。
+
+若 \(\mathrm{MemWr}=0\)，则所有 store 类指令执行错误，因为数据不能写入存储器中。
+
+若 \(\mathrm{MemtoReg}=0\)，则所有 load 类指令执行错误，因为写入寄存器的是 ALU 输出而不是读出的存储单元的内容。
+
+若 \(\mathrm{PCWrCond}=0\)，则 branch 类指令执行可能出错，因为永远不会发生转移。
+
+若 \(\mathrm{R\text{-}type}=0\)，则所有 R-型指令的执行可能出错，因为控制信号 ALUctr 的取值不是来自对 R-型指令进行解释的 ALU 局部控制器。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ10]
+如果\bookcontextfig{orgCh05FigureMultiCycle}{5.6}给出的多周期数据通路对应的控制逻辑发生错误，使得控制信号 PCWr、IRWr、RegWr、BrWr、PCSource、MemWr、MemtoReg、PCWrCond、R-type 中某一个在任何情况下总是为 1，则该控制信号为 1 时哪些指令不能正确执行？要求分别对每个控制信号进行讨论。
+\begin{bookanalysisfull}[tight]
+若 \(\mathrm{PCWr}=1\)，则程序执行顺序失控，因为每个时钟都会更新 PC。
+
+若 \(\mathrm{IRWr}=1\)，则所有指令都可能出错，因为每个时钟周期都会写入 IR，因此写入的不是当前指令。
+
+若 \(\mathrm{RegWr}=1\)，则所有不需写结果到寄存器的指令（如 sw、beq 等）都不能正确执行，因为错误地将某个值写入了某个寄存器。
+
+若 \(\mathrm{PCSource}=01\)，则 j 指令和 branch 类指令不能正确得到下条指令地址。
+
+若 \(\mathrm{MemWr}=1\)，则除 store 类指令外的所有指令执行错误，因为在存储器写入了不该写的信息。
+
+若 \(\mathrm{MemtoReg}=1\)，则除 load 类指令外的所有指令执行错误，因为选择了错误的信息写入寄存器。
+
+若 \(\mathrm{PCWrCond}=1\)，则除 branch 类指令外的所有指令可能出错，因为可能会发生不必要的转移。
+
+若 \(\mathrm{R\text{-}type}=1\)，则所有非 R-型指令的执行可能出错，因为控制信号 ALUctr 的取值来自对 R-型指令进行解释的 ALU 局部控制器。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ11]
+swap 指令的功能是实现两个寄存器内容的互换。在 MIPS 指令集中增加一条 swap 指令有两种方式，一种是采用伪指令（软件）方式，这种情况下，当执行到 swap 指令时，用若干条已有指令构成的指令序列来代替实现；另一种做法是改动硬件实现 swap 指令，这种情况下，当执行到 swap 指令时，则直接在 swap 指令对应的数据通路（硬件）上执行。
+\begin{booksubparts}
+\item 写出 MIPS 中用伪指令方式实现“swap rs, rt”时的指令序列。
+\item 假定用硬件实现 swap 指令时会使每条指令的执行时间增加 \(10\%\)，则 swap 指令在程序中占多大的比例才值得用硬件方式来实现？
+\item 采用硬件方式实现时，在不对寄存器堆进行修改的情况下，能否在单周期数据通路中实现 swap 指令？对于多周期数据通路的情况又怎样？
+\end{booksubparts}

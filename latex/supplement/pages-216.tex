@@ -1,0 +1,33 @@
+% PDF physical 224; printed 216. Q16 concludes, Q17 starts.
+\begin{booklabparts}[2]
+\item 假定数据 cache 采用直接映射方式，数据区容量为 32B，每个主存块大小为 16B；编译器将变量 sum 和 i 分配在寄存器中，数组 x 存放在 00000040H 开始的 32B 的连续存储区中，数组 y 则紧跟在 x 后进行存放。该程序数据访问的命中率是多少？要求说明每次访问时 cache 的命中情况。
+\item 将上述（2）中的数据 cache 改用 2 路组相联映射方式，块大小改为 8B，其他条件不变，则该程序数据访问的命中率是多少？
+\item 在上述（2）中条件不变的情况下，将数组 x 定义为 \texttt{float[12]}，则数据访问的命中率是多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 数组 x 和 y 都按存放顺序访问，空间局部性都较好，但每个数组元素都只被访问一次，故没有时间局部性。命中率的高低与 cache 容量、块大小、映射方式等都有关，而题干中没有给出这些信息，因此无法推断命中率的高低。
+
+\item cache 共有 \(32\mathrm{B}/16\mathrm{B}=2\) 行；4 个数组元素占一个主存块；数组 x 的 8 个元素（共 32B）分别存放在主存 40H 开始的 32 个单元中，共有 2 个主存块，其中 \texttt{x[0]}～\texttt{x[3]} 在第 4 块中，\texttt{x[4]}～\texttt{x[7]} 在第 5 块中；数组 y 的 8 个元素分别在主存第 6 块和第 7 块中。所以，\texttt{x[0]}～\texttt{x[3]} 和 \texttt{y[0]}～\texttt{y[3]} 都映射到 cache 第 0 行；\texttt{x[4]}～\texttt{x[7]} 和 \texttt{y[4]}～\texttt{y[7]} 都映射到 cache 第 1 行。因为 \texttt{x[i]} 和 \texttt{y[i]} 总是映射到同一个 cache 行，相互淘汰对方，故每次都不命中，命中率为 0。
+
+\item 改用 2 路组相联，块大小改为 8B，则 cache 共有 4 行，每组两行，共两组。两个数组元素占一个主存块。数组 x 占 4 个主存块，数组元素 \texttt{x[0]}～\texttt{x[1]}、\texttt{x[2]}～\texttt{x[3]}、\texttt{x[4]}～\texttt{x[5]}、\texttt{x[6]}～\texttt{x[7]} 分别在第 8～11 块中；数组 y 占 4 个主存块，数组元素 \texttt{y[0]}～\texttt{y[1]}、\texttt{y[2]}～\texttt{y[3]}、\texttt{y[4]}～\texttt{y[5]}、\texttt{y[6]}～\texttt{y[7]} 分别在第 12～15 块中；因为每组有两行，所以 \texttt{x[i]} 和 \texttt{y[i]} 可以存放到同一个 cache 组的不同 cache 行内，因此，不会发生冲突。每调入一块，装入的 2 个数组元素中，第 2 个数组元素总是命中，故命中率为 50\%。
+
+\item 将数组 x 定义为 12 个元素后，则 x 共有 48B，使得 y 从主存第 7 块开始存放，即：\texttt{x[0]}～\texttt{x[3]} 在第 4 块中，\texttt{x[4]}～\texttt{x[7]} 在第 5 块中，\texttt{x[8]}～\texttt{x[11]} 在第 6 块中，\texttt{y[0]}～\texttt{y[3]} 在第 7 块中，\texttt{y[4]}～\texttt{y[7]} 在第 8 块中。因而，\texttt{x[i]} 和 \texttt{y[i]} 就不会映射到同一个 cache 行中。每调入一块，装入 4 个数组元素，第一个元素不命中，后面 3 个总命中，故命中率为 75\%。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ17]
+以下是对矩阵进行转置的程序段：
+\begin{bookcachecode}
+typedef int array[4][4];
+void transpose(array dst, array src)
+{
+    int i, j;
+    for(i=0; i<4; i++)
+        for(j=0; j<4; j++)
+            dst[j][i]=src[i][j];
+}
+\end{bookcachecode}
+假设该段程序运行的计算机中 sizeof(int)\(=4\)，且只有一级 cache，其中 L1 data cache 的数据区大小为 32B，采用直接映射、写回方式，块大小为 16B，初始为空。数组 dst 从地址%
+% p217 continues with 0000 C000H; keep bookexercise open here.

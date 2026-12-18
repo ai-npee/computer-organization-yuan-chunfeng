@@ -1,0 +1,46 @@
+\begin{bookexercise}[org_ch04_q14]
+假设某指令的一个操作数采用变址寻址方式，变址寄存器中的值为 124，指令中给出的形式地址为 B000H，地址 B000H 中的内容为 C000H，则该操作数的有效地址为\bookblank。
+\bookchoices[mode=four]{B124H}{C124H}{B07CH}{C07CH}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q15]
+假设某计算机采用小端方式存储，按字节编址。一维数组 a 有 100 个元素，其类型为 float，存放在地址 C000 1000H 开始的连续区域中，则最后一个数组元素的 MSB 所在的地址应为\bookblank。
+\bookchoices[mode=four]{C000 1396H}{C000 1399H}{C000 118CH}{C000 118FH}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q16]
+假设某条指令的一个操作数采用一次间接寻址方式，指令中给出的地址码为 1200H，地址 1200H 中的内容为 12FCH，地址 12FCH 中的内容为 38B8H，地址 38B8H 中的内容为 88F9H，则该操作数的有效地址为\bookblank。
+\bookchoices[mode=four]{1200H}{12FCH}{38B8H}{88F9H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q17]
+假设某条指令的一个操作数采用寄存器间接寻址方式，假定指令中给出的寄存器编号为 8，8 号寄存器的内容为 1200H，地址 1200H 中的内容为 12FCH，地址 12FCH 中的内容为 38B8H，地址 38B8H 中的内容为 88F9H，则该操作数的有效地址为\bookblank。
+\bookchoices[mode=four]{1200H}{12FCH}{38B8H}{88F9H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q18]
+某计算机按字节编址，采用大端方式存储信息。其中，某指令的一个操作数的机器数为 ABCD 00FFH，该操作数采用基址寻址方式，指令中形式地址（用补码表示）为 FF00H，当前基址寄存器的内容为 C000 0000H，则该操作数的 LSB（即 FFH）存放的地址是\bookblank。
+\bookchoices[mode=four]{C000 FF00H}{C000 FF03H}{BFFF FF00H}{BFFF FF03H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q19]
+某计算机按字节编址，采用小端方式存储信息。其中，某指令的一个操作数为 16 位，该操作数采用基址寻址方式，指令中形式地址（用补码表示）为 FF00H，当前基址寄存器的内容为 C000 0000H，则该操作数的 MSB 存放的地址是\bookblank。
+\bookchoices[mode=four]{C000 FF00H}{C000 FF01H}{BFFF FF00H}{BFFF FF01H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q20]
+输入输出指令的功能是\bookblank。
+\bookchoices[mode=vertical]
+ {在主存与 CPU 的通用寄存器之间进行数据传送}
+ {在主存和 I/O 端口之间进行数据传送}
+ {在 CPU 的通用寄存器和 I/O 端口之间进行数据传送}
+ {在 I/O 端口和 I/O 端口之间进行数据传送}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q21]
+通常将在部件之间进行数据传送的指令称为传送指令。以下有关各类传送指令功能的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+ {出/入栈指令（push/pop）完成 CPU 和栈顶之间的数据传送}
+ {访存指令（load/store）完成 CPU 和存储单元之间的数据传送}
+ {I/O 指令（in/out）完成 CPU 和 I/O 端口之间的数据传送}
+ {寄存器传送指令（move）完成 CPU 和寄存器之间的数据传送}
+\end{bookexercise}
+\begin{bookexercise}[org_ch04_q22]
+下列有关 RISC 特征的描述中，错误的是\bookblank。
+\bookchoices[mode=two]
+ {指令格式规整，寻址方式少}{采用硬连线控制和指令流水线}
+ {配置的通用寄存器数目不多}{运算类指令的操作数不访存}
+\end{bookexercise}

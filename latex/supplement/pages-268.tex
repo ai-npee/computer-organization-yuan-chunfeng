@@ -1,0 +1,37 @@
+% Physical 276, printed 268.
+\begin{bookexercise}[orgCh08CompQ21]
+某计算机字长 16 位，没有 cache，运算器一次定点加法时间等于 100ns，配置的磁盘旋转速度为每分 3000 转，每个磁道上记录两个数据块，每一块有 8000B，两个数据块之间间隙的越过时间为 2ms，主存存储周期为 500ns，存储器总线宽度为 16 位。
+\begin{booklabparts}
+\item 磁盘读写数据时的最大数据传输率是多少？平均数据传输率是多少？
+\item 若磁盘按最大数据传输率与主存交换数据时 CPU 没有访问主存，则此时主存频带空闲百分比是多少？
+\item 直接寻址的“存储器—存储器”SS 型加法指令在无磁盘 I/O 操作打扰时的执行时间为多少？此时，主存频带空闲百分比是多少？当磁盘 I/O 操作与一连串这种 SS 型加法指令执行同时进行时，这种 SS 型加法指令的最快和最慢执行时间各是多少？（假定采用多周期处理器方式，CPU 时钟周期等于主存周期。）
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 磁盘旋转一周所需时间为 \(60\times10^3/3000=20\mathrm{ms}\)，单个数据块的传输时间为 \(20/2-2=8\mathrm{ms}\)，所以最大数据传输率为 \(8000/(8/10^3)=1\mathrm{MB/s}\)。平均数据传输率为 \(2\times8000/(20/10^3)=0.8\mathrm{MB/s}\)。
+\item 磁盘最大数据传输率为 1MB/s，存储器总线宽度为 \(16\mathrm{b}=2\mathrm{B}\)，故每隔 \(10^9\times2/(1\times10^6)=2000\mathrm{ns}\) 产生一个 DMA 请求，即每 \(2000/500=4\) 个主存周期中有一个被 DMA 挪用，此时，CPU 没有访问主存，因此，4 个主存周期中有 3 个空闲，故主存频带空闲百分比是 75\%，如\bookfigref{orgCh08DmaNoCpu}所示。图中箭头处开始的一个主存周期被 DMA 挪用。
+\begin{booklabfigure}{无 CPU 访存时主存周期被 DMA 使用的情况}{orgCh08DmaNoCpu}
+\begin{tikzpicture}[x=.168mm,y=.18mm,draw=black!85,line width=.47pt]
+  \draw (0,0)--(759,0);
+  \foreach \xx in {60,125,187,251,308,373,436,501,562,629,691}{\draw (\xx,-10)--(\xx,10);}
+  \foreach \xx in {222,466,727}{\draw (\xx,0) ellipse [x radius=20,y radius=12];}
+  \foreach \xx in {187,436,691}{\draw[->] (\xx,-51)--(\xx,-18);}
+\end{tikzpicture}
+\end{booklabfigure}
+\item 无 I/O 打扰时，执行一条直接寻址的 SS 型加法指令的过程如\bookfigref{orgCh08CpuNoIo}所示，包括取指令、取源操作数 1、取目的操作数（源操作数 2）、执行、写结果，因此执行时间为 \(5\times500=2500\mathrm{ns}=2.5\,\mu\mathrm{s}\)。此时，每个指令周期所包含的 5 个时钟周期中，只有执行阶段不访问主存，所以主存频带空闲百分比是 20\%。
+\begin{booklabfigure}{无 I/O 打扰时主存周期被 CPU 使用的情况}{orgCh08CpuNoIo}
+\begin{tikzpicture}[x=.151mm,y=.18mm,draw=black!85,line width=.47pt]
+  \draw (0,0)--(888,0);
+  \foreach \xx in {13,328,632}{\draw (\xx,-16)--(\xx,23);}
+  \foreach \xx in {77,136,205,269,391,449,509,570,688,756,815}{\draw (\xx,-12)--(\xx,10);}
+  \foreach \xx in {43,106,172,298,363,419,478,601,660,724,786}{\draw (\xx,0) ellipse [x radius=19.5,y radius=14];}
+\end{tikzpicture}
+\end{booklabfigure}
+当磁盘 I/O 操作与一连串这种 SS 型加法指令同时进行时，可能因为 CPU 和 DMA 同时访存而使指令的执行时间被延长。每次 DMA 请求要求挪用一个主存周期来访问主存，同时，CPU 执行指令时也要求访问主存，当两者发生冲突时，DMA 优先级高，CPU 的访存请求被延迟。因为每隔 2000ns 产生一个 DMA 请求，因此每 4 个主存周期必定有一个被 DMA 所挪用。此时，主存周期的占用情况如\bookcontextfig{orgCh08FigCycleSteal}{8.8}所示。
+
+由\bookcontextfig{orgCh08FigCycleSteal}{8.8}可知，最好的情况是在 SS 型加法指令执行过程中没有访存冲突（如\bookcontextfig{orgCh08FigCycleSteal}{8.8}中最开始的一个指令周期），此时最快，指令执行时间为 \(2.5\,\mu\mathrm{s}\)；最坏的情况是有一次访存冲突（如\bookcontextfig{orgCh08FigCycleSteal}{8.8}中第二个指令周期），此时最慢，指令执行时间为 \(2.5+500/10^3=3\,\mu\mathrm{s}\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ22]
+某计算机所有指令都可用两个总线周期完成，一个总线周期用来取指令，另一个总%

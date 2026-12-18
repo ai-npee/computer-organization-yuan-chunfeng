@@ -1,0 +1,23 @@
+% Original physical page 220; printed 212. Chapter 7 Q11 continuation and Q12 start.
+\noindent 假定按照顺序存放在第 0 行；主存的第 16～31 块也分别对应 cache 的第 0～15 组，放到第 1 行中；同理，主存的第 32～47 块分别放到 cache 的第 0～15 组的第 2 行中；主存的第 48～63 块分别放到 cache 的第 0～15 组的第 3 行中。这样，访问主存的第 0～63 块都是没有冲突的，每块都是第一次在 cache 中没有找到，然后把这一块调到 cache 对应组的某一行中，这样该块后面的每次访问都能在 cache 中找到。因此，每一块只有第一单元未命中，其余 63 个单元都命中。主存的第 64～67 块分别对应 cache 的第 0～3 组，此时，这 4 组的 4 个行都已经被主存块占满，所以这 4 组的每一组都要选择一个主存块从 cache 中淘汰出来。因为采用 LRU 算法，所以将最近最少用的第 0～3 块分别从第 0～3 组的第 0 行中替换出来。再把第 64～67 块分别放到 cache 第 0～3 组的第 0 行中，每块也都是第一次在 cache 中没有找到，调入后，每次都能在 cache 中找到。
+
+综上所述，第一次循环中，每一块都只有第一单元未命中，其余都命中。
+
+以后的 15 次循环中，因为 cache 中第 4～15 组的 48 行中的主存块一直没有被替换过，所以只有 \(68-48=20\) 个行中对应主存块的第一个单元未命中，其余都命中。
+
+总访问次数为 \(4345\times16=69520\)，其中，未命中次数为 \(68+15\times20=368\)。
+
+命中率 \(p\) 为 \((69520-368)/69520\approx99.47\%\)。平均访存时间约为 \(t_a=t_c+(1-p)\times t_m=20+200\times(1-0.9947)=20+1.06=21.06\,\mathrm{ns}\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ12]
+假定某计算机的 cache 采用直接映射方式，和主存交换的数据块大小为 1 个字，按字编址，一共能存放 16 个字的数据。CPU 开始执行某程序时，cache 为空，在该程序执行过程中，CPU 依次访问以下地址序列：2，3，11，16，21，13，64，48，19，11，3，22，4，27，6 和 11。请回答下列问题。
+\begin{booklabparts}
+\item 每次访问在 cache 中命中还是缺失？试计算访问上述地址序列的 cache 命中率。
+\item 若 cache 数据区容量还是 16 个字，而数据块大小改为 4 个字，则上述地址序列的命中情况又如何？说明块大小和命中率的关系。
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item cache 采用直接映射，每行存放一个字，因此共 16 行；每个主存块对应 1 个字，所以主存块号＝字号。得到映射公式为 cache 行号＝字号 mod 16。程序开始执行时 cache 为空，所以每个单元第一次访问总是缺失（miss）。CPU 访问给定地址序列的过程如下（每个数字对 \(x\text{-}y\) 的含义为 \(x\) 是访问的主存地址，\(y\) 是对应的 cache 行号。hit 表示命中，miss 表示缺失，miss/replace 表示缺失并替换）：2-2：miss；3-3：miss；11-11：miss；16-0：miss；21-5：miss；13-13：miss；64-0：miss/replace；48-0：miss/replace；19-3：miss/replace；11-11：hit；3-3：miss/replace；22-6：miss；4-4：miss；27-11：miss/replace；6-6：miss/replace；11-11：miss/replace。只有一次命中，命中率为 \(1/16=6.25\%\)。
+\item 数据块大小改为 4 个字，cache 最多能存放 16 个字的数据，因此 cache 共 4 行；每个主存块对应 4 个字，所以，主存块号＝[字号/4]。得到映射公式为：cache 行号＝主存块号 mod 4。CPU 访问给定地址序列的过程如下（每个数字列 \(x\text{-}y\text{-}z\) 的含义为“\(x\) 是访问的主存地址，\(y\) 是对应的主存块号，\(z\) 是对应的 cache 行号”。hit 表示命中，miss 表示缺失，miss/replace 表示缺失并替换）：2-0-0：miss；3-0-0：hit；11-2-2：miss；16-4-0：miss/replace；21-5-1：miss；13-3-3：miss；64-16-0：miss/replace；48-12-0：miss/replace；19-4-0：miss/replace；11-2-2：hit；3-0-0：miss/replace；22-5-1：hit；4-1-1：miss/replace；27-6-2：miss/replace；6-1-1：
+% environments close after the continuation on original p213

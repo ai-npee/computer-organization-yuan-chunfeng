@@ -1,0 +1,60 @@
+  \bookstep{org_q15_step2} 增加同类处理器个数，使得不同的处理器同时执行程序。
+  \bookstep{org_q15_step3} 优化编译生成的代码，使得程序执行的总时钟周期数减少。
+  \bookstep{org_q15_step4} 减少指令执行过程中访问内存的时间。
+\end{booksteps}
+\begin{bookcontinuation}
+对于某个特定的程序，以上措施中，能缩短其执行时间的措施是\bookblank。
+\end{bookcontinuation}
+\bookchoices[mode=four]
+  {\bookitemref{org_q15_step1}、\bookitemref{org_q15_step2}和\bookitemref{org_q15_step3}}
+  {\bookitemref{org_q15_step1}、\bookitemref{org_q15_step2}和\bookitemref{org_q15_step4}}
+  {\bookitemref{org_q15_step1}、\bookitemref{org_q15_step3}和\bookitemref{org_q15_step4}}
+  {全部}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_q16]
+若某典型基准测试程序在机器 A 上运行时需要 20s，而在机器 B 上的运行时间是 16s，那么，相对来说，下面给出的结论中正确的是\bookblank。
+\bookchoices[mode=vertical]
+  {所有程序在机器 A 上都比在机器 B 上运行速度慢}
+  {机器 B 的速度是机器 A 的 1.25 倍}
+  {机器 A 的速度是机器 B 的 1.25 倍}
+  {机器 A 比机器 B 慢 1.25 倍}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_q17]
+已知计算机 A 的时钟频率为 800MHz，假定某程序在计算机 A 上运行需要 12s。
+现在硬件设计人员想设计计算机 B，希望该程序在 B 上的运行时间能缩短为 8s，使用新技术后可使 B 的时钟频率大幅度提高，但在 B 上运行该程序所需的时钟周期数为在 A 上的 1.5 倍。那么，机器 B 的时钟频率至少应为多少才能达到所希望的要求？\bookblank
+\bookchoices[mode=four]{800MHz}{1.2GHz}{1.5GHz}{1.8GHz}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_q18]
+假设同一套指令集用不同的方法设计了两种计算机 A 和 B。机器 A 的时钟周期为 1.2ns，机器 B 的时钟周期为 2ns。某个程序在机器 A 上运行时的 CPI 为 2，在 B 上的 CPI 为 1。则对于该程序来说，机器 A 和机器 B 之间的速度关系为\bookblank。
+\bookchoices[mode=vertical]
+  {机器 A 比机器 B 快 1.2 倍}
+  {机器 B 比机器 A 快 1.2 倍}
+  {机器 A 的速度是机器 B 的 1.2 倍}
+  {机器 B 的速度是机器 A 的 1.2 倍}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_q19]
+假定编译器对高级语言的某条语句可以编译生成两种不同的指令序列，A、B 和 C 三类指令的 CPI 和两种不同序列中所含的三类指令的条数见\booktabref{org_ch01_tab_cpi}。
+\begin{booktable}{各类指令的 CPI 及指令条数}{org_ch01_tab_cpi}
+\begin{bookgrid}{C{.220} | C{.220} | C{.265} | C{.292}}
+  \bookgridhead
+  指令类 & CPI & 序列一的指令条数 & 序列二的指令条数 \\
+  \hline
+  A & 1 & 2 & 4 \\
+  \hline
+  B & 2 & 1 & 1 \\
+  \hline
+  C & 3 & 2 & 1 \\
+  \bookgridfoot
+\end{bookgrid}
+\end{booktable}
+\begin{bookcontinuation}[flush]
+则以下结论中错误的是\bookblank。
+\end{bookcontinuation}
+\bookchoices[mode=vertical]
+  {序列一比序列二少 1 条指令}
+  {序列一比序列二的执行速度快}
+  {序列一的总时钟周期数比序列二多 1 个}
+  {序列一的 CPI 比序列二的 CPI 大}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_q20]
+假定用不同的编译器对同一个程序进行编译生成不同的目标代码指令序列，A、B 和 C 三类指令的 CPI 和两种不同指令序列中所含的三类指令条数见\booktabref{org_ch01_tab_q20}。

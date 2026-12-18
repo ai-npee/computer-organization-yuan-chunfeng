@@ -1,0 +1,37 @@
+% PDF physical 155; printed 147. Cutting only at visible printed boundaries.
+\noindent 周期来读 rt 到 B；对于其他不需用到 rt 内容的指令，则无须增加新的周期。这样，对于每个 R-型和 Branch 类指令的执行，都会多一个时钟周期，而其他指令的时钟周期数不变。
+\item 在原来的译码/取数周期中先读 rt 到 B，这样，对于 R-型指令、Branch 类指令、load/store 类指令和 Ori 指令等都要再增加一个周期用于读 rs 到 A。
+\end{booksubparts}
+显然，上述三种方式中，第（2）种做法得到的综合 CPI 最小。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ16]
+某高级语言源程序中的一个 while 语句为“\texttt{while(save[i]==k)i+=1;}”，若对其编译时，编译器将 i 和 k 分别分配在寄存器 \$s3 和 \$s5 中，数组 save 的基址存放在 \$s6 中，则生成的 MIPS 汇编代码段如下：
+\begin{bookassembly}
+\noindent\hspace{1.15em}\begin{tabularx}{\dimexpr\linewidth-1.15em\relax}{@{}r l l >{\raggedright\arraybackslash}X@{}}
+1 & loop: & sll\hphantom{i} \$t1, \$s3, 2 & \#R[\$t1]\(\gets\)R[\$s3]\textless\textless2，即 R[\$t1]=i\(\times\)4\\
+2 & & add\hphantom{i} \$t1, \$t1, \$s6 & \#R[\$t1]\(\gets\)R[\$t1]+R[\$s6]，即 R[\$t1]=Address of\\
+  & & & \#save[i]\\
+3 & & lw\hphantom{ii} \$t0, 0(\$t1) & \#R[\$t0]\(\gets\)M[R[\$t1]+0]，即 R[\$t0]=save[i]\\
+4 & & bne\hphantom{i} \$t0, \$s5, exit & \#if R[\$t0]\(\ne\)R[\$s5] then goto exit\\
+5 & & addi \$s3, \$s3, 1 & \#R[\$s3]\(\gets\)R[\$s3]+1，即 i=i+1\\
+6 & & j\hphantom{iii} loop & \#goto loop\\
+7 & exit: & & \\
+\end{tabularx}
+\end{bookassembly}
+
+假定如\bookcontextfig{orgCh05FigureSingleCycle}{5.4}所示的单周期数据通路和如\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的多周期数据通路中各主要功能单元的操作时间为：存储器—200ps，ALU 和加法器—100ps，寄存器堆（读或写）—50ps。在不考虑多路选择器、控制单元、PC、扩展器和线路等延迟的情况下，单周期和多周期处理器的时钟周期至少各为多少？若上述程序段共循环执行 8 次，则在单周期数据通路和多周期数据通路中执行各需要多少纳秒？
+\begin{bookanalysisfull}[tight]
+单周期处理器的时钟周期至少为 \(200+50+100+200+50=600\,\mathrm{ps}\)；多周期处理器的时钟周期至少为 200ps。对于单周期数据通路中的 8 次循环执行，第 1～4 条指令执行了 8 次，第 5～6 条指令执行了 7 次，因此，共用了 \((4\times8+2\times7)\times600=27600\,\mathrm{ps}=27.6\,\mathrm{ns}\)。对于多周期数据通路中的 8 次循环执行，sll、add 和 addi 指令都需要 4 个时钟周期，bne 和 j 指令需要 3 个时钟周期，lw 指令需要 5 个时钟周期，因此，一共用了 \((4+4+5+3)\times8\times200+(4+3)\times7\times200=35400\,\mathrm{ps}=35.4\,\mathrm{ns}\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ17]
+时钟周期和 CPI 这两个重要参数对处理器性能起非常关键的作用，因而在处理器设计中需要对这两个参数进行权衡。有些设计者偏向以增大 CPI 为代价换取较高的主频，而另外一些设计者则偏向以较低主频换取 CPI 值的降低。在不同指导思想下设计出以下两种不同的处理器 M1 和 M2。
+
+M1：多周期处理器，数据通路结构类似\bookcontextfig{orgCh05FigureMultiCycle}{5.6}，所不同的是，它将写寄存器与存储器读或 ALU 计算合在同一个时钟周期内进行，主频为 300MHz。
+
+M2：多周期处理器，数据通路结构类似 M1，所不同的是，它进一步将有效地址计算和存储器操作合在同一个时钟周期内进行，因而延长了一个节拍内的关键路径，主频降低为 250MHz。
+
+已知基准程序 CPUint 2000 中各类指令的频率为：load—\(25\%\)，store—\(10\%\)，branch—\(11\%\)，jump—\(2\%\)，ALU—\(52\%\)。以基准程序 CPUint 2000 为标准，比较两种不同处理器的%

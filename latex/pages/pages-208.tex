@@ -1,0 +1,25 @@
+% PDF physical 216; printed 208. Exercise 5 answer with unnumbered ranges and Figure 7.1.
+\begin{bookanalysisfull}[tight]
+\begin{bookmemorydesign}
+\begin{bookmemorydesignstep}{将十六进制地址写成对应的二进制地址形式。}
+\begin{bookmemaddressranges}
+\input{assets/fig-ch07-address-ranges}
+\end{bookmemaddressranges}
+\end{bookmemorydesignstep}
+\begin{bookmemorydesignstep}{选择芯片。}
+ROM 区选择 2 片 \(1\mathrm{K}\times8\) 位 ROM 芯片，RAM 区选择 2 片 \(1\mathrm{K}\times4\) 位 RAM 芯片。选其他芯片都不合理。
+\end{bookmemorydesignstep}
+\begin{bookmemorydesignstep}{地址线的连接。}
+对于 \(1\mathrm{K}\times8\) 位的 ROM 芯片和 \(1\mathrm{K}\times4\) 位的 RAM 芯片来说，其芯片内的地址引脚都为 10 位，因此，每个芯片的地址引脚都分别与地址线 \(A_9\ A_8\ A_7\ A_6\) \(A_5\ A_4\ A_3\ A_2\ A_1\ A_0\) 相连。剩下的高位地址线和访存控制信号 \(\overline{\mathrm{MREQ}}\) 共同产生片选信号。
+\end{bookmemorydesignstep}
+\begin{bookmemorydesignstep}{片选信号的形成。}
+按本题要求，\(A_{15}\ A_{14}=01\)，ROM 区的 \(A_{13}\ A_{12}\ A_{11}=100\)，RAM 区的 \(A_{13}\ A_{12}\ A_{11}\ A_{10}=1010\)。74LS138 译码器要求控制端 G1 为高，\(\overline{\mathrm{G}_{2\mathrm A}}\) 与 \(\overline{\mathrm{G}_{2\mathrm B}}\) 为低，因而可把它们分别接到 \(A_{14}\)、\(A_{15}\) 和 \(\overline{\mathrm{MREQ}}\) 上。地址线 \(A_{13}\ A_{12}\ A_{11}\) 可作为译码器的 C、B、A 输入端。最终的片选信号由译码器输出信号和地址线 \(A_{10}\) 组合生成。具体的连接如\bookfigref{orgCh07CpuMemoryConnection}所示，其中 \(\overline{\mathrm{CS}}\) 为片选信号。
+\end{bookmemorydesignstep}
+\end{bookmemorydesign}
+\begin{booklabfigure}{题 \bookquestionref{orgCh07CompQ05} 中 CPU 与存储芯片的连接}{orgCh07CpuMemoryConnection}
+\input{assets/fig-ch07-cpu-memory-connect}
+\end{booklabfigure}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ06]
+假定一个存储器系统支持 4 体交叉存取，某程序执行过程中，CPU 访问的主存地址\par

@@ -1,0 +1,19 @@
+% Final line of exercise 10 has been kept in its paragraph in pages-065.
+\Needspace{4\baselineskip}
+\begin{bookexercise}[org_ch03_comp11]
+已知 \(x=10\)，\(y=-6\)，采用 6 位机器数表示。请按如下要求计算，并把结果还原成真值。
+\begin{booksubparts}
+\item 求 \(\booknotation{x+y}{补}\)，\(\booknotation{x-y}{补}\)。
+\item 用原码一位乘法计算 \(\booknotation{x\times y}{原}\)。
+\item 用补码一位乘法（布斯算法）计算 \(\booknotation{x\times y}{补}\)。
+\item 用 MBA（基 4 布斯）乘法计算 \(\booknotation{x\times y}{补}\)。
+\item 用不恢复余数法计算 \(\booknotation{x/y}{原}\) 的商和余数。
+\end{booksubparts}
+\begin{bookanalysisfull}
+先将 \(x\) 和 \(y\) 转换为二进制数。\(x=10=+01010\mathrm B\)，\(y=-6=-00110\mathrm B\)。
+\begin{booksubparts}
+\item \(\booknotation{x}{补}=\bookarithmeticbits{0 01010B}\)，\(\booknotation{y}{补}=\bookarithmeticbits{1 11010B}\)，\(\booknotation{-y}{补}=\bookarithmeticbits{0 00110B}\)。\(\booknotation{x+y}{补}=\booknotation{x}{补}+\booknotation{y}{补}=\bookarithmeticbits{0 01010B}+\bookarithmeticbits{1 11010B}=\bookarithmeticbits{0 00100B}\)，因此，\(x+y=4\)。\(\booknotation{x-y}{补}=\booknotation{x}{补}+\booknotation{-y}{补}=\bookarithmeticbits{0 01010B}+\bookarithmeticbits{0 00110B}=\bookarithmeticbits{0 10000B}\)，因此，\(x-y=+16\)。
+\item \(\booknotation{x}{原}=\bookarithmeticbits{0 01010B}\)，\(\booknotation{y}{原}=\bookarithmeticbits{1 00110B}\)。将符号和数值部分分开处理。乘积的符号为 \(0\oplus1=1\)，数值部分采用无符号数乘法算法计算 \(01010\times00110\) 的乘积。原码一位乘法过程描述如下：初始部分积为 0，在乘积寄存器前增加一个进位位。每次循环首先根据乘数寄存器中最低位决定 \(+X\) 还是 \(+0\)，然后将得到的新进位、新部分积和乘数寄存器中的部分乘数一起逻辑右移一位。共循环 5 次，最终得到一个 10 位无符号数表示的乘积 00001 11100B。所以，\(\booknotation{x\times y}{原}=\bookarithmeticbits{1 00001 11100B}\)，因此，\(x\times y=-60\)。若结果取 6 位原码，则因为高 5 位 00001 是一个非 0 数，所以，结果溢出，即 \(\booknotation{x\times y}{原}\ne\bookarithmeticbits{1 11100}\)。验证：6 位原码的表示范围为 \(-31\sim+31\)，显然乘积 \(-60\) 不在其范围内，结果应该溢出。（过程略）
+\item \(\booknotation{x}{补}=\bookarithmeticbits{0 01010B}\)，\(\booknotation{-x}{补}=\bookarithmeticbits{1 10110B}\)，\(\booknotation{y}{补}=\bookarithmeticbits{1 11010B}\)。采用布斯算法时，符号和数值部分一起参加运算，最初在乘数后面添 0，初始部分积为 0。每次循环先根据乘积寄存器中最低两位决定执行 \(+X\)、\(-X\) 还是 \(+0\) 操作，然后将得到的新的部分积和乘数寄存器中的部分乘数一起算术右移一位。\(-X\) 用 \(+\booknotation{-x}{补}\) 实现。共循环 6 次。最终得到一个 12 位补码表示的乘积 111111 000100B，所以，\(\booknotation{x\times y}{补}=\bookarithmeticbits{111111 000100B}\)，因此，\(x\times y=-60\)。若结果取 6 位补码，则根据乘积低 6 位 000100 的符号位为 0，而高 6 位为 111111，不等于全 0，说明结果溢出，即 \(\booknotation{x\times y}{补}\ne\bookarithmeticbits{0 00100}\)。验证：6 位补码的表示范围为 \(-32\sim+31\)，显然乘积 \(-60\) 不在其范围内，结果应该溢出。（过程略）
+\item \(\booknotation{x}{补}=\bookarithmeticbits{0 01010B}\)，\(\booknotation{-x}{补}=\bookarithmeticbits{1 10110B}\)，\(\booknotation{y}{补}=\bookarithmeticbits{1 11010B}\)。采用 MBA 算法时，符号和数值部分一起参加运算，最初在乘数后面添 0，初始部分积为 0，并在部分积前加一位符号位 0。每次循环先根据乘积寄存器中最低 3 位决定执行 \(+X\)、\(+2X\)、\(-X\)、\(-2X\) 还是 \(+0\) 操作，然后将得到的新的部分积和乘数寄存器中的部分乘数一起算术右移两位。\(-X\) 和 \(-2X\) 分别采用 \(+\booknotation{-x}{补}\) 和 \(+2\booknotation{-x}{补}\) 的方式进行。共循环 3 次。最终得到一个 12 位补码表示的乘积 1111 1100 0100B，所以，\(\booknotation{x\times y}{补}=\bookarithmeticbits{1111 1100 0100B}\)，因此，\(x\times y=-60\)。（过程略）
+\item \(\booknotation{x}{原}=\bookarithmeticbits{0 01010B}\)，\(\booknotation{y}{原}=\bookarithmeticbits{1 00110B}\)。将符号和数值部分分开处理。商的符号为 \(0\oplus1=1\)，数值部分采用无符号数除法算法计算 01010B 和 00110B 的商和余数。无符号数不恢复余数除法过程描述如下：初始中间余数为 0 00000 01010 0，其中，最高位为添加的符号位，用于判断余数是否大于等于 0；最后一位 0 为第一次上的商，该位商只是用于判断结果是否溢出，不包含在最终的商中。

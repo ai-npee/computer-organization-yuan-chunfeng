@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.205mm,y=-.145mm,
+ wire/.style={draw=black!85,line width=.47pt},
+ guide/.style={draw=black!62,line width=.34pt,dash pattern=on 2.6pt off 1.25pt},
+ transition/.style={wire,dash pattern=on 2.6pt off 1.25pt},
+ every node/.style={font=\fontsize{8.65pt}{10.25pt}\selectfont,inner sep=.5mm}]
+\foreach \n/\yt in {5/20,4/66,3/113,2/158,1/204}{%
+ \node[anchor=east] at (142,\yt){中断服务程序\n};
+ \draw[guide] (156,\yt)--(696,\yt);}
+\node[anchor=east] at (134,268){用户程序};
+\draw[wire] (139,268)--(191,268) (191,158)--(210,158)
+ (210,66)--(281,66) (281,158)--(299,158)
+ (299,204)--(372,204)--(372,158)--(389,158)
+ (389,20)--(461,20) (461,158)--(534,158)
+ (534,268)--(552,268) (552,113)--(625,113)
+ (625,268)--(696,268);
+\draw[transition] (191,268)--(191,158) (210,158)--(210,66)
+ (281,66)--(281,158) (299,158)--(299,204)
+ (389,158)--(389,20) (461,20)--(461,158)
+ (534,158)--(534,268) (552,268)--(552,113) (625,113)--(625,268);
+\end{tikzpicture}

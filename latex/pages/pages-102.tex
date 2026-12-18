@@ -1,0 +1,39 @@
+\begin{bookisasolidfigure}{题 20 中程序的机器级代码}{org_ch04_fig_loop_code}
+\input{assets/fig-ch04-loop-code}
+\end{bookisasolidfigure}
+\item 指令“\texttt{j loop}”的操作码是什么（用二进位表示）？
+\item 标号 exit 的值是多少？如何根据指令计算得到？
+\item 标号 loop 的值是多少？如何根据指令计算得到？MIPS 中跳转指令的跳转范围是多少？
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item MIPS 的编址单位是字节。从\bookfigref{org_ch04_fig_loop_code}中可看出，每条指令 32 位，占 4 个地址，所以一个地址中有 8 位，因此，MIPS 的编址单位是字节。因为每次循环取数组元素时，其下标地址都要乘以 4，所以 save 数组的每个元素占 4 个字节。
+\item 因为这是左移指令，左移 2 位，相当于乘以 \(2^2=4\)。
+\item 从\bookfigref{org_ch04_fig_loop_code}可看出，第 1 和第 2 条为 R-型指令，第 3、4、5 条为 I-型指令。
+\item 从\bookfigref{org_ch04_fig_loop_code}中第 3 和第 4 条指令可看出，\texttt{\$t0} 的编号为 8，从第 2 条指令可看出 \texttt{\$s6} 的编号为 22。
+\item 指令“\texttt{j loop}”的操作码为 000010B。
+\item 标号 exit 的值是 80024，其含义是循环结束时跳出循环后执行的首条指令的地址。它由当前分支指令（条件转移指令）的地址 80012 加上 4 得到下条指令的地址，然后再加上相对位移量 \(2\times4\) 得到，即 \(80012+4+2\times4=80024\)。
+\item 标号 loop 的值为 80000，是循环入口处首条指令的地址，由跳转指令 j 的 32 位地址 80020 的高 4 位（0000B）与指令中给出的低 26 位（20000）拼接成 30 位地址，然后再在低位添两个 0（相当于 \(\times4\)）得到，即 \(20000\times4=80000\)。因为跳转指令的地址与其跳转到的目标指令地址的高 4 位一样，所以，如果将 4GB 的主存空间分割成 16 个 \(4\mathrm{GB}/16=256\mathrm{MB}\) 的子空间，那么跳转到的目标指令总是和跳转指令在同一个子空间，不可能跳出它本身所在的 256MB 的子空间，所以跳转目标地址范围的大小是 256M，也即，假定跳转指令地址的高 4 位为 X，则跳转目标地址范围是 X000 0000H\(\sim\)XFFF FFFCH。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp21]
+以下 C 语言程序段中有两个过程 \texttt{sum\_array} 和 compare，假定 \texttt{sum\_array} 第一个被调用，全局变量 sum 分配在寄存器 \texttt{\$s0} 中。要求写出每个过程对应的 MIPS 汇编表示，并说明每个过程对应的栈帧中需要保存的信息。
+\begin{booknumberedcode}
+int sum=0;
+int sum_array(int array[], int num)
+{
+    int i;
+    for(i=0; i<num; i ++)
+        if compare(num, i+1) sum+=array[i] ;
+    return sum;
+}
+int compare(int a, int b)
+{
+    if(a >b)
+        return 1;
+    else
+        return 0;
+}
+\end{booknumberedcode}

@@ -1,0 +1,54 @@
+% Printed p.132; original PDF physical p.140
+\newpage
+\begin{bookcpuchoicefragment}{4}
+\item PC 在单周期数据通路中不需要“写使能”控制信号
+\end{bookcpuchoicefragment}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ14]
+下列有关多周期数据通路和单周期数据通路比较的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{单周期处理器的 CPI 总比多周期处理器的 CPI 大}{单周期处理器的时钟周期比多周期处理器的时钟周期长}{在一条指令执行过程中，单周期处理器中的每个控制信号取值一直不变，而多周期处理器中的控制信号可能会发生改变}{在一条指令执行过程中，单周期数据通路中的每个部件只能被使用一次，而在多周期中同一个部件可使用多次}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ15]
+下面是有关 MIPS 架构的 R 型指令数据通路设计的叙述：
+\begin{bookcpustatementlist}
+\item 在 R 型指令数据通路中，一定有一个具有读口和写口的通用寄存器组
+\item 在 R 型指令数据通路中，一定有一个 ALU 用于对寄存器读出数据进行运算
+\item 在 R 型指令数据通路中，一定存在一条路径使 ALU 输出被送到某个寄存器
+\item 执行 R 型指令时，通用寄存器堆的“写使能”控制信号一定为 1
+\end{bookcpustatementlist}
+\noindent 以上叙述中，正确的有\bookblank。
+\bookcpuselectioncombos
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ16]
+下面是有关 MIPS 架构的 lw/sw 指令数据通路设计的叙述：
+\begin{bookcpustatementlist}
+\item 在 lw/sw 指令数据通路中，一定有一个符号扩展部件用于偏移量的扩展
+\item 在 lw/sw 指令数据通路中，ALU 的控制信号一定为 addu（即 ALU 做加法）
+\item 寄存器堆的“写使能”信号在 lw 指令执行时为 1，在 sw 指令执行时为 0
+\item 数据存储器的“写使能”信号在 lw 指令执行时为 0，在 sw 指令执行时为 1
+\end{bookcpustatementlist}
+\noindent 以上叙述中，正确的有\bookblank。
+\bookcpuselectioncombos
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ17]
+下面是有关 MIPS 架构的 beq 指令的单周期数据通路设计的叙述：
+\begin{bookcpustatementlist}
+\item 在 beq 指令的执行过程中，ALU 的两个输入都来自寄存器堆
+\item 在 beq 指令数据通路中，ALU 的控制信号一定为 subu（即 ALU 做减法）
+\item 在 beq 指令数据通路中，一定有一个加法器用于计算转移目标地址
+\item 在 beq 指令的执行过程中，数据不会流经符号扩展部件
+\end{bookcpustatementlist}
+\noindent 以上叙述中，正确的有\bookblank。
+\bookcpuselectioncombos
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ18]
+某计算机指令集中包含 RR 型运算指令、取数指令 Load、存数指令 Store、分支指令 Branch 和跳转指令 Jump。若采用单周期数据通路实现该指令系统，各主要功能部件的操作时间为：指令存储器和数据存储器都是 3ns；ALU 和加法器都是 2ns；寄存器堆的读和写都是 1ns。在不考虑多路复用器、控制单元、PC、符号扩展单元和传输线路等延迟的情况下，该计算机时钟周期至少为\bookblank。
+\bookchoices[mode=four]{6ns}{8ns}{10ns}{12ns}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ19]
+下列有关微指令格式的描述中，错误的是\bookblank。
+\begin{bookcpuchoicefragment}{1}
+\item 相对于直接控制法（不译法），字段直接编码法的控存利用率更高
+\item 相对于字段直接编码法，直接控制法（不译法）的执行速度更快
+\item 相对于断定法（下址字段法），采用计数器法的微指令格式更短
+\end{bookcpuchoicefragment}

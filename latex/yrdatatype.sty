@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrdatatype}[2026/12/18 Source groupings for machine-data forms]
+\RequirePackage{fancyvrb,needspace}
+\setCJKmonofont[Path=../fonts/]{NotoSansMonoCJKsc-Regular.otf}
+\DefineVerbatimEnvironment{bookcsource}{Verbatim}{xleftmargin=2em,fontsize=\small}
+\newcommand\booknotation[2]{[#1]_{\text{#2}}}
+\NewDocumentEnvironment{bookanswercommentary}{}{\par\indent\textbf{【部分题目的答案解析】}\par}{\par}
+\newcommand\bookradix[2]{\left(#1\right)_{#2}}
+\NewDocumentEnvironment{bookconversion}{}
+ {\par\begin{booksubparts}}{\end{booksubparts}\par}
+\RequirePackage{tikz}
+\NewDocumentEnvironment{bookcalclines}{}{\par\begingroup\nobreak\setlength\parskip{0pt}\setlength\parindent{2em}}{\par\endgroup}
+\NewDocumentCommand\bookbitlayout{mmm}{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=1mm,y=1mm,line width=.45pt]
+ \draw (0,0) rectangle (103,6);
+ \draw (16,0)--(16,6) (53,0)--(53,6);
+ \node at (8,3){数符}; \node at (34.5,3){阶码}; \node at (78,3){尾数};
+ \node[anchor=north] at (8,0){#1}; \node[anchor=north] at (34.5,0){#2}; \node[anchor=north] at (78,0){#3};
+ \end{tikzpicture}}\par\smallskip}
+\DefineVerbatimEnvironment{booknumberedcode}{Verbatim}{xleftmargin=4em,fontsize=\small,numbers=left,numbersep=1em}
+\newcommand\bookcformula[1]{{\sffamily #1}}
+
+\NewDocumentEnvironment{bookomission}{}{\par\noindent\sffamily\small}{\par}
+
+\newcounter{yrfigurepanel}[figure]
+\DefineVerbatimEnvironment{bookfigurecode}{Verbatim}{frame=single,fontsize=\scriptsize,fontseries=m,framerule=.4pt}
+\NewDocumentEnvironment{bookfigurepanel}{m m}{\begin{minipage}[t]{#1}\stepcounter{yrfigurepanel}\def\yrpaneltitle{(\alph{yrfigurepanel}) #2}\vspace{0pt}\raggedright}{\par\centering\small\yrpaneltitle\par\end{minipage}}
+\newlist{bookbytetests}{enumerate}{1}
+\setlist[bookbytetests]{label=第\arabic*字节：,wide=2em,leftmargin=0pt,topsep=0pt,itemsep=0pt,parsep=0pt,labelsep=0pt}
+\NewDocumentEnvironment{bookbitmatrix}{}{\par\begin{center}\small\setlength\tabcolsep{1.7pt}\renewcommand\arraystretch{1.22}\tabular{@{}c*{21}{c}@{}}}{\endtabular\end{center}\par}
+
+
+\NewDocumentEnvironment{booksolidtable}{m m}{\par\smallskip\noindent\begin{minipage}{\linewidth}\begin{booktable}{#1}{#2}}{\end{booktable}\end{minipage}\par\smallskip}
+\NewDocumentEnvironment{bookrelationgrid}{}{\fontsize{9.2pt}{12pt}\selectfont\begin{bookgrid}{C{.355}|C{.155}|C{.075}|C{.394}}}{\end{bookgrid}}
+
+\NewDocumentEnvironment{bookclosingexercise}{m}{\par\Needspace{14\baselineskip}\begin{bookexercise}[#1]}{\end{bookexercise}}
+\RenewDocumentEnvironment{bookanalysisfull}{O{normal}}%
+ {\par\Needspace{3\baselineskip}\IfStrEq{#1}{tight}{}{\medskip}\begin{bookanalysis}\textbf{【分析解答】}\par\nobreak\ignorespaces}%
+ {\end{bookanalysis}}
+\endinput

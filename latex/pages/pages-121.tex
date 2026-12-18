@@ -1,0 +1,30 @@
+% Printed p.121; original PDF physical p.129
+\newpage\noindent
+当前正在执行的用户程序停下来，调出处理异常或中断的程序来执行，这个程序就是中断服务程序。中断服务程序属于操作系统内核部分，所以，发生中断或异常时，CPU 的状态要从用户态（即执行用户程序的状态，也称为目态）切换到管理态（即执行操作系统管理程序，也称为管态、内核态或核心态）。
+\end{bookterm}
+\begin{bookterm}{异常程序计数器 EPC}{Exception PC}\phantomsection\label{org:cpu-epc}
+MIPS 处理器中用于保存出错指令或中断返回后所执行指令的地址的寄存器。它的位数和 PC 的位数一样。通常把这个被保存的地址称为断点，把这个地址送到 EPC 的过程称为保存断点。
+\end{bookterm}
+\begin{bookterm}{原因寄存器}{cause register}\phantomsection\label{org:cpu-cause-register}
+用于记录异常或中断类型的状态寄存器。每一位的含义应事先规定，例如，第 1 位为 1 则表示出现了“溢出”异常，第二位为 1 则表示出现了“非法指令”，第三位为 1 则是“缺页”，等等。在外部接口（如中断控制器）中也有类似的状态寄存器，用以记录中断请求的类型，一般称为中断请求寄存器。
+\end{bookterm}
+\begin{bookterm}{中断允许触发器}{interrupt enable register}
+在 CPU 中用来设置中断允许/中断禁止状态的触发器。关中断时，中断允许触发器被设置为 0，表示不允许响应中断。开中断时，中断允许触发器被设置为 1，表示允许响应中断。
+\end{bookterm}
+\begin{bookterm}{关中断}{interrupt OFF}
+将中断允许触发器设置为 0 的操作，表示不允许响应中断。
+\end{bookterm}
+\begin{bookterm}{开中断}{interrupt ON}
+将中断允许触发器设置为 1 的操作，表示允许响应中断。
+\end{bookterm}
+\begin{bookterm}{中断响应}{interrupt response}
+是指 CPU 发现有中断请求到取出中断服务程序的入口地址准备执行中断服务程序的过程。CPU 总是在一条指令执行完，取下条指令之前去查询有无中断请求。如果此时是开中断状态，并有未被屏蔽的中断请求发生，则 CPU 自动执行一条隐指令，进入中断响应周期，以完成关中断、保护断点、取中断向量三个操作。
+\end{bookterm}
+\begin{bookterm}{向量中断}{vector interrupt}\phantomsection\label{org:cpu-vector-interrupt}
+是指一种识别中断源的技术或方式。识别中断源的目的就是要找到中断源对应的中断服务程序的入口地址，即获得向量地址。采用向量中断进行中断源识别的做法是，采用某种硬件排队线路（如菊花链、并行判优等），对所有未被屏蔽的中断请求进行排队，选出优先级最高的中断源，然后对其编码，得到该中断源的编号（可以转换为向量地址，有些书中就称其为向量地址），通过总线将其取到 CPU 中，转换成向量地址，从而取出中断服务程序入口地址，或跳转到中断服务程序。还有一种中断源识别方式是用程序（称为中断查询程序）进行识别的软件方法。
+\end{bookterm}
+\begin{bookterm}{中断向量}{interrupt vector}
+每个中断源都有对应的处理程序，我们称这个处理程序为中断服务程序，其入口地址称为中断向量。
+\end{bookterm}
+\begin{bookterm}{中断向量表}{interrupt vector table}
+{\fontsize{10.8pt}{16.35pt}\selectfont 所有中断（包括异常）的中断服务程序入口地址构成一个表，称为中断向量表；也有的机\par}

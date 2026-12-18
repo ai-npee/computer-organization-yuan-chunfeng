@@ -1,0 +1,44 @@
+% PDF physical 161; printed 153. Last page of chapter 5.
+\noindent 确定下条微地址，即由专门的下地址字段确定微地址。请设计微指令的格式，说明各字段的含义和位数，并对转移控制字段进行编码。
+\begin{bookanalysisfull}[tight]
+微程序控制器容量为 \(1024\times48\) 位，说明微地址占 10 位，微指令字为 48 位。微指令字分三个字段：微命令字段、转移控制字段和下地址字段。因为微地址占 10 位，所以下地址字段有 10 位，用来给出下条微指令的地址；因为需要对 5 种情况进行控制，所以转移控制字段有 3 位；剩下的 \(48-10-3=35\) 位是微命令（微操作码）字段，用于对微命令进行编码。
+
+采用断定法时，转移控制字段可按以下方案进行编码。
+\begin{bookclocksteps}
+\bookclockstep{000：下地址字段指出的地址作为下条微地址。}
+\bookclockstep{100：根据分支 1 处的条件来选择下条微地址。}
+\bookclockstep{101：根据分支 2 处的条件来选择下条微地址。}
+\bookclockstep{110：根据分支 3 处的条件来选择下条微地址。}
+\bookclockstep{111：根据分支 4 处的条件来选择下条微地址。}
+\end{bookclocksteps}
+如果采用计数器法，则转移控制字段需要对 6 种情况进行控制，在上述 5 种情况的基础上再加上“顺序执行下条微指令”的情况，其中第一种情况改为“取指微程序首地址作为下条微地址”。此时，转移控制字段也只要 3 位编码。
+
+综上所述，微指令的格式如下：
+\begin{center}
+\input{assets/fig-ch05-microinstruction}
+\end{center}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ22]
+对于多周期 CPU 的异常和中断处理，回答以下问题：
+\begin{booksubparts}
+\item 对于除数为 0、溢出、无效指令操作码、无效指令地址、无效数据地址、缺页、访问越权和外部中断，CPU 在哪些指令的哪个时钟周期能分别检测到这些异常或中断？
+\item 在检测到某个异常或中断后，CPU 通常要完成哪些工作？简要说明 CPU 如何完成这些工作。
+\end{booksubparts}
+\begin{bookanalysisfull}[tight]
+\begin{booksubparts}
+\item 多周期 CPU 中不同指令执行时可能会发生不同的异常事件，这些异常事件发生在不同的时钟周期内，CPU 在不同的时钟周期中检测不同的异常事件。
+\begin{booksteps}
+\item “除数为 0”异常在取数/译码周期进行检测。
+\item “溢出”异常在 R-型指令和 I-型运算类指令的执行周期进行检测。
+\item “无效指令操作码”异常在取数/译码周期进行检测。
+\item “无效指令地址”“缺页”和“访问越权”异常在取指令周期检测。
+\item “无效数据地址”“缺页”和“访问越权”异常在存储器访问周期检测。
+\item “外部中断”可在每条指令的最后一个周期进行检测。
+\end{booksteps}
+\item CPU 检测到某个异常或中断后，要完成的工作是关中断、保护断点和程序状态、识别异常事件（或中断源）并转异常（或中断）处理。CPU 计算断点值并将断点和程序状态字寄存器信息送到栈或特定的寄存器中；异常的识别大多采用软件识别方式，而外部中断则可以采用软件识别或硬件识别方式，然后转到相应的处理程序。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\end{booksection}

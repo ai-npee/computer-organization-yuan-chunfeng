@@ -1,0 +1,36 @@
+ 和 M2 上运行时，哪台机器更快？快多少？在 M1 和 M2 上执行程序 P 时的平均时钟周期数 CPI 各是多少？
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item 计算峰值 MIPS 时应该选择 CPI 最少的指令，故在 M1 上可以选择一段全部由 A 类指令组成的程序，其峰值 MIPS 为 \(800/1=800\)MIPS，在 M2 上可以选择一段全部由 A 类和 B 类指令组成的程序，其峰值 MIPS 为 \(1600/2=800\)MIPS。
+\item 对于程序 P，每类指令的条数均占 \(1/5\)，故 M1 的 CPI 为 \(\mathrm{CPI}_1=(1+2+2+3+4)/5=2.4\)，M2 的 CPI 为 \(\mathrm{CPI}_2=(2+2+4+5+6)/5=3.8\)。当然，不能根据以上结果说明程序 P 在 M1 上运行更快，因为 M1 和 M2 的时钟频率不同。
+
+假设程序 P 的指令条数为 \(N\)，则 P 在 M1 上的执行时间为 \(2.4\times N\times1/0.8=3.0N\)（单位为 ns）；在 M2 上的执行时间为 \(3.8\times N\times1/1.6=2.375N\)（单位为 ns），所以，M2 执行 P 的速度更快，每条指令平均快 0.625ns。
+
+从该题可以看出，虽然程序 P 在 M1 中每条指令执行所花的时钟周期数少，但是，因为 M2 的时钟频率更快，因而时钟周期更短，使得每条指令的平均执行时间更短。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp07]
+假设同一套指令集用不同的方法设计了两种机器 M1 和 M2。机器 M1 的时钟周期为 0.8ns，机器 M2 的时钟周期为 1.2ns。某个程序 P 在机器 M1 上运行时的 CPI 为 4，在 M2 上的 CPI 为 2。对于程序 P 来说，哪台机器的执行速度更快？快多少？
+\begin{bookanalysisfull}
+因为 M1 和 M2 实现的是同一套指令集，所以程序 P 在机器 M1 和 M2 上的指令条数相同，假定是 \(N\) 条，则 P 在 M1 上的执行时间为 \(4\times0.8\times N=3.2N\)（单位为 ns）；P 在 M2 上的执行时间为 \(2\times1.2\times N=2.4N\)（单位为 ns）。由此可知，对于程序 P 来说，M2 的执行速度更快，平均每条指令快 0.8ns。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp08]
+假设某机器 M 的时钟频率为 2GHz，用户程序 P 在 M 上的指令条数为 \(1\times10^9\)，其 CPI 为 1.5，则 P 在 M 上的执行时间是多少？若在机器 M 上从程序 P 开始启动到执行结束所需的时间是 2s，则程序 P 的用户 CPU 时间占用的百分比是多少？
+\begin{bookanalysisfull}
+程序 P 在机器 M 上执行所需时钟周期数为 \(1\times10^9\times1.5=1.5\times10^9\)，所需时间为 \(1.5\times10^9/(2\times10^9)=0.75\)s，程序 P 的用户 CPU 时间在 2s 内占用的百分比是 \(0.75/2\times100\%=37.5\%\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp09]
+假定某编译器对某段高级语言程序编译生成两种不同的指令序列 S1 和 S2，在时钟频率为 1GHz 的机器 M 上运行，目标指令序列中用到的指令类型有 A、B、C 和 D 四类。四类指令在 M 上的 CPI 分别为 1、2、3、4，两个指令序列 S1 和 S2 所用的各类指令条数如\booktabref{org_ch01_tab_comp09} 所示。
+\begin{booktable}{两个指令序列所用的各类指令条数}{org_ch01_tab_comp09}
+\begin{bookgrid}{C{.19}|C{.192}|C{.192}|C{.192}|C{.192}}
+\bookgridhead
+指令序列 & A & B & C & D \\ \hline
+S1 & 5 & 2 & 2 & 1 \\ \hline
+S2 & 1 & 1 & 1 & 5 \\
+\bookgridfoot
+\end{bookgrid}
+\end{booktable}

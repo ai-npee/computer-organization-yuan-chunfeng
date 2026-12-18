@@ -1,0 +1,26 @@
+\begin{bookfourcalculations}
+ {\((15/16)\times2^7+(2/16)\times2^5\)}
+ {\((15/16)\times2^7-(2/16)\times2^5\)}
+ {\((15/16)\times2^5+(2/16)\times2^7\)}
+ {\((15/16)\times2^5-(2/16)\times2^7\)}
+\end{bookfourcalculations}
+\begin{bookanalysisfull}
+将上述各式中的数据用相应的变量 \(A\)、\(B\)、\(C\)、\(D\) 代替。
+\begin{bookfloatbyvariable}
+\bookfloatvariable{A}{(15/16)\times2^7=0.1111\mathrm B\times2^7,\quad \booknotation{A}{浮}=\bookfloatraw{00. 1111, 1111}}
+\bookfloatvariable{B}{(2/16)\times2^5=0.0010\mathrm B\times2^5=0.1000\mathrm B\times2^3,\quad \booknotation{B}{浮}=\bookfloatraw{00. 1000, 1011}}
+\bookfloatvariable{C}{(15/16)\times2^5=0.1111\mathrm B\times2^5,\quad \booknotation{C}{浮}=\bookfloatraw{00. 1111, 1101}}
+\bookfloatvariable{D}{(2/16)\times2^7=0.0010\mathrm B\times2^7=0.1000\mathrm B\times2^5,\quad \booknotation{D}{浮}=\bookfloatraw{00. 1000, 1101}}
+\end{bookfloatbyvariable}
+不采用任何附加位时的计算结果如下。
+\begin{booksubparts}
+\item 计算 \(A+B\)：\(\booknotation{\Delta E}{补}=\booknotation{E_A}{移}+\booknotation{-\booknotation{E_B}{移}}{补}=1111+0101=0100\pmod{2^4}\)，因此 \(\Delta E=4\)，故需对 \(B\) 进行对阶，因为采用就近舍入到偶数方式，所以，\(B\) 的尾数右移 4 位后直接舍去 1000，又因为 1000 是中间值，因此尾数取偶数 00. 0000，故对阶后结果为 \(\booknotation{B}{浮}=\bookfloatraw{00. 0000, 1111}\)。由于 \(B\) 的尾数为 0，因此，\(\booknotation{A+B}{浮}=\booknotation{A}{浮}=\bookfloatraw{00. 1111, 1111}\)。故 \(A+B=A=(15/16)\times2^7\)。
+\item 计算 \(A-B\)：对阶结果与（1）相同，故 \(\booknotation{A-B}{浮}=\booknotation{A}{浮}=\bookfloatraw{00. 1111, 1111}\)。故 \(A-B=A=(15/16)\times2^7\)。
+\item 计算 \(C+D\)：\(\booknotation{\Delta E}{补}=\booknotation{E_C}{移}+\booknotation{-\booknotation{E_D}{移}}{补}=1101+0011=0000\pmod{2^4}\)，因此 \(\Delta E=0\)，故无须对阶。尾数直接加：\(\booknotation{M_C}{补}+\booknotation{M_D}{补}=\bookfloatraw{00. 1111}+\bookfloatraw{00. 1000}=\bookfloatraw{01. 0111}\)，因为补码的两个符号位不同，所以尾数溢出，需要右规。右规时需对尾数进行舍入，阶码加 1。舍入最后一位的 1 是中间值，因此尾数取偶数 00. 1100，阶码 1101 加 1 后为 1110，所以，\(\booknotation{C+D}{浮}=\bookfloatraw{00. 1100, 1110}\)。故 \(C+D=(12/16)\times2^6\)。
+\item 计算 \(C-D\)：对阶结果与（3）相同。尾数直接减：\(\booknotation{M_C}{补}+\booknotation{-M_D}{补}=\bookfloatraw{00. 1111}+\bookfloatraw{11. 1000}=\bookfloatraw{00. 0111}\)。显然，尾数需左规。左规时，尾数左移一位，阶码减 1。因此，最终尾数为 00. 1110，阶码 1101 减 1 后为 1100。因此，\(\booknotation{C-D}{浮}=\bookfloatraw{00. 1110, 1100}\)，故 \(C-D=(14/16)\times2^4\)。
+\end{booksubparts}
+采用两位附加位时的计算结果如下。
+\begin{booksubparts}
+\item 计算 \(A+B\)：\(\booknotation{\Delta E}{补}=\booknotation{E_A}{移}+\booknotation{-\booknotation{E_B}{移}}{补}=1111+0101=0100\pmod{2^4}\)，因此 \(\Delta E=4\)，故需对 \(B\) 进行对阶，对阶后结果为 \(\booknotation{B}{浮}=\bookfloatraw{00. 0000 10, 1111}\)。尾数相加结果为：\(\booknotation{M_A}{补}+\booknotation{M_B}{补}=\bookfloatraw{00. 1111 00}+\bookfloatraw{00. 0000 10}=\bookfloatraw{00. 1111 10}\)，因此，\(\booknotation{A+B}{浮}=\bookfloatraw{00. 1111 10, 1111}\)。最后对尾数附加位 10 进行舍入，因为舍入的是中间值，所以尾数结果强迫为偶数，即尾数末位加 1，得尾数为 01. 0000，因此，尾数需右规为 00. 1000，同时，阶码 1111 加 1，产生阶码上溢，因而导致结果溢出。因此，\(A+B\) 的结果溢出。
+\item 计算 \(A-B\)：对阶结果与（1）相同，尾数相减结果为：\(\booknotation{M_A}{补}+\booknotation{-M_B}{补}=\bookfloatraw{00. 1111 00}+\bookfloatraw{11. 1111 10}=\bookfloatraw{00. 1110 10}\)，因此，\(\booknotation{A-B}{浮}=\bookfloatraw{00. 1110 10, 1111}\)。最后对尾数附加位 10 进行舍入，因为舍入的是中间值，所以尾数结果强迫为偶数，得尾数为 00. 1110，因此，\(\booknotation{A-B}{浮}=\bookfloatraw{00. 1110, 1111}\)。故 \(A-B=(14/16)\times2^7\)。
+\item 计算 \(C+D\)：\(\booknotation{\Delta E}{补}=\booknotation{E_C}{移}+\booknotation{-\booknotation{E_D}{移}}{补}=1101+0011=0000\pmod{2^4}\)，因此 \(\Delta E=0\)，故无须对阶。尾数直接加：\(\booknotation{M_C}{补}+\booknotation{M_D}{补}=\bookfloatraw{00. 1111 00}+\bookfloatraw{00. 1000 00}=\bookfloatraw{01. 0111 00}\)，因为补码的两个符号位不同，所以尾数溢出，需要右规。右规时需对尾数进行舍入，阶码加 1。

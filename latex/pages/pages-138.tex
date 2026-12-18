@@ -1,0 +1,10 @@
+% Original physical page 146, printed 138: continuing exercise 3.
+\begin{bookanalysisfull}[tight]
+\bookfigref{orgCh05FigureSingleBus}所示的数据通路中，所有与内部总线相连的寄存器都有相应的 Rin 和/或 Rout 控制信号，以控制总线和寄存器之间的数据传送。总线和 ALU 输入端之间、Y 寄存器与 ALU 输入端之间都无需控制信号。ALU 输出与 Z 寄存器之间可以有控制信号 Zin，也可以没有。若没有 Zin，则每来一个时钟，ALU 的输出总是被写入 Z 寄存器。以下说明中，为了明显表示 ALU 输出送 Z 寄存器，假定有控制信号 Zin。
+
+\bookfigref{orgCh05FigureBusTiming}给出了单总线数据通路中主要路径的定时。时钟边沿到达后，经过 Clk-to-Q 延时，寄存器中的内容被读出，同时，在指令译码器中的控制逻辑生成当前时钟周期内所需的控制信号，其延时为 Clk-to-signal。随后，由生成的控制信号 Riout 接通三态门，并使寄存器数据在总线上传输。若当前时钟周期内不做 ALU 运算而是直接在寄存器之间传送，则总线上的数据在 Rjin 的控制下直接被送到目的寄存器 Rj 的输入端，在下一个时钟边沿到来之前，总线上的数据必须继续稳定一段寄存器建立时间，以使寄存器 Rj 的输入在这段建立时间内保持不变，如\bookfigpartref{orgCh05FigureBusTiming}{orgCh05TimingA}{a}所示；若当前时钟周期内有 ALU 运算，则还需 ALU 电路延时，最后 ALU 结果直接送 Z 寄存器，在下一个时钟边沿到来之前，ALU 的输出必须继续稳定一段寄存器建立时间，以使寄存器 Z 的输入在这段建立时间内保持不变，如\bookfigpartref{orgCh05FigureBusTiming}{orgCh05TimingB}{b}所示。
+
+\begin{bookcircuitfigure}{单总线数据通路中主要路径的定时}{orgCh05FigureBusTiming}
+\input{assets/fig-ch05-bus-timing}
+\end{bookcircuitfigure}
+% Numbered answer continues on printed page 139.

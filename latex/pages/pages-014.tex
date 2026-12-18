@@ -1,0 +1,38 @@
+是对立关系。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp02]
+假定某程序 P 由一个 100 条指令构成的循环组成，该循环共执行 50 次，在某系统 S 中执行程序 P 花了 20000 个时钟周期，则系统 S 在执行程序 P 时的 CPI 是多少？
+\begin{bookanalysisfull}
+程序 P 中 100 条指令的循环被执行了 50 次，所以在 20000 个时钟周期中共执行了 5000 条指令，所以，系统 S 在执行程序 P 时的 \(\mathrm{CPI}=20000/5000=4\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp03]
+假定执行某种指令 I 需要 20 个时钟周期，该指令在程序中的出现频度为 10\%，其他所有指令的平均 CPI 为 5，则 CPU 执行指令 I 所用时间占整个 CPU 时间的百分比是多少？如果通过对硬件进行改进，能使指令 I 的执行时间缩短为 10 个时钟周期，但同时会使 CPU 时钟周期延长 10\%，你认为是否应该采取这种改进措施？
+\begin{bookanalysisfull}
+假定 CPU 执行的所有指令条数为 \(N\)，时钟周期为 \(T\)，则 CPU 执行总时间为 \((20\times10\%+5\times90\%)\times N\times T\)，其中指令 I 所用时间为 \(20\times10\%\times N\times T\)，因此，CPU 执行指令 I 所用时间占整个 CPU 时间的百分比是 \(20\times10\%\times N\times T/((20\times10\%+5\times90\%)\times N\times T)=30.77\%\)。如果改进后将指令 I 的执行时间缩短为 10 个时钟周期，时钟周期的长度延长 10\%，则改进后 CPU 执行的总时间为 \((10\times10\%+5\times90\%)\times N\times1.1\times T=6.05\times N\times T\)，改进前的总时间为 \((20\times10\%+5\times90\%)\times N\times T=6.5\times N\times T\)，因而，改进后的性能是改进前的 \(6.5/6.05\approx1.07\) 倍。由此可见，对硬件的这种改进措施能够提高 CPU 的性能。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp04]
+若有两个基准测试程序 P1 和 P2 在机器 M1 和 M2 上运行，假定 M1 和 M2 的价格分别是 5000 元和 8000 元，\booktabref{org_ch01_tab_comp04} 给出了 P1 和 P2 在 M1 和 M2 上所用的时间和指令条数。
+\begin{booktable}{P1 和 P2 在 M1 和 M2 上所用的时间和指令条数}{org_ch01_tab_comp04}
+\begin{bookgrid}{C{.19}|C{.192}|C{.192}|C{.192}|C{.192}}
+\bookgridhead
+\multirow{2}{*}{程序} & \multicolumn{2}{c|}{M1} & \multicolumn{2}{c}{M2} \\ \cline{2-5}
+ & 指令条数 & 执行时间 & 指令条数 & 执行时间 \\ \hline
+P1 & \(200\times10^6\) & 1000ms & \(150\times10^6\) & 500ms \\ \hline
+P2 & \(300\times10^3\) & 3ms & \(420\times10^3\) & 6ms \\
+\bookgridfoot
+\end{bookgrid}
+\end{booktable}
+请回答下列问题。
+\begin{booksubparts}
+\item 对于 P1，哪台机器的速度快？快多少？对于 P2 呢？
+\item 在 M1 上执行 P1 和 P2 的速度分别是多少 MIPS？在 M2 上的执行速度又各是多少？从执行速度来看，对于 P2，哪台机器的速度快？快多少？
+\item 假定 M1 和 M2 的时钟频率分别是 800MHz 和 1.2GHz，则在 M1 和 M2 上执行 P1 时的平均时钟周期数 CPI 各是多少？
+\item 如果某个用户需要大量使用程序 P1，并且该用户主要关心系统的响应时间而不是吞吐率，那么，该用户需要大批购进机器时，应该选择 M1 还是 M2？为什么？（提示：从性价比上考虑。）
+\item 如果另一个用户也需要购进大批机器，但该用户使用 P1 和 P2 一样多，主要关心的也是响应时间，那么，应该选择 M1 还是 M2？为什么？
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item 对于程序 P1，M1 所花的执行时间是 M2 的 2 倍，故 M2 比 M1 快 1 倍；对于程序%

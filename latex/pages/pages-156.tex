@@ -1,0 +1,18 @@
+% PDF physical 164; printed 156. Section 6.2 summary items 2 and 3.
+\end{booksummaryitem}
+\begin{booksummaryitem}{指令流水线的局限性}
+理想情况下，每个时钟到来，都有一条指令进入流水线，也有一条指令执行结束。但是，很多因素会导致指令流水线的情况不很理想。首先，并不是每条指令都有相同多个流水段，也不是每个流水段的执行都需要一样长的时间，因此，为了能够方便地控制指令流水线的执行，通常以最复杂的指令所需阶段数来确定流水段个数，并以最复杂阶段所需时间为基准来设计时钟周期；其次，随着流水线深度的增加，流水段寄存器的读写所带来的额外开销比例也增大；最后，指令执行时，还会发生资源冲突、数据相关、控制相关、cache 缺失等问题，导致流水线被阻塞而延长程序执行时间。
+\end{booksummaryitem}
+
+\begin{booksummaryitem}{流水线数据通路设计举例}
+以下以 MIPS 处理器为例，概要说明流水线数据通路的实现原理。与第 5 章中单周期数据通路和多周期数据通路的实现目标一样，流水线数据通路的实现目标也是\bookcontexttab{orgCh05TableMipsInstructions}{5.1}所示的 11 条 MIPS 指令。根据对这 11 条指令的分析，可以得到执行这 11 条指令的 5 段流水线数据通路基本框架，如\bookfigref{orgCh06PipelineOverview}所示。
+
+\begin{bookcircuitfigure}{五段流水线数据通路基本框架}{orgCh06PipelineOverview}
+\input{assets/fig-ch06-pipeline-overview}
+\end{bookcircuitfigure}
+
+在\bookfigref{orgCh06PipelineOverview}所示的流水线数据通路中，每条指令的执行都经历 5 个流水段：IF、ID、Ex、Mem 和 Wr，每个流水段都在不同的功能部件中执行。流水段之间有一个流水段寄存器，例如，IF/ID 寄存器是介于 IF 段和 ID 段之间的寄存器。每个流水段寄存器用来存放从当前流水段传到后面所有流水段的信息。因为每个段间传递的信息不一样，所以各流水段寄存器的长度也不一样。
+
+\bookfigref{orgCh06PipelineOverview}中的取指令部件 IUnit 和执行部件 ExecUnit 分别如\bookfigref{orgCh06PipelineFetch}和\bookfigref{orgCh06PipelineExec}所示。
+
+如\bookfigref{orgCh06PipelineFetch}所示的取指令部件中，IM 为指令存储器，取出的指令被送到 IF/ID 流水段寄%

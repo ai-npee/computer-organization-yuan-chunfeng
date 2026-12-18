@@ -1,0 +1,28 @@
+% Printed 236; physical 244.
+\noindent 的设备。通过在异步总线中引入时钟信号，其就绪和完成等应答信号都在时钟的上升沿或下降沿被采样，因而不受其他时间信号的干扰。底板式的 I/O 总线大多采用半同步方式。
+\end{bookterm}
+\begin{bookterm}{分离事务协议}{split transaction protocol}\phantomsection\label{orgCh08TermSplitTransaction}
+将一个事务过程分成两个子过程，在第一个子过程中，主控设备 A 在获得总线使用权后，将请求的事务类型（总线命令）、地址以及其他有关信息（如标识主控设备身份的编号等）发送到总线上，从设备 B 记录下这些信息。主控设备发完这些信息后便立即释放总线，这样其他设备便可使用总线；在第二个子过程中，从设备 B 收到主控设备 A 发来的信息后，就按照其请求的命令进行相应的操作，当准备好主控设备所需的数据后，从设备 B 便请求使用总线，一旦获得使用权，则从设备 B 就将主控设备 A 的编号及所需的数据等送到总线上，这样主控设备 A 便可接收数据。这种事务分离方式的优点是：通过在不传送数据期间释放总线，使得其他申请者能使用总线。但是这种方式的控制相当复杂，开销也大，并且事务响应时间也会变长。
+\end{bookterm}
+\begin{bookterm}{即插即用}{plug and Play}\phantomsection\label{orgCh08TermPlugPlay}
+即插即用功能是指任何扩展卡只要插入系统的插座上就能工作。这种技术通过自动配置计算机中的板卡和其他设备，将物理设备和软件（设备驱动程序）相配合，并在每个设备和它的驱动设备之间建立通信信道。
+\end{bookterm}
+\begin{bookterm}{I/O 接口}{I/O interface, I/O module}\phantomsection\label{orgCh08TermIOInterface}
+I/O 接口（I/O 模块）是主机和外设之间传送信息的“桥梁”，介于主机和外设之间。主机控制外设的命令信息、传送给外设的数据或从外设取来的数据以及外设送给主机的状态信息等都要先存放到 I/O 接口。对每种具体的设备来说，就是介于底板总线和通信总线（电缆式总线）之间的扩展卡或插件板，例如网卡、显示卡等。也有很多设备的接口电路集成在主板上，如声卡、Modem 卡、打印机控制卡、磁盘控制器、键盘/鼠标控制电路等已经基本上集成在主板上，只留一些电缆插座，以连接相应的外部设备。
+\end{bookterm}
+\begin{bookterm}{I/O 控制器}{I/O controller}\phantomsection\label{orgCh08TermIOController}
+I/O 接口中的控制电路，不包含 I/O 接口中的连接器插座。
+\end{bookterm}
+\begin{bookterm}{I/O 端口}{I/O port}\phantomsection\label{orgCh08TermIOPort}
+I/O 接口中一些可被程序访问的寄存器，用来存放控制（命令）、数据和状态等信息，这些寄存器被称为 I/O 端口。
+\end{bookterm}
+\begin{bookterm}{命令（控制）端口}{command/control port}\phantomsection\label{orgCh08TermCommandPort}
+在 I/O 接口中，用来存放 CPU 送来的控制信息的寄存器称为命令端口或控制端口，只可以对其进行写操作。
+\end{bookterm}
+\begin{bookterm}{数据端口}{data port}\phantomsection\label{orgCh08TermDataPort}
+在 I/O 接口中，用于存放接收和发送数据的寄存器称为数据端口，可以对其进行读或写操作。
+\end{bookterm}
+\begin{bookterm}{状态端口}{status port}\phantomsection\label{orgCh08TermStatusPort}
+在 I/O 接口中，用来记录外部设备或 I/O 接口的状态的寄存器称为状态端口，通常只可以对其进行读操作。有些接口电路将命令端口和状态端口合二为一，作为命令端口时，从 CPU 写入控制信息；作为状态端口时，存入外设或接口的状态信息，供 CPU 读取。
+\end{bookterm}
+% 8.3 continues.

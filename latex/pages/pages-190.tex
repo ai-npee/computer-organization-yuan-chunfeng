@@ -1,0 +1,39 @@
+% PDF physical 198; printed 190. Cache glossary through write-back (continuing).
+\begin{bookterm}{cache 槽或 cache 行}{slot/line}
+cache 由若干行组成，每一行中有一个用于存放主存块的槽，其大小与主存块一样，cache 行也从 0 开始编号，cache 行号就是槽号。
+\end{bookterm}
+\begin{bookterm}{直接映射 cache}{direct-mapped cache}
+把主存的每一块映射到 cache 的一个固定行中。这样，“主存块号”和“cache 行号”存在模映射关系，因此也称为模映射（module mapping），即：cache 行（槽）号＝主存块号 mod cache 行数。
+\end{bookterm}
+\begin{bookterm}{全相联映射 cache}{fully associative cache}
+每个主存块可装入到 cache 任一行的槽中。每个 cache 行的标志字段指出了该行的数据信息取自主存的哪个块。
+\end{bookterm}
+\begin{bookterm}{组相联映射 cache}{set-associative cache}
+结合直接映射和全相联映射的特点，将 cache 所有行分组，把一个主存块映射到特定 cache 组的任意一行中，即组间模映射、组内全映射。其映射关系为：cache 组号＝主存块号 mod cache 组数。
+\end{bookterm}
+\begin{bookterm}{多级 cache}{multilevel cache}
+在计算机系统中，同时使用多个层次的 cache。例如，在 CPU 和主存之间设置两级 cache：L1 cache 和 L2 cache。一般 L1 cache 是数据 cache 和代码 cache 分离的。
+\end{bookterm}
+\begin{bookterm}{数据 cache}{data cache}
+专门用来存放数据信息的高速缓存。
+\end{bookterm}
+\begin{bookterm}{代码 cache}{code cache}
+专门用来存放指令代码的高速缓存。也称指令 cache。
+\end{bookterm}
+\begin{bookterm}{分离式 cache}{split cache}
+指数据和指令分开存放在各自的数据 cache 和指令 cache 中。
+\end{bookterm}
+\begin{bookterm}{先进先出}{First-In-First-Out，FIFO}
+是一种替换算法，其基本思想是，总是把最先调入 cache 的一个主存块替换出去。
+\end{bookterm}
+\begin{bookterm}{最近最少用}{Least Recently Used，LRU}
+是一种替换算法，其基本思想是，总是把最近最少用的一个主存块从 cache 中替换出去。
+\end{bookterm}
+\begin{bookterm}{直写}{write through}
+每次写 cache 的同时也写主存，主存与 cache 始终保持一致性。这种方式比较简单，能保持主存与 cache 副本的一致性，但要插入慢速的访存操作，而且有些写入过程有可能是不必要的，例如中间结果的写入操作。这种方式的中文说法较多，有全写、直写、写直达、通过式写、透写等。
+\end{bookterm}
+\begin{bookterm}{写缓冲}{write buffer}
+在使用直写方式处理写操作时，为了减少每次写主存的时间，在 cache 和主存之间加一个写缓冲。这样，不必每次都写主存，而只要写到一个快速的写缓冲就行了。当发生一次写操作时，CPU 同时写 cache 和写缓冲，然后由存储控制器将写缓冲内容写到主存。
+\end{bookterm}
+\begin{bookterm}{回写}{write back}
+每次写操作时，先暂时只写 cache，并用标志（dirty bit）予以注明，直到该块内容需从\par

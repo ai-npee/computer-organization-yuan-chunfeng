@@ -1,0 +1,30 @@
+\begin{bookterm}{透明性}{transparency}
+由于计算机系统采用了层次化结构进行设计和组织，因而面向不同的硬件或软件层面进行工作的人员或用户所“看到”的计算机是不一样的。也就是说，计算机组织方式或系统结构中的一部分对某些用户而言是“看不到”的或称为“透明”的。例如，对于高级语言程序员来说，指令格式、数据格式、机器结构、指令和数据的存取方式等都是透明的；而对于机器语言程序员和汇编语言程序员来说，指令格式、机器结构、数据格式等则不是透明的。
+\end{bookterm}
+\begin{bookterm}{源程序}{source program}
+编译程序、解释程序和汇编程序统称为语言处理程序。各种语言处理程序处理的对象称为源程序，用高级（算法）语言或汇编语言编写，如 C 语言源程序、Java 语言源程序、汇编语言源程序等。
+\end{bookterm}
+\begin{bookterm}{目标程序}{object program}
+编译程序和汇编程序对源程序进行翻译得到的结果程序称为目标程序或目标代码（object code）。
+\end{bookterm}
+\begin{bookterm}{编译程序}{compiler}
+编译程序也称编译器，是用来将高级语言源程序翻译成汇编语言或机器语言目标代码的程序。
+\end{bookterm}
+\begin{bookterm}{解释程序}{interpreter}
+解释程序将源程序的一条语句翻译成对应的机器语言目标代码，并立即执行，然后翻译下一条源程序语句并执行，直至源程序中的语句全部被翻译并执行完。因此，解释程序并不输出目标程序，而是直接输出源程序的执行结果。
+\end{bookterm}
+\begin{bookterm}{汇编程序}{assembler}
+汇编程序也是一种语言翻译程序，它把汇编语言写的源程序翻译为机器语言目标程序。汇编程序和汇编语言是两个不同的概念，不能混为一谈。
+\end{bookterm}
+\begin{bookterm}{响应时间}{response time}
+也称执行时间（execution time）或等待时间（latency），是指从作业提交开始到作业完成的时间。一般一个程序的响应时间除了 CPU 执行程序包含的指令执行时间外，还包括等待 I/O 的时间、系统运行其他用户程序所用的时间以及操作系统运行的时间等。
+\end{bookterm}
+\begin{bookterm}{吞吐率}{throughput}
+在有些场合下，吞吐率也称带宽（bandwidth），是指在一定的时间内所完成的工作量。
+\end{bookterm}
+\begin{bookterm}{CPU 执行时间}{CPU execution time}
+也称为 CPU 时间（CPU time），是指在程序运行过程中，CPU 真正用于程序执行的时间。它不包括因为等待 I/O 操作完成所需的时间，也不包括 CPU 执行其他程序所需的时间。对用户来说，能直接感觉到的只能是响应时间，而不可能是 CPU 执行时间。它被进一步分为两部分。一部分是用来运行用户程序代码的时间，称为用户 CPU 时间（user CPU time）；另一部分是为了执行用户程序而不得不运行的一些操作系统代码所花费的时间，称为系统 CPU 时间（system CPU time）。
+\end{bookterm}
+\begin{bookterm}{系统性能}{system performance}
+通常用在没有任何其他负载的情况下程序的响应时间来表示系统性能。
+\end{bookterm}

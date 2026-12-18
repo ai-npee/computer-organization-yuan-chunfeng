@@ -1,0 +1,37 @@
+\Needspace{5\baselineskip}
+\begin{bookterm}{变址寻址}{indexing addressing}
+变址寻址方式下，指令中的地址码给出一个形式地址，并且隐含或明显地指定一个寄存器作为变址寄存器，变址寄存器的内容（变址值）和形式地址相加，得到操作数的有效地址，根据有效地址到存储器中访问，去取操作数或写运算结果。
+\end{bookterm}
+\begin{bookterm}{变址寄存器}{index register}
+是一个特殊的地址寄存器，用来存放变址寻址方式下的变址值，通常是数组元素的下标值等。
+\end{bookterm}
+\begin{bookterm}{相对寻址}{relative addressing}
+相对寻址方式下，指令中的形式地址给出一个位移量 \(D\)，而基准地址由程序计数器 PC 提供。即有效地址 \(\mathrm{EA}=(\mathrm{PC})+D\)。位移量可正可负，也就是说，要找的可以是当前指令前 \(D\) 个单元处的信息，也可以是当前指令后 \(D\) 个单元处的信息。
+\end{bookterm}
+\begin{bookterm}{基址寻址}{base addressing}
+基址寻址方式下，指令中的地址码给出一个形式地址，作为位移量，并且隐含或明显地指定一个寄存器作为基址寄存器，基址寄存器的内容和形式地址相加，得到操作数的有效地址，根据有效地址到存储器中访问，去取操作数或写运算结果。
+\end{bookterm}
+\begin{bookterm}{基址寄存器}{base register}
+是一个特殊的地址寄存器，用来存放基址寻址方式下的基准地址。通常是一个用户程序的首地址或一块存储区的首地址。
+\end{bookterm}
+\begin{bookterm}{栈寻址}{stack addressing}
+栈寻址方式下，操作数被指定在栈中。栈寻址总是从栈顶取操作数，运算后的结果自动放到栈顶。栈顶的位置由一个专门的栈指针 SP 来指示。所以，指令中不需给出操作数地址，是一种零地址指令。与栈有关的操作有入栈（PUSH）、出栈（POP）和运算类操作。
+\end{bookterm}
+\begin{bookterm}{通用寄存器}{General Purpose Register, GPR}
+一般把用户可访问寄存器称为通用寄存器（GPR）。这些寄存器都有一个编号，在指令中用编号标识寄存器。所以执行指令时，指令中的寄存器编号要送到一个地址译码器进行译码，然后才能选中某个寄存器进行读写。通用寄存器可以用来存放操作数或运算结果，或作为地址指针寄存器、变址寄存器、基址寄存器等。有的处理器架构把 PC 也作为一个通用寄存器使用。
+\end{bookterm}
+\begin{bookterm}{R-R 型指令}{Register-Register type instruction}
+两个操作数都在寄存器中的指令。
+\end{bookterm}
+\begin{bookterm}{R-S 型指令}{Register-Storage type instruction}
+一个操作数在寄存器中，另一个操作数在主存单元中的指令。
+\end{bookterm}
+\begin{bookterm}{S-S 型指令}{Storage-Storage type instruction}
+两个操作数都在主存单元中的指令。
+\end{bookterm}
+\begin{bookterm}{数据传送指令}{data transfer instruction}
+将数据在寄存器和寄存器之间、存储单元和寄存器之间进行传送的指令。
+\end{bookterm}
+\begin{bookterm}{取数指令}{Load}
+特指将数据从存储单元取到寄存器的指令。
+\end{bookterm}

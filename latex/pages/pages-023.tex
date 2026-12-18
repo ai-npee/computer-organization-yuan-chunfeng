@@ -1,0 +1,38 @@
+区位码）、字音编码（如微软拼音、全拼）、字形编码（如五笔字型）和形音编码。
+\end{bookterm}
+\begin{bookterm}{汉字内码}{Chinese character code}
+用于汉字在计算机内部进行存储、查找、传输和处理而采用的编码方式，通常用 2 个字节表示一个汉字内码。
+\end{bookterm}
+\begin{bookterm}{机器字长}{machine word length}
+一个二进制位（bit，比特）是计算机内部信息表示的最小单位。而机器字长指的是特定计算机中 CPU 用于定点整数运算的数据通路的宽度，通常也就是 CPU 内定点数运算器和通用寄存器的位数。
+\end{bookterm}
+\begin{bookterm}{编址单位}{addressing unit}
+对主存单元编号时，具有相同编号的二进位数，主存单元的编号称为地址。通常的编址单位为 8，即字节。按字节编址时，编址单位为字节；按字编址时，编址单位为字。
+\end{bookterm}
+\begin{bookterm}{字地址}{word address}
+按字节编址时，一个字可能占用几个内存单元，字地址就是这几个连续内存单元地址中的最小值。
+\end{bookterm}
+\begin{bookterm}{最高有效位}{Most Significant Bit, MSB}
+一个二进制数中的最高位，例如二进制数 1000 中的 1。
+\end{bookterm}
+\begin{bookterm}{最低有效位}{Least Significant Bit, LSB}
+一个二进制数中的最低位，例如二进制数 1110 中的 0。
+\end{bookterm}
+\begin{bookterm}{最高有效字节}{Most Significant Byte, MSB}
+一个二进制数中的最高字节，例如二进制数 1111 1111 0000 0000 1111 0000 中的 1111 1111。
+\end{bookterm}
+\begin{bookterm}{最低有效字节}{Least Significant Byte, LSB}
+一个二进制数中的最低字节，例如二进制数 1111 1111 0000 0000 1111 0000 中的 1111 0000。
+\end{bookterm}
+\begin{bookterm}{大端方式}{big endian}
+采用字节编址方式时，一个多字节数据（如 int、float 等类型数据）将占用多个主存单元。大端方式下，将数据字的最低有效字节 LSB 存放在大地址单元中，即字地址是 MSB 所在单元的地址。
+\end{bookterm}
+\begin{bookterm}{小端方式}{little endian}
+采用字节编址方式时，一个多字节数据（如 int、float 等类型数据）将占用多个主存单元。小端方式下，将数据字的最低有效字节 LSB 存放在小地址单元中，即字地址是 LSB 所在单元的地址。
+\end{bookterm}
+\begin{bookterm}{边界对齐}{boundary alignment}
+要求数据的地址是相应的边界地址。例如，按字节编址时，4 字节长数据的地址应该是 4 的倍数，即最末两位总是 00，2 字节长数据的地址总是 2 的倍数。
+\end{bookterm}
+\begin{bookterm}{检错和纠错}{error detect and correct}
+数据在计算机内部被处理的过程中会因为硬件故障而产生差错。因此需要采用数据校验方法来发现是否有错，即检错。有些数据校验方法可以准确发现错误的位置，从而可以将二进制值取反，即纠错。
+\end{bookterm}

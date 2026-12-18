@@ -1,0 +1,36 @@
+% Shared row grammar for the two observed prediction-state diagrams (Figures 6.10/11).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrpredictor}[2026/12/18 branch trace figures and code continuation]
+\RequirePackage{yrpipelinelab}
+\newcounter{yrpredictionrow}
+\NewDocumentEnvironment{bookpredictortrace}{}
+ {\setcounter{yrpredictionrow}{0}\begin{tikzpicture}[x=11.3mm,y=-10.6mm,
+     every node/.style={font=\fontsize{9pt}{10.2pt}\selectfont,inner sep=.22mm},
+     predstate/.style={draw=black!72,circle,line width=.39pt,minimum size=5mm},
+     predarc/.style={draw=black!82,->,>=latex,line width=.46pt}]}
+ {\end{tikzpicture}}
+\newcommand\bookpredictionrow[2]{%
+ \node[anchor=east] at (-.32,\value{yrpredictionrow}) {#1};%
+ \foreach \prestate/\outcome/\isright [count=\eventindex from 0] in {#2}{%
+   \node[predstate] at (\eventindex,\value{yrpredictionrow}) {\prestate};
+   \draw[predarc] ({\eventindex+.223},\value{yrpredictionrow})--({\eventindex+.765},\value{yrpredictionrow});
+   \node[anchor=south] at ({\eventindex+.49},{\value{yrpredictionrow}-.018}) {\outcome};
+   \ifnum\isright=1\relax
+     \node[anchor=north] at ({\eventindex+.49},{\value{yrpredictionrow}+.017}) {\(\checkmark\)};
+   \else
+     \node[anchor=north] at ({\eventindex+.49},{\value{yrpredictionrow}+.017}) {\(\times\)};
+   \fi}
+ \stepcounter{yrpredictionrow}}
+\NewDocumentEnvironment{booklooplisting}{+b}
+ {\begin{bookassembly}\noindent\hspace{11mm}%
+  \begin{tabular}{@{}p{12mm}l@{\hspace{3.3mm}}l@{}}#1\end{tabular}\end{bookassembly}}
+ {}
+\newcommand\booklooprow[3]{#1 & #2 & #3\\}
+\newcommand\booklooppromotedrow[3]{\textbf{#1} & \textbf{#2} & \textbf{#3}\\}
+\NewDocumentEnvironment{bookcommentedmipslisting}{+b}
+ {\begin{bookassembly}\setcounter{yrmipsline}{0}
+  \noindent\hspace{4mm}%
+  \begin{tabular}{@{}r@{\hspace{1.1mm}}p{12mm}@{\hspace{1.1mm}}l@{\hspace{1.1mm}}p{33mm}@{\hspace{1.1mm}}p{88mm}@{}}
+  #1\end{tabular}\end{bookassembly}}
+ {}
+\endinput

@@ -1,0 +1,81 @@
+% Original figure 5.3. Solid data paths and dashed control paths.
+\begin{bookcpuwirediagram}{.189}
+ \filldraw[fill=black!16,draw=black!70] (546,155) ellipse[x radius=163,y radius=51];
+ \filldraw[fill=black!16,draw=black!70,rotate around={43:(515,345)}]
+    (515,345) ellipse[x radius=120,y radius=62];
+ \draw[dashed] (362,73) rectangle (795,448);
+ \draw (314,166) rectangle (345,268);
+ \bookcpuwirelabel[rotate=-90]{330}{217}{PC}
+ \draw (329,272) circle[radius=4];
+ \draw (329,276)--(329,299);
+ \bookcpuwirelabel[anchor=north]{329}{299}{Clk}
+ \draw (411,201)--(453,219)--(453,287)--(411,306)--(411,269)--(427,254)--(411,238)--cycle;
+ \bookcpuwirelabel[rotate=-90]{437}{255}{Adder}
+ \draw (537,259)--(578,278)--(578,344)--(537,364)--(537,326)--(552,311)--(537,296)--cycle;
+ \bookcpuwirelabel[rotate=-90]{563}{311}{Adder}
+ \draw (440,327) rectangle (473,418);
+ \bookcpuwirelabel[rotate=-90]{456}{371}{SignExt}
+ \draw (637,214)--(665,226)--(665,320)--(637,332)--cycle;
+ \bookcpuwirelabel{647}{235}{0}
+ \bookcpuwirelabel{647}{312}{1}
+ \bookcpuwirelabel[rotate=-90]{651}{273}{MUX}
+ \draw (736,132)--(764,143)--(764,239)--(736,250)--cycle;
+ \bookcpuwirelabel{745}{153}{1}
+ \bookcpuwirelabel{745}{229}{0}
+ \bookcpuwirelabel[rotate=-90]{750}{193}{MUX}
+ \draw (641,385)--(641,370)..controls(641,346)and(671,346)..(671,370)--(671,385)--cycle;
+ \draw (855,80) rectangle (979,180);
+ \bookcpuwirelabel[anchor=west]{861}{95}{\(\mathrm{Addr}{<}31{:}2{>}\)}
+ \bookcpuwirelabel[anchor=west]{861}{121}{\(\mathrm{Addr}{<}1{:}0{>}\)}
+ \bookcpuwirelabel{918}{160}{指令存储器}
+ % Counter, address paths, and fixed low bits.
+ \draw[cpu arrow] (764,189)--(783,189)--(783,62)--(278,62)--(278,217)--(313,217);
+ \draw[cpu arrow] (345,217)--(410,217);
+ \draw[cpu arrow] (371,217)--(371,94)--(854,94);
+ \draw[cpu arrow] (811,121)--(854,121);
+ \bookcpuwirelabel[anchor=north]{817}{125}{“00”}
+ \draw[cpu arrow] (917,180)--(917,241);
+ \bookcpuwirelabel[anchor=east]{911}{233}{指令}
+ % Concatenate the PC high field and low target field.
+ \draw[cpu arrow] (371,134)--(599,134);
+ \draw[cpu arrow] (526,174)--(599,174);
+ \draw (601,134)--(601,174);
+ \draw[cpu arrow] (601,154)--(735,154);
+ \bookcpuwirelabel[anchor=west]{418}{144}{\(\mathrm{PC}{<}31{:}28{>}\)}
+ \bookcpuwirelabel[anchor=east]{523}{174}{\(\mathrm{Target}{<}25{:}0{>}\)}
+ \draw[cpu control] (750,27)--(750,132);
+ \bookcpuwirelabel{715}{27}{Jump}
+ \draw[thin] (710,39)--(678,130);
+ % Sequential versus branch address.
+ \draw[cpu arrow] (371,290)--(410,290);
+ \bookcpuwirelabel{383}{278}{“1”}
+ \draw[cpu arrow] (453,235)--(636,235);
+ \draw[cpu arrow] (490,235)--(490,275)--(536,275);
+ \draw[cpu arrow] (337,375)--(439,375);
+ \bookcpuwirelabel[anchor=east]{334}{375}{imm16}
+ \draw[cpu arrow] (473,349)--(536,349);
+ \draw[cpu arrow] (578,312)--(636,312);
+ \draw[cpu arrow] (665,272)--(692,272)--(692,230)--(735,230);
+ \draw[cpu arrow] (655,352)--(655,332);
+ \draw[cpu control] (647,467)--(647,386);
+ \draw[cpu arrow] (666,467)--(666,386);
+ \draw[thin] (561,396)--(605,449);
+ \bookcpuwirelabel{614}{466}{Branch}
+ \bookcpuwirelabel{690}{466}{Zero}
+ \bookcpuwirelabel[anchor=east]{782}{430}{下地址逻辑}
+ \bookcpunode{490}{235}
+ \bookcpuslash{286}{217}\bookcpuslash{385}{217}\bookcpuslash{718}{94}\bookcpuslash{917}{204}
+ \bookcpuslash{555}{134}\bookcpuslash{555}{174}\bookcpuslash{660}{154}
+ \bookcpuslash{584}{235}\bookcpuslash{385}{375}\bookcpuslash{496}{349}\bookcpuslash{596}{312}
+ \bookcpuwirelabel{286}{234}{30}
+ \bookcpuwirelabel{392}{232}{30}
+ \bookcpuwirelabel{706}{112}{30}
+ \bookcpuwirelabel{935}{204}{32}
+ \bookcpuwirelabel{556}{145}{4}
+ \bookcpuwirelabel{563}{191}{26}
+ \bookcpuwirelabel{666}{170}{30}
+ \bookcpuwirelabel{604}{223}{30}
+ \bookcpuwirelabel{386}{392}{16}
+ \bookcpuwirelabel{494}{367}{30}
+ \bookcpuwirelabel{601}{329}{30}
+\end{bookcpuwirediagram}

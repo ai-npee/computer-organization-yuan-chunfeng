@@ -1,0 +1,38 @@
+% PDF physical 156; printed 148.
+\noindent 性能，说明哪个处理器性能更好。找到一种指令序列组合，使得用它来评测时某个处理器性能明显比另一个高。
+\begin{bookanalysisfull}[tight]
+参考\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所对应的有限状态转换\bookcontextfig{orgCh05FigureMultiStates}{5.7}，对 M1 和 M2 进行分析，得到如下结果：load、store、branch、jump 和 ALU 五类指令在 M1 中的 CPI 分别为 4、4、3、3、3，在 M2 中的 CPI 分别为 3、3、3、3、3。因此，M1 和 M2 的综合 CPI 分别如下：
+\begin{bookclocksteps}
+\bookclockstep{\hspace{1.15em}\(\mathrm{CPI(M1)}=25\%\times4+10\%\times4+11\%\times3+2\%\times3+52\%\times3=3.35\)}
+\bookclockstep{\hspace{1.15em}\(\mathrm{CPI(M2)}=25\%\times3+10\%\times3+11\%\times3+2\%\times3+52\%\times3=3\)}
+\end{bookclocksteps}
+因此，M1 和 M2 的 MIPS 数分别为：
+\begin{bookclocksteps}
+\bookclockstep{\(\mathrm{MIPS(M1)}=300/3.35\approx89.55\)}
+\bookclockstep{\(\mathrm{MIPS(M2)}=250/3\approx83.33\)}
+\end{bookclocksteps}
+M1 和 M2 分别对\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的数据通路作了不同的改变，显然，M1 的做法效果更好。但当所有指令都是 load/store 指令时，M2 的 CPI 还是 3，但 M1 的 CPI 变为 4，其 MIPS 数为 \(300/4=75\)。显然，这种情况下 M2 的性能比 M1 高。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ18]
+对于多周期 MIPS 处理器，若将数据访问过程分成两个时钟周期，则可使时钟频率从 480MHz 提高到 560MHz，但会增加 lw 和 sw 指令的时钟周期数。已知基准程序 CPUint 2000 中各类指令的频率为：load—\(25\%\)，store—\(10\%\)，branch—\(11\%\)，jump—\(2\%\)，ALU—\(52\%\)。若以基准程序 CPUint 2000 为标准，则时钟频率提高后处理器的性能提高了多少？若将取指令过程再分成两个时钟周期，则可进一步使时钟频率提高到 640MHz，此时，时钟频率的提高是否也能带来处理器性能的提高？为什么？
+\begin{bookanalysisfull}[tight]
+假设 M1、M2 和 M3 分别表示时钟频率为 480MHz、560MHz 和 640MHz 的多周期处理器，对如\bookcontextfig{orgCh05FigureMultiStates}{5.7}所示的有限状态转换图进行分析得知，load、store、branch、jump 和 ALU 类指令在 M1 中的 CPI 分别为 5、4、3、3、4，在 M2 中的 CPI 分别为 6、5、3、3、4，在 M3 中的 CPI 分别为 7、6、4、4、5。因此，用基准程序 CPUint 2000 来计算，得到它们的综合 CPI 分别如下：
+\begin{bookclocksteps}
+\bookclockstep{\hspace{1.15em}\(\mathrm{CPI(M1)}=25\%\times5+10\%\times4+11\%\times3+2\%\times3+52\%\times4=4.12\)}
+\bookclockstep{\hspace{1.15em}\(\mathrm{CPI(M2)}=25\%\times6+10\%\times5+11\%\times3+2\%\times3+52\%\times4=4.47\)}
+\bookclockstep{\hspace{1.15em}\(\mathrm{CPI(M3)}=25\%\times7+10\%\times6+11\%\times4+2\%\times4+52\%\times5=5.47\)}
+\end{bookclocksteps}
+因此，M1、M2 和 M3 的 MIPS 数分别如下：
+\begin{bookclocksteps}
+\bookclockstep{\(\mathrm{MIPS(M1)}=480/4.12\approx116.5\)}
+\bookclockstep{\(\mathrm{MIPS(M2)}=560/4.47\approx125.3\)}
+\bookclockstep{\(\mathrm{MIPS(M3)}=640/5.47\approx117\)}
+\end{bookclocksteps}
+由此可见，数据访问改为双周期的做法效果较好。进一步把取指令改为双周期的做法反而使 MIPS 数变小了，因此，这种做法不可取。因为数据访问只涉及 load/store 指令，而取指令则涉及所有指令，使得 CPI 显著增大，从而降低了性能。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ19]
+假定有一条 MIPS 伪指令“bcmp \$t1, \$t2, \$t3”，其功能是实现对两个主存块数据的比较，\$t1 和 \$t2 中分别存放两个主存块的首地址，\$t3 中存放数据块的长度，每个数据占一个字（4B），若所有数据都相等，则将 0 置入 \$t1；否则，将第一次出现不相等时的地址%

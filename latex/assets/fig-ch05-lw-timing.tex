@@ -1,0 +1,66 @@
+% Source figure 5.5. Two rails denote bus values; dashed vertical lines denote timing reference points.
+\begin{bookcpuwirediagram}{.144}
+ \newcommand\localbus[3]{%
+  \draw (172,#1)--({#2-9},#1)--({#2+9},{#1+25})--(1043,{#1+25});
+  \draw (172,{#1+25})--({#2-9},{#1+25})--({#2+9},#1)--(1043,#1);
+  \bookcpuwirelabel[anchor=east]{164}{#1+12.5}{#3}
+ }
+ \newcommand\localrise[3]{%
+  \draw (172,#1)--(1043,#1);
+  \draw (172,{#1+25})--({#2-9},{#1+25})--({#2+9},#1);
+  \bookcpuwirelabel[anchor=east]{164}{#1+12.5}{#3}
+ }
+ \draw (172,39)--(284,39)--(284,63)--(611,63)--(611,39)--(980,39)--(980,63)--(1043,63);
+ \bookcpuwirelabel[anchor=east]{164}{51}{Clk}
+ \draw (172,96)--(300,96)--(318,121)--(989,121)--(1007,96)--(1043,96);
+ \draw (172,121)--(300,121)--(318,96)--(989,96)--(1007,121)--(1043,121);
+ \bookcpuwirelabel[anchor=east]{164}{108}{PC}
+ \localbus{153}{448}{Rs, Rt, Rd,\\op, func}
+ \localbus{209}{570}{ALUctr}
+ \localrise{259}{570}{ExtOp}
+ \localrise{307}{570}{ALUSrc}
+ \localrise{355}{570}{MemtoReg}
+ \draw (172,404)--(561,404)--(579,429);
+ \draw (172,429)--(1043,429);
+ \bookcpuwirelabel[anchor=east]{164}{416}{RegWr}
+ \localbus{461}{669}{busA}
+ \localbus{517}{653}{busB}
+ \localbus{574}{759}{Address}
+ \localbus{631}{906}{busW}
+ \foreach \x/\a/\b in {284/72/672,309/76/148,448/129/451,570/191/516,653/501/558,669/436/576,759/550/675,842/61/241,906/602/675,980/62/675,998/74/147}{
+  \draw[dashed,black!67] (\x,\a)--(\x,\b);
+ }
+ \bookcpuwirelabel{228}{109}{旧值}
+ \bookcpuwirelabel{367}{109}{新值}
+ \bookcpuwirelabel[anchor=west]{1006}{109}{PC+4}
+ \foreach \y in {165,221,271,319,367,416,474,529,586,643}{
+  \bookcpuwirelabel{351}{\y}{旧值}
+ }
+ \foreach \x/\y in {505/165,649/221,649/271,649/319,649/367,649/416,739/474,743/529,821/586,946/643}{
+  \bookcpuwirelabel{\x}{\y}{新值}
+ }
+ \draw[cpu arrow] (244,81)--(282,81);
+ \draw[cpu arrow] (350,81)--(310,81);
+ \bookcpuwirelabel[anchor=west]{354}{81}{Clk-to-Q}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (309,138)--(448,138);
+ \bookcpuwirelabel[anchor=west]{455}{139}{取指令时间}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (448,196)--(570,196);
+ \bookcpuwirelabel[anchor=west]{578}{197}{控制单元延迟}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (842,86)--(979,86);
+ \bookcpuwirelabel[anchor=south]{911}{85}{\(\mathrm{PC}+4\to\mathrm{PC}\)}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (448,445)--(669,445);
+ \bookcpuwirelabel[anchor=west]{677}{447}{寄存器取数时间}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (570,502)--(653,502);
+ \bookcpuwirelabel[anchor=east]{566}{502}{扩展器和 MUX 延迟}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (669,558)--(759,558);
+ \bookcpuwirelabel[anchor=west]{763}{558}{ALU 延迟}
+ \draw[{Triangle[length=1.25mm]}-{Triangle[length=1.25mm]}] (759,617)--(906,617);
+ \bookcpuwirelabel[anchor=east]{753}{617}{存储器取数时间}
+ \draw (567,297) ellipse[x radius=14,y radius=53];
+ \draw[cpu arrow] (579,288)..controls(605,334)and(612,431)..(611,498);
+ \draw (980,428) ellipse[x radius=8,y radius=13];
+ \draw (980,643) ellipse[x radius=8,y radius=23];
+ \bookcpuwirelabel{835}{378}{写目的寄存器}
+ \draw[cpu arrow] (899,373)..controls(929,377)and(957,397)..(974,414);
+ \draw[cpu arrow] (910,379)..controls(949,406)and(967,525)..(977,620);
+\end{bookcpuwirediagram}

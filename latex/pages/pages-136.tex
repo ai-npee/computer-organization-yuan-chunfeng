@@ -1,0 +1,36 @@
+% Original physical page 144, printed page 136. This page begins in problem 2.
+\begin{bookcircuitfigure}{题 \bookquestionref{orgCh05CompQ2} 中的数据通路}{orgCh05FigureDatapath}
+\input{assets/fig-ch05-datapath}
+\end{bookcircuitfigure}
+
+\begin{bookprose}
+\noindent 请按表中描述方式列出指令执行阶段每个节拍的功能和有效控制信号，并说明需要多少节拍。
+\end{bookprose}
+
+\begin{bookregistertable}{题 \bookquestionref{orgCh05CompQ2} 中取指令阶段的控制信号}{orgCh05TableFetch}
+\begin{bookgrid}{C{.265}|L{.332}|L{.396}}
+\bookgridhead
+时钟 & \multicolumn{1}{c|}{功\quad 能} & \multicolumn{1}{c}{有效控制信号}\\ \hline
+C1 & \bookregtransfer{MAR}{(\mathrm{PC})} & PCout, MARin\\ \hline
+C2 & \bookcellpair{\bookregtransfer{MDR}{\mathrm{M}(\mathrm{MAR})}}{\bookregtransfer{PC}{(\mathrm{PC})+1}} &
+     \bookcellpair{MemR}{$\mathrm{PC}+1$}\\ \hline
+C3 & \bookregtransfer{IR}{(\mathrm{MDR})} & MDRout, IRin\\ \hline
+C4 & 指令译码 & 无\\
+\bookgridfoot
+\end{bookgrid}
+\end{bookregistertable}
+
+\begin{bookanalysisfull}
+加法指令“ADD(R1), R0”的执行阶段每个节拍的功能和控制信号如\booktabref{orgCh05TableExec}所示。
+
+\begin{bookregistertable}{题 \bookquestionref{orgCh05CompQ2} 中指令执行阶段的控制信号}{orgCh05TableExec}
+\begin{bookgrid}{C{.265}|L{.332}|L{.396}}
+\bookgridhead
+时钟 & \multicolumn{1}{c|}{功\quad 能} & \multicolumn{1}{c}{有效控制信号}\\ \hline
+C5 & \bookregtransfer{MAR}{(\mathrm{R1})} & R1out, MARin\\ \hline
+C6 & \bookcellpair{\bookregtransfer{MDR}{\mathrm{M}(\mathrm{MAR})}}{\bookregtransfer{A}{(\mathrm{R0})}} & MemR R0out, Ain\\
+\bookgridfoot
+\end{bookgrid}
+\end{bookregistertable}
+\end{bookanalysisfull}
+% Continued rows (if present) are to be sourced from the next physical page.

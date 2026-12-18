@@ -1,0 +1,21 @@
+% Physical 272, printed 264.
+\noindent 的 \(\mathrm{TDBR}_i\) 是空着的，准备接收新的输出字符代码，当 \(\mathrm{TDBR}_i\) 接收了一个字符代码后，\(\mathrm{Ready}_i\) 标志自动清零，并将字符送终端显示或打印。为了接收终端的输入信息，处理器为每个终端设计了一个指针 \(\mathrm{PTR}_i\)（\(i=1\text{～}20\)）指向为该终端保留的主存输入缓冲区。处理器采用下列两种方案输入键盘代码，同时回送显示或打印。
+\begin{booklabparts}
+\item 每隔一固定时间 \(T\) 转入一个状态检查程序 DEVCHC，顺序地检查全部终端是否有任何键盘信息输入，如果有，则顺序完成之。
+\item 允许任何有键盘信息输入的终端向处理器发出中断请求。全部终端采用共同的向量地址，利用它使处理器在响应中断后，转入一个中断服务程序 DEVINT，由后者询问各终端状态标志，并为最先遇到的有中断请求的终端服务，服务结束后返回用户程序。
+\end{booklabparts}
+
+要求画出 DEVCHC 和 DEVINT 两个程序的流程图。
+\begin{bookanalysisfull}[tight]
+定时查询程序 DEVCHC 和中断服务程序 DEVINT 的流程分别如\bookfigref{orgCh08TerminalPollingFlow}和\bookcontextfig{orgCh08TerminalInterruptFlow}{8.4}所示。图中用（\(x\)）表示 \(x\) 的内容，\(x\) 可能是存储单元地址或寄存器编号。此外，因为标志 \(\mathrm{Done}_i\) 和 \(\mathrm{Ready}_i\) 由硬件控制自动清零（复位），所以，流程图中没有对这两个标志赋值的操作。程序 DEVINT 的流程图中，如果所有终端都检测不到 Done 标志为 1，说明所有终端都没有键盘输入，也即都没有中断请求，此时不应该进入 DEVINT 处理，因此需报告“出错”。
+\begin{booklabfigure}{定时查询程序 DEVCHC 的处理流程}{orgCh08TerminalPollingFlow}
+\input{supplement/fig-ch08-terminal-polling}
+\end{booklabfigure}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ17]
+若某计算机中断系统有 5 个中断源，分别记为 1、2、3、4 和 5，其中断响应优先级为 \(1>2>3>4>5\)，而中断处理优先级为 \(1>4>5>2>3\)。要求：
+\begin{booklabparts}
+\item 设计各级中断服务程序的中断屏蔽位（假设 1 为屏蔽，0 为开放）。
+\item 若在运行用户程序时，中断源 2 和 4 同时发生中断请求，而在处理 2 号中断源的过%
+% p265 begins with Figure 8.4, then resumes “程中”.

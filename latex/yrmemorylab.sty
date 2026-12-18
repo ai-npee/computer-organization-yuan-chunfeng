@@ -1,0 +1,25 @@
+% Verified memory exercises; unresolved original numbering is printed but not made clickable.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrmemorylab}[2026/12/18 memory-system application figures and quoted original references]
+\RequirePackage{yrcachefaq,fancyvrb}
+\usetikzlibrary{decorations.pathreplacing}
+\NewDocumentEnvironment{booksourcenumanswer}{m}
+ {\par\indent\ref*{#1}.\enspace\ignorespaces}{\par}
+\newcommand\booksourceprintedquestion[1]{第 \ref*{#1} 题}
+\newcounter{yrmemorydesignstep}
+\NewDocumentEnvironment{bookmemorydesign}{}
+ {\setcounter{yrmemorydesignstep}{0}\par}
+ {\par}
+\NewDocumentEnvironment{bookmemorydesignstep}{m}
+ {\par\indent\stepcounter{yrmemorydesignstep}第\chinese{yrmemorydesignstep}步：#1\ignorespaces}
+ {\par}
+\DefineVerbatimEnvironment{bookcachecode}{Verbatim}{fontsize=\small,xleftmargin=2em,baselinestretch=1.03,formatcom=\ttfamily}
+\NewDocumentEnvironment{bookmemaddressranges}{}
+ {\par\vspace{1mm}\begingroup\centering}
+ {\par\endgroup\vspace{1mm}}
+\NewDocumentEnvironment{bookcachemapping}{+b}
+ {\par\vspace{1.05mm}\begingroup
+  \setlength{\tabcolsep}{4mm}\renewcommand\arraystretch{1.1}%
+  \begin{tabular}{@{}l|*{4}{c}@{}}#1\end{tabular}\par\endgroup}
+ {}
+\endinput

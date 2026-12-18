@@ -1,0 +1,39 @@
+\begin{booksummaryitem}{各种性能参数之间的关系}
+时钟周期和时钟频率互为倒数。CPU 执行时间可用“CPU 时钟周期数\(\times\)时钟周期”来计算。CPU 时钟周期数可用“程序所含指令条数\(\times\)程序的 CPI”来计算。
+\end{booksummaryitem}
+\begin{booksummaryitem}{性能评价程序}
+可采用一组性能评价程序（即基准程序）对机器性能进行评测。有些机器制造商会针对基准程序中频繁出现的语句采用专门的编译器进行优化，使基准程序的运行效率大幅提高，因此有时用基准程序得到的评测结果不能说明问题。
+\end{booksummaryitem}
+\end{booksection}
+
+\begin{booksection}{基本术语解释}
+\begin{bookterm}{系列机}{family machine}
+系列机是指一个厂家生产的具有相同系统结构、不同组成和实现的一系列不同型号的机器。它应在指令系统、数据格式、字符编码、中断系统、输入输出控制方式等方面保持统一，从而保证软件的兼容性。
+\end{bookterm}
+\begin{bookterm}{兼容性}{compatibility}
+兼容是一个广泛的概念，主要表示一种“互换”特性，包括软件兼容、硬件兼容等。
+\end{bookterm}
+\begin{bookterm}{软件兼容}{software compatibility}
+指在某档机型上开发的软件可以不加修改地在另外的机型上正确运行。一般在同一系列机内的软件是兼容的，有向上兼容和向下兼容两种形式。向上兼容是指高档机型上的程序能在低档机型上运行，向下兼容是指低档机型上的程序能在高档机型上运行，一般系列机满足向下兼容性。因为系列机中高档机的指令系统包含了低档机中的所有指令。
+\end{bookterm}
+\begin{bookterm}{硬件兼容}{hardware compatibility}
+也就是设备或部件兼容，是指设备或部件可以不加改动地用于多种计算机。这要求设备或部件符合某种标准化设计。
+\end{bookterm}
+\begin{bookterm}{小规模集成电路}{Small Scale Integrated circuits, SSI circuits}
+集成度小于 100 的集成电路。
+\end{bookterm}
+\begin{bookterm}{中规模集成电路}{Medium Scale Integrated circuits, MSI circuits}
+集成度在 100 到 1000 的集成电路。
+\end{bookterm}
+\begin{bookterm}{大规模集成电路}{Large Scale Integrated circuits, LSI circuits}
+集成度在 1000 到 10 万的集成电路。
+\end{bookterm}
+\begin{bookterm}{超大规模集成电路}{Very Large Scale Integrated circuits, VLSI circuits}
+集成度在 10 万到 1000 万的集成电路。
+\end{bookterm}
+\begin{bookterm}{极大规模集成电路}{Ultra Large Scale Integrated circuits, ULSI circuits}
+集成度在 1000 万以上的集成电路。
+\end{bookterm}
+\begin{bookterm}{摩尔定律}{Moore’s law}
+1965 年摩尔预测：“以后每年将缩小硅片中形成晶体管电路的细线尺寸的 10\%，芯片制造商能够每 3 年发布新一代的芯片，其晶体管数为上一代的 4 倍。”后来摩尔定律被表述成“由于集成电路技术的不断改进，每 18～24 个月，集成电路芯片上集成的晶体管数将翻一番，速度将提高一倍，而价格将降低一半。”
+\end{bookterm}

@@ -1,0 +1,23 @@
+% PDF physical 215; printed 207. Memory chip sizing and DRAM refresh, Q5 begins.
+\begin{bookanalysisfull}[tight]
+主存地址为 16 位，所以主存地址空间大小为 \(2^{16}=64\mathrm{K}\) 个存储单元，每个存储单元占 8 位。因此需要的芯片数为 \((64\mathrm{K}/1\mathrm{K})\times(8/4)=64\times2=128\)。存储器在字方向上扩展了 64 倍，因而片选逻辑需要 6 位地址。每个芯片有 \(1\mathrm{K}=1024=2^{10}\) 个单元，所以芯片内地址位数为 10 位，剩下 6 位地址正好用于片选逻辑。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ03]
+构成 \(256\mathrm{K}\times8\) 位的存储器，需多少个 \(64\mathrm{K}\times1\) 位的 DRAM 芯片？存储器所有单元刷新一遍需要多少次刷新操作？若采用异步刷新方式，每单元刷新间隔不超过 2ms，则生成的刷新信号的间隔时间是多少？若采用集中刷新方式，则存储器刷新一遍最少用多少个读/写周期？若改用 \(16\mathrm{K}\times4\) 位的 DRAM 芯片构成上述 \(256\mathrm{K}\times8\) 位的存储器，则存储器所有单元刷新一遍需要多少次刷新操作？
+\begin{bookanalysisfull}[tight]
+该存储器所需芯片数为 \((256\mathrm{K}/64\mathrm{K})\times(8/1)=4\times8=32\)。因为所用芯片为 \(64\mathrm{K}\times1\) 位的 DRAM 芯片，因而芯片中只有一个位平面，\(256\times256\) 的存储阵列结构构成了 64K 个单元，构成存储器的所有芯片同时按行刷新，每个芯片有 256 行，所以存储器所有单元刷新一遍至少需要 256 次刷新操作。若采用异步刷新方式，则相邻两次刷新信息产生的时间间隔为 \(2\,\mathrm{ms}/256\approx7.8\,\mu\mathrm{s}\)。若采用集中刷新方式，则整个存储器刷新一遍最少用 256 个读/写周期，在这个过程中，存储器不能进行读写操作。
+
+若改用 \(16\mathrm{K}\times4\) 位的 DRAM 芯片，则每个芯片中的存储阵列由 4 个 \(128\times128\) 的位平面构成，则 4 个存储阵列中行号相同的那些行同时被刷新，共有 128 行，因而整个存储器刷新一遍只需要 128 次刷新操作。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ04]
+某计算机的主存地址空间大小为 64KB，按字节编址，已配有 0000H～7FFFH 的 ROM 区，若再用 \(8\mathrm{K}\times4\) 位的 RAM 芯片形成其余 \(32\mathrm{K}\times8\) 位的 RAM 存储区，则需要多少个这样的 RAM 芯片？假定将该计算机的主存地址空间升级为 16MB，ROM 区地址范围还是 000000H～007FFFH，剩下的所有地址空间都用 \(8\mathrm{K}\times4\) 位的 RAM 芯片配置，则需要多少个这样的 RAM 芯片？
+\begin{bookanalysisfull}[tight]
+因为主存地址空间为 64KB，按字节编址，所以主存地址范围为 0000H～FFFFH，其中 0000H～7FFFH 为 ROM 区，8000H～FFFFH 为 RAM 区，也即，当 \(A_{15}\) 为 0 时选中 ROM 芯片，当 \(A_{15}\) 为 1 时选中 RAM 芯片。因为 RAM 区的大小为 32KB，故需 \(8\mathrm{K}\times4\) 位的 RAM 芯片数为 \(32\mathrm{KB}/(8\mathrm{K}\times4\mathrm{b})=4\times2=8\)。
+
+若主存地址空间升级为 16MB 时，主存地址为 24 位，ROM 区范围为 000000H～007FFFH，其大小为 32KB，主存空间总大小为 \(16\mathrm{MB}=512\times32\mathrm{KB}\)，所以 RAM 区大小为 \(511\times32\mathrm{KB}\)，需使用的 RAM 芯片数为 \(511\times32\mathrm{KB}/(8\mathrm{K}\times4\mathrm{b})=511\times4\times2=4088\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ05]
+假设 CPU 有 16 个地址引脚，8 个数据引脚，并用 \(\overline{\mathrm{MREQ}}\) 作为访存控制信号（低电平有效），用 \(\overline{\mathrm{WR}}\) 作为读/写控制信号（低电平为写，高电平为读）。现有以下规格的存储器芯片：\(1\mathrm{K}\times4\) 位 RAM、\(4\mathrm{K}\times8\) 位 RAM、\(1\mathrm{K}\times8\) 位 ROM、\(4\mathrm{K}\times8\) 位 ROM，另外有 74LS138 译码器和各种门电路。主存地址空间分配为：6000H～67FFH 为 ROM 区，6800H～6BFFH 为 RAM 区，其余为备用区，暂不连接芯片。请画出 CPU 与存储器的连接图，并详细画出片选逻辑。\par

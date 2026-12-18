@@ -1,0 +1,124 @@
+% Fig 5.8 vector redraw, original physical page 144 (printed 136).
+% Geometry is expressed on the original drawing grid; no raster dependency.
+\begin{tikzpicture}[
+  x=.230mm,y=-.221mm,
+  edge/.style={draw=black!78,line width=.36pt},
+  arr/.style={edge,->,>=latex},
+  chip/.style={edge,rectangle,minimum width=9mm,minimum height=5.0mm,inner sep=.7mm},
+  every node/.style={font=\fontsize{8.1pt}{9.2pt}\selectfont},
+  signal/.style={inner sep=1pt,anchor=west},
+]
+% Bus outlines are two-ended hollow arrows, matching the branch drawing.
+\def\yrdatabus#1{\draw[edge] (160,{#1})--(167,{#1-6})--(167,{#1-3})--(677,{#1-3})--(677,{#1-6})--(684,{#1})--(677,{#1+6})--(677,{#1+3})--(167,{#1+3})--(167,{#1+6})--cycle;}
+% Three-state gates point toward the destination of the associated signal.
+\def\yrdatagateup#1#2{\draw[edge] (#1,{#2-6})--({#1+6},{#2+5})--({#1-6},{#2+5})--cycle;}
+\def\yrdatagatedown#1#2{\draw[edge] (#1,{#2+6})--({#1+6},{#2-5})--({#1-6},{#2-5})--cycle;}
+
+% Memory block and three external buses.
+\draw[edge] (279,115) rectangle (646,171);
+\node at (478,132) {存储器(M)};
+\node at (386,159) {MemR};
+\node at (448,159) {MemW};
+\node at (512,159) {Data};
+\node at (574,159) {Addr};
+\yrdatabus{203}
+\yrdatabus{233}
+\yrdatabus{265}
+\node at (661,188) {CB};
+\node at (661,220) {DB};
+\node at (661,251) {AB};
+\draw[arr] (386,200)--(386,171);
+\draw[arr] (448,200)--(448,171);
+\draw[arr] (512,200)--(512,171);
+\draw[arr] (512,206)--(512,230);
+\draw[arr] (574,200)--(574,171);
+\draw[edge] (574,206)--(574,230) (574,236)--(574,262);
+
+% The address/data registers bridge the buses.
+\node[chip,minimum width=14.0mm] (mar) at (227,311) {MAR};
+\node[chip,minimum width=14.0mm] (mdr) at (462,311) {MDR};
+\draw[arr] (227,299)--(227,268);
+\draw[arr] (462,262)--(462,236);
+\draw[arr] (462,268)--(462,299);
+\draw[arr] (282,311)--(mar.east);
+\node[signal] at (285,311) {MARin};
+\draw[arr] (407,311)--(mdr.west);
+\node[anchor=east,inner sep=1pt] at (401,311) {MDRin};
+\yrdatabus{367}
+\node[anchor=east,inner sep=0pt] at (676,351) {内总线};
+\draw[arr] (227,364)--(mar.south);
+\draw[arr] (447,364)--(447,322);
+\draw[edge] (479,322)--(479,333) (485,338)--(498,338);
+\yrdatagatedown{479}{338}
+\draw[arr] (479,344)--(479,364);
+\node[signal] at (502,338) {MDRout};
+
+% R0 and R1 inputs both branch from the right; the outputs share a route back.
+\node[chip] (r0) at (321,423) {R0};
+\node[chip] (r1) at (321,483) {R1};
+\draw[arr] (289,423)--(r0.west);
+\draw[arr] (289,483)--(r1.west);
+\node[anchor=east,inner sep=1pt] at (280,423) {R0in};
+\node[anchor=east,inner sep=1pt] at (280,483) {R1in};
+\draw[arr] (381,370)--(381,483)--(r1.east);
+\draw[arr] (381,423)--(r0.east);
+\draw[arr] (242,444)--(242,370);
+\draw[edge] (242,384)--(315,384)--(315,389)
+            (315,400)--(315,412)
+            (242,444)--(315,444)--(315,449)
+            (315,460)--(315,472)
+            (321,394)--(330,394) (321,454)--(330,454);
+\yrdatagateup{315}{394}
+\yrdatagateup{315}{454}
+\node[signal] at (334,394) {R0out};
+\node[signal] at (334,454) {R1out};
+
+% Accumulator and two inputs to the ALU.
+\node[chip] (areg) at (471,400) {A};
+\draw[arr] (471,370)--(areg.north);
+\draw[arr] (433,400)--(areg.west);
+\node[anchor=east,inner sep=1pt] at (430,400) {Ain};
+\draw[edge] (449,438)--(477,438)--(485,448)--(493,438)--(523,438)
+            --(504,471)--(468,471)--cycle;
+\node at (486,456) {ALU};
+\draw[arr] (areg.south)--(471,438);
+\draw[arr] (508,370)--(508,438);
+\draw[edge] (437,457)--(459,457);
+\node[anchor=east,inner sep=1pt] at (435,457) {Add};
+\node[chip] (ac) at (486,496) {AC};
+\draw[arr] (486,471)--(ac.north);
+\draw[edge] (ac.south)--(486,519) (480,524)--(465,524);
+\yrdatagatedown{486}{524}
+\draw[arr] (486,530)--(486,547)--(403,547)--(403,370);
+\node[anchor=east,inner sep=1pt] at (462,524) {ACout};
+
+% Program counter and the instruction register.
+\node[chip] (pc) at (592,420) {PC};
+\draw[arr] (583,370)--(583,409);
+\draw[arr] (629,420)--(pc.east);
+\node[signal] at (631,420) {PCin};
+\draw[arr] (599,383)--(599,370);
+\draw[edge] (599,394)--(599,409) (605,389)--(615,389);
+\yrdatagateup{599}{389}
+\node[signal] at (617,390) {PCout};
+\draw[arr] (594,455)--(594,431);
+\node at (594,463) {PC+1};
+
+\node[chip] (ir) at (605,497) {IR};
+\draw[arr] (560,370)--(560,497)--(ir.west);
+\draw[arr] (647,497)--(ir.east);
+\node[signal] at (649,497) {IRin};
+\draw[arr] (ir.south)--(605,550);
+\node at (604,562) {至指令译码部件};
+
+% Source legend: triangle and signal arrow are explanatory vector marks.
+\draw[edge] (155,506) rectangle (386,596);
+\node at (269,520) {控制信号图例};
+\yrdatagateup{174}{550}
+\draw[edge] (180,550)--(187,550);
+\node[signal] at (192,550) {Xout};
+\node[signal] at (239,550) {三态门及其控制信号};
+\draw[arr] (190,576)--(164,576);
+\node[signal] at (192,576) {Xin};
+\node[signal] at (239,576) {寄存器输入控制信号};
+\end{tikzpicture}

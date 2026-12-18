@@ -1,0 +1,30 @@
+% Editable reconstruction. Source is a book-internal glossary, not exercises.
+\begin{bookterm}{通用电子计算机}{general-purpose electronic computer}
+通用电子计算机是和专用电子计算机对应的，专用机只能专门用于某种应用，而通用电子计算机从定义上来说可以解决任何问题，只要这个问题可以用程序来表示。通用电子计算机也被称为完备的图灵机。
+\end{bookterm}
+\begin{bookterm}{算术逻辑单元}{Arithmetic Logic Unit, ALU}
+对数据进行算术运算和逻辑运算处理的部件。
+\end{bookterm}
+\begin{bookterm}{数据通路}{datapath}
+数据通路是指指令在执行过程中数据所经过的部件以及部件之间的连接线路，主要由 ALU 和一组寄存器、存储器、总线等组成。国内许多教科书中提到的运算器即是运算数据通路。
+\end{bookterm}
+\begin{bookterm}{控制器}{control unit}
+控制器也称为控制单元或控制部件。其作用是对指令进行译码，将译码结果和状态/标志信号、时序信号等进行组合，产生各种操作控制信号。这些操作控制信号被送到 CPU 内部或通过总线送到主存或 I/O 模块。送到 CPU 内部的控制信号用于控制 CPU 内部数据通路的执行，送到主存或 I/O 模块的信号控制 CPU 和主存或 CPU 和 I/O 模块之间的信息交换。控制单元是整个 CPU 的指挥控制中心，通过规定各部件在何时做什么动作来控制数据的流动，完成指令的执行。
+\end{bookterm}
+\begin{bookterm}{中央处理器}{Central Processing Unit, CPU}
+中央处理器是计算机中最重要的部分之一，主要由运算器和控制器组成。其内部结构归纳起来可以分为控制部件、运算部件和存储部件三大部分，它们相互协调，共同完成对指令的执行。
+\end{bookterm}
+\begin{bookterm}{存储器}{memory, storage}
+存储器用于存储程序和数据，分为内存储器（memory）和外存储器（storage）。内存存取速度快，容量小，价格贵；外存容量大，价格低，但存取速度慢。
+\end{bookterm}
+\begin{bookterm}{内存}{memory}
+从字面上来说，内存是内部存储器，应该包括主存（Main Memory, MM）和高速缓存（cache），但是，因为早期计算机中没有高速缓存，因而传统意义上内存就是主存，所以，目前也并不区分内存和主存。内存位于 CPU 之外，用来存放已被启动执行的程序及所用数据，包括 ROM 芯片和 RAM 芯片组成的相应 ROM 存储区和 RAM 存储区两部分。
+\end{bookterm}
+\begin{bookterm}{外存}{storage}
+外存储器主要有磁盘存储器、磁带存储器和光盘存储器等。磁盘是最常用的外存储器，通常它分为软盘和硬盘两类。容量极大、价格便宜的磁带机和光盘组等称为海量存储器，常用作数据备份，也称为辅存（Accessorial Memory, AM）或二级存储器（secondary memory）。
+\end{bookterm}
+\begin{bookterm}{系统软件}{system software}
+系统软件是介于计算机硬件与应用程序之间的各种软件，它与具体应用关系不大。系统软件包括操作系统（如 Windows）、语言处理系统（如 C 语言编译器）、数据库管理系统（如 Oracle）和各类实用程序（如磁盘碎片整理程序、备份程序）。
+\end{bookterm}
+\begin{bookterm}{应用软件}{application software}
+应用软件是指为针对使用者的某种应用目的所编写的软件，例如办公自动化软件、互联%

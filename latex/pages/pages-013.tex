@@ -1,0 +1,40 @@
+\begin{booktable}{各类指令的 CPI 及指令条数}{org_ch01_tab_q20}
+\begin{bookgrid}{C{.21}|C{.21}|C{.25}|C{.28}}
+\bookgridhead
+指令类 & CPI & 序列一的指令条数 & 序列二的指令条数 \\ \hline
+A & 1 & \(5\times10^9\) & \(10\times10^9\) \\ \hline
+B & 2 & \(1\times10^9\) & \(1\times10^9\) \\ \hline
+C & 3 & \(1\times10^9\) & \(1\times10^9\) \\
+\bookgridfoot
+\end{bookgrid}
+\end{booktable}
+两个指令序列都在时钟周期为 2ns 的机器上运行。根据计算得到其 MIPS 指标和执行速度两方面的结论为\bookblank。
+\bookchoices[mode=vertical]
+{序列一的 MIPS 数比序列二多 50，序列一的执行速度也比序列二快 10s}
+{序列二的 MIPS 数比序列一多 50，但序列一的执行速度比序列二快 10s}
+{序列一的 MIPS 数比序列二多 100，序列一的执行速度也比序列二快 20s}
+{序列二的 MIPS 数比序列一多 100，但序列一的执行速度比序列二快 20s}
+\end{bookexercise}
+\begin{bookanswerkey}
+\bookanswercell{org_ch01_q01}{D} & \bookanswercell{org_ch01_q02}{B} & \bookanswercell{org_ch01_q03}{B} & \bookanswercell{org_ch01_q04}{D} & \bookanswercell{org_ch01_q05}{A} & \bookanswercell{org_ch01_q06}{C} & \bookanswercell{org_ch01_q07}{C} & \bookanswercell{org_ch01_q08}{D} & \bookanswercell{org_ch01_q09}{C} & \bookanswercell{org_ch01_q10}{C} \\
+\bookanswercell{org_ch01_q11}{D} & \bookanswercell{org_ch01_q12}{C} & \bookanswercell{org_ch01_q13}{D} & \bookanswercell{org_ch01_q14}{A} & \bookanswercell{org_ch01_q15}{D} & \bookanswercell{org_ch01_q16}{B} & \bookanswercell{org_ch01_q17}{D} & \bookanswercell{org_ch01_q18}{D} & \bookanswercell{org_ch01_q19}{B} & \bookanswercell{org_ch01_q20}{B}
+\end{bookanswerkey}
+\end{bookselectsection}
+
+\begin{bookselectsection}{分析应用题}
+\begin{bookexercise}[org_ch01_comp01]
+请说明以下措施对缩短程序的响应时间和提高系统的吞吐率各有什么影响。
+\begin{booksubparts}
+\item 使用更快的处理器。
+\item 增加处理器个数，使得不同的处理器同时执行不同的作业。
+\item 优化编译生成的代码，使得程序执行的总时钟周期数减少。
+\item 在 CPU 和主存之间增加 cache，减少访问指令和数据的时间。
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{bookmeasureanalysis}
+\item\label{orgMeasureOne} 因为总执行时间\(=\)总时钟周期数\(\times\)时钟周期。更快的处理器意味着时钟频率加快了，即每个时钟周期更短了，故总执行时间变短了。因此采用更快的处理器可缩短程序响应时间，从而使单位时间内完成的作业数增加，系统的吞吐率也提高了。
+\item\label{orgMeasureTwo} 处理器个数的增加使得同时可以有多个作业在不同的处理器上进行处理，因而，系统在单位时间内可以完成更多的作业，吞吐率会明显提高。但每个作业的处理过程还是一样的，所以程序的执行时间并不会缩短。但是，因为吞吐率提高了，所以作业在等待队列中的排队时间减少了，因而响应时间会在一定的程度上有相应的改善。
+\item\label{orgMeasureThree} 优化编译使生成的代码总的执行时钟周期数减少，也就缩短了程序的执行时间，因而使得单位时间内完成的作业数增加，提高了系统的吞吐率。
+\item\label{orgMeasureFour} 在 CPU 和主存之间增加 cache，使得程序访问存储器的时间大大缩短，因而可以缩短程序的响应时间，从而也就使得单位时间内完成的作业数增加，提高了系统的吞吐率。
+\end{bookmeasureanalysis}
+综上所述，措施（\ref{orgMeasureOne}）、（\ref{orgMeasureThree}）和（\ref{orgMeasureFour}）是因为首先缩短了程序的执行时间而使得系统吞吐率提高；而措施（\ref{orgMeasureTwo}）是因为提高了系统的吞吐率，使得程序等待时间缩短而缩短了程序响应时间。程序响应时间和系统吞吐率之间通常是相辅相成的关系，但在某些特定情况下，它们有可能%

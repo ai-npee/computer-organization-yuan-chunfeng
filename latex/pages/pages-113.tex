@@ -1,0 +1,8 @@
+\begin{bookisasolidfigure}{完整的单周期数据通路}{org_ch05_fig_singlecycle}
+\input{assets/fig-ch05-singlecycle}
+\end{bookisasolidfigure}
+\bookfigref{org_ch05_fig_singlecycle}中带下划线的是控制信号，用于控制数据通路的执行，由专门的控制逻辑单元根据对当前指令的译码结果生成控制信号。
+\item 时钟周期的确定。单周期处理器每条指令在一个时钟周期内完成，所以 CPI 为 1，时钟周期通常取最复杂指令所用的指令周期。在给出的 11 条指令中，最长的是 lw 指令周期。\bookfigref{org_ch05_fig_lw_timing}给出了 lw 指令执行定时过程，从图中可以看出，lw 指令周期所包含的时间为：PC 锁存延迟（Clk-to-Q）+取指令时间+寄存器取数时间+ALU 延迟+存储器取数时间+寄存器建立时间+时钟扭斜。
+\begin{bookisasolidfigure}{lw 指令执行定时}{org_ch05_fig_lw_timing}
+\input{assets/fig-ch05-lw-timing}
+\end{bookisasolidfigure}

@@ -1,0 +1,7 @@
+单周期处理器时钟周期远远大于许多指令实际所需执行时间，例如，R-型指令和立即数运算指令在指令执行过程中都不需要读内存；sw 指令不需要写寄存器；分支指令不需要访问内存和写寄存器；跳转指令不需要 ALU 运算和内存（寄存器）的读写。因而，单周期处理器的效率低下，性能极差，实际上，现在很少用单周期方式设计 CPU。介绍单周期数据通路，只是为了帮助理解实际的多周期和流水线两种方式。
+\item 多周期数据通路设计。多周期处理器的基本思想为：把每条指令的执行分成多个大致相等的阶段，每个阶段在一个时钟周期内完成；各阶段内最多完成一次访存或一次寄存器读/写或一次 ALU 操作；各阶段的执行结果在下个时钟到来时保存到相应存储单元或稳定地保持在组合电路中；时钟周期的宽度以最复杂阶段所花时间为准，通常取一次存储器读写的时间。\bookfigref{org_ch05_fig_multicycle}给出了实现 11 条目标指令的多周期数据通路，其中带下划线的是控制信号。
+\begin{bookisasolidfigure}{带控制信号的多周期数据通路}{org_ch05_fig_multicycle}
+\label{orgCh05FigureMultiCycle}% cross-chapter alias
+\input{assets/fig-ch05-multicycle}
+\end{bookisasolidfigure}
+\item 分析每条指令的执行过程，得到指令执行状态转换图。对于取指令周期（IFetch）和取数/译码周期（RFetch/ID），每条指令所进行的操作完全一样。除了取指令和译码/取数两个周期外，在 11 条目标指令中，R-型指令还需要一个执行周期（RExec）和一个结束回写周期（RFinish）；ori 指令也还需要一个执行周期（oriExec）和一个结束回写周期（oriFinish）；分支指令和跳转指令都是只需要一个周期，分别是 BrFinish 和 JumpFinish；lw 和 sw 共用一个主存地址计算周期（MemAdr），然后根据指令是 lw 还是 sw，确定后面是写主存周期（swFinish）还是取数周期（MemFetch）或写寄存器周期（lwFinish）。11 条指令在\bookfigref{org_ch05_fig_multicycle}所示的多周期数据通路中执行时的状态转换过程如\bookfigref{org_ch05_fig_state_steps}所示。

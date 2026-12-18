@@ -1,0 +1,38 @@
+该过程的功能是计算 \(\mathrm a\times\mathrm b+100\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp15]
+用一条 MIPS 指令或最短的指令序列实现以下 C 语言语句：\texttt{b=25|a}。假定编译器将 a 和 b 分别分配到 \texttt{\$t0} 和 \texttt{\$t1} 中。如果把 25 换成 65536，即 \texttt{b=65536|a}，则用 MIPS 指令或指令序列如何实现？
+\begin{bookanalysisfull}
+只要用一条指令“\texttt{ori \$t1, \$t0, 25}”就可实现 \texttt{b=25|a}。但是，如果把 25 换成 65536，则不能用一条指令“\texttt{ori \$t1, \$t0, 65536}”来实现，因为 \(65536=\text{1 0000 0000 0000 0000B}\)，它不能用 16 位立即数表示。可用以下两条指令实现 \texttt{b=65536|a}。
+\begin{bookisaannotated}
+lui $t1, 1       #将0001 0000H置于寄存器$t1
+or  $t1, $t0, $t1  #将$t0和$t1的内容进行"或"运算,送$t1
+\end{bookisaannotated}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp16]
+请说明 beq 指令的跳转范围，并解释为什么汇编程序在对下列 MIPS 汇编源程序中的 beq 指令进行汇编时会遇到问题，应该如何修改该程序段？
+\begin{bookisaannotated}
+here:   beq  $s0, $s2, there
+...
+there:  addi $s1, $s0, 4
+\end{bookisaannotated}
+\begin{bookanalysisfull}
+在 MIPS 指令系统中，分支指令 beq 是 I-型指令，转移目标地址采用相对寻址方式，16 位偏移量 offset 用补码表示，因此可以跳转到当前指令前，也可以跳转到当前指令后。其转移目标地址的计算公式为 \(\mathrm{PC}+4+\mathrm{offset}\times4\)。因此，当 offset 的范围为 0000 0000 0000 0000B\(\sim\)0111 1111 1111 1111B 时，beq 指令向后正跳，相对于本条指令，向后正跳 \(1\sim2^{15}\) 条指令，其跳转地址范围为 \(4\sim4+(2^{15}-1)\times4=2^{17}\)。当 offset 的范围为 1000 0000 0000 0000B\(\sim\)1111 1111 1111 1111B 时，beq 指令向前负跳，相对于本条指令，向前负跳 \(1\sim2^{15}-1\) 条指令，其跳转地址范围为 \(-4\times(2^{15}-1)\sim-4\)。
+
+当上述指令序列中 here 和 there 表示的地址相差超过上述给定范围时，beq 指令会发生汇编错误。可将上述指令序列改成以下指令序列。因为无条件跳转指令 j 的跳转范围足够大，所以可以直接从 here 跳转到 there。
+\begin{bookisaannotated}
+here:   bne  $s0, $s2, skip
+        j    there
+skip:   ...
+        ...
+there:  addi $s1, $s0, 4
+\end{bookisaannotated}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp17]
+下列指令序列是一个完整的过程，用来对两个数组进行处理，并产生结果存放在 \texttt{\$v0} 中。假定每个数组有 2500 个元素，下标变量为 int 类型。两个数组的首地址分别存放在 \texttt{\$a0} 和 \texttt{\$a1} 中，数组长度分别存放在 \texttt{\$a2} 和 \texttt{\$a3} 中。根据注释简单说明该过程的功能。假定该过程运行在一个时钟频率为 2GHz 的处理器上，add、addi 和 sll 指令的 CPI 为 1；lw 和 bne 指令的 CPI 为 2，则最坏情况下运行该过程所需的时间是多少秒？

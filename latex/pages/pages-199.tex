@@ -1,0 +1,36 @@
+% PDF physical 207; printed 199. FAQ 25–31, workflow step 3 continues.
+\noindent 之前，操作系统内核会将该程序先生成一个新进程，每个用户进程在加载时都被映射到一个统一的虚拟地址空间中，因而所有用户进程所用的虚拟地址空间大小是一样的。在进程执行过程中，操作系统会按照某种存储管理机制（分段、分页、段页）把当前需要的用户程序的一部分从磁盘调到内存中，并把存放的物理地址信息记录到段表或页表中。在每一条指令的执行过程中，CPU 进行虚拟地址到物理地址的转换。因此，CPU 访问信息的真正地址是内存物理地址。所以，虽然两个用户程序中用到的逻辑地址可能是一样的，但由于两个用户程序被存放到了不同的内存区，因而，不会发生信息被互相读写的问题，即使由于程序错误而导致这种问题也很容易被发现。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{装入一个新的页面时，内存没有空闲块，怎么办？}
+\begin{bookshortanswer}
+装入一个新页时，需要到内存找一个空闲页框。如果内存没有空闲页框，则必须选择一个页面从主存的某个页框中替换出来。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{怎么知道要找的指令或数据不在内存？}
+\begin{bookshortanswer}
+对指令的访问实际上就是指每条指令执行过程中的取指令操作，而对数据的访问实际上就是执行指令过程中的读取操作数或写结果的操作。所谓要找的指令或数据不在内存，实际上就是在取某条指令或存取某个数据时发生了缺页情况。是否缺页主要是通过查看对应页表项中的有效位是否为 0 来判断。大致过程如下：根据要找的指令或操作数的地址高位，确定所访问的虚页号，以虚页号作为索引值，找到对应的页表项，每个页表项中都有一个有效位，若为 0 表示该页（即指令或数据所在的页）不在内存，发生了缺页异常。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{每次进行内存访问时，总是先要进行逻辑地址到物理地址的转换吗？}
+\begin{bookshortanswer}
+如果采用的是动态重定位（即指令中给定的是逻辑地址），那么，执行指令过程中如果进行内存访问，则总是先要进行逻辑地址到物理地址的转换。如果采用的是静态重定位（即指令中已经给出了物理地址），则内存访问时不需要进行逻辑地址到物理地址的转换。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{逻辑地址到物理地址的转换是由硬件实现的还是软件实现的？}
+\begin{bookshortanswer}
+动态重定位方式下，由专门的存储器管理部件（MMU）实现逻辑地址到物理地址的转换。静态重定位方式下，由链接程序或加载程序实现地址转换。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{快表（TLB）在主存还是在高速缓存中？}
+\begin{bookshortanswer}
+主存是由慢速的 DRAM 芯片实现的，为了尽量避免到主存访问页表，通常把最近经常访问的页表项放到一个特殊的高速缓存（由快速的 SRAM 实现）中，这个存放若干页表项的特殊 cache 称为快表（TLB）。所以，快表在高速缓存中。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{CPU 执行指令进行一次存储访问操作要存取几次内存？}
+\begin{bookshortanswer}
+在具有 cache 并采用动态重定位存储管理的系统中，其大致过程如下：
+\begin{bookmemoryworkflow}
+\bookmemstage{orgCh07MemoryAccessTLB} 根据虚页号查快表，若快表中有对应页的页表项，则取出页框号形成物理地址，转\bookmemstageref{orgCh07MemoryAccessCache}；若快表中不存在对应页的页表项，则发生 TLB 缺失，转\bookmemstageref{orgCh07MemoryAccessWalk}。
+\bookmemstage{orgCh07MemoryAccessCache} 判断物理地址中的标记是否和 cache 中标记相等并且有效位是否为 1，若是，则 cache 命中，从 cache 取数或写数据到 cache（直写方式同时也写主存）；若不是，则发生 cache 缺失，转\bookmemstageref{orgCh07MemoryAccessFill}。
+\bookmemstage{orgCh07MemoryAccessWalk} {\fontsize{10.9pt}{16.35pt}\selectfont 当 TLB 缺失时，根据页表基址寄存器的值和虚页号找到主存中的页表项，判断有效位是否为 1，若是，则说明该页在主存中，把该页的页表项装入 TLB 中，并取出页框号形成物理地址，转\bookmemstageref{orgCh07MemoryAccessCache}；若不是，则说明该页不在主存中，发生了缺页异常。此时，需要调出操作\par}

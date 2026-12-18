@@ -1,0 +1,18 @@
+\NewDocumentEnvironment{orgcoverpage}{}{%
+  \thispagestyle{empty}\noindent\null
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]}
+  {\end{tikzpicture}\par\clearpage}
+\newcommand{\orgmark}[4]{\node[anchor=north west,inner sep=0pt] at (#2,#3){\includegraphics[width=#4mm]{front/cover-assets/#1.png}};}
+\newcommand{\orgtocline}[3]{%
+  \noindent\hyperref[#1]{#2}\leaders\hbox{\thinspace.\thinspace}\hfill\hyperref[#1]{#3}\par}
+\newcommand{\orgtocplain}[2]{\noindent #1\leaders\hbox{\thinspace.\thinspace}\hfill #2\par}
+\NewCommandCopy{\orgfinalchapter}{\chapter}
+\RenewDocumentCommand{\chapter}{s o m}{%
+  \IfBooleanTF{#1}{\orgfinalchapter*{#3}}{%
+    \IfValueTF{#2}{\orgfinalchapter[#2]{#3}}{\orgfinalchapter{#3}}%
+    \label{org-final-ch:\arabic{chapter}}}}
+\NewCommandCopy{\orgfinalsection}{\section}
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}{\orgfinalsection*{#3}}{%
+    \IfValueTF{#2}{\orgfinalsection[#2]{#3}}{\orgfinalsection{#3}}%
+    \label{org-final-sec:\thesection}}}

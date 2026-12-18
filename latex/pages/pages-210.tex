@@ -1,0 +1,48 @@
+% PDF physical 218; printed 210. Exercise 9 concludes, exercise 10 includes three source snippets.
+\noindent 址位数为 30 位。主存地址中标记有 \(30-9-7=14\) 位。综上所述，主存地址共有以下三个字段：高 14 位为标记，中间 9 位为行索引，低 7 位为块内地址。
+\item 因为直接映射不考虑替换算法，所以 cache 行中没有用于替换的控制位；因为采用直写方式，所以，cache 行中也没有修改位。每个 cache 行中包含 1 位有效位、14 位标记位和 128B 的数据，因此，cache 总容量为 \(512\times(1+14+128\times8)=519.5\mathrm{Kb}\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ10]
+对于数据的访问，分别给出具有下列要求的程序或程序段的示例。
+\begin{booklabparts}
+\item 空间局部性和时间局部性都好。
+\item 时间局部性好，空间局部性差。
+\item 空间局部性好，时间局部性差。
+\item 时间局部性和空间局部性都差。
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+对于按行优先存放在内存的多维数组，如果按列优先访问数组元素，则空间局部性就差；如果在一个循环体中某个数组元素只被访问一次，则时间局部性就差。假定二维数组 \texttt{a[1000][1000]} 按行优先存放在内存，以下给出的 4 个程序片段用于对数组 a 进行相应的处理，它们具有相同的功能，但数组访问的时间局部性和空间局部性截然不同（不考虑编译器的优化）。
+\begin{booklabparts}
+\item 时间局部性和空间局部性都好的程序片段：
+\begin{bookcachecode}
+for(i=0; i<1000; i++)
+    for(j=0; j<1000; j++){
+        sum=sum+a[i][j];
+        product=product*a[i][j];
+        square=square+a[i][j]*a[i][j];
+    }
+\end{bookcachecode}
+\item 时间局部性好，空间局部性差的程序片段：
+\begin{bookcachecode}
+for(j=0; j<1000; j++)
+    for(i=0; i<1000; i++){
+        sum=sum+a[i][j];
+        product=product*a[i][j];
+        square=square+a[i][j]*a[i][j];
+    }
+\end{bookcachecode}
+\item 空间局部性好，时间局部性差的程序片段：
+\begin{bookcachecode}
+for(i=0; i<1000; i++)
+    for(j=0; j<1000; j++)
+        sum=sum+a[i][j];
+for(i=0; i<1000; i++)
+    for(j=0; j<1000; j++)
+        product=product*a[i][j];
+for(i=0; i<1000; i++)
+    for(j=0; j<1000; j++)
+        square=square+a[i][j]*a[i][j];
+\end{bookcachecode}
+\end{booklabparts}

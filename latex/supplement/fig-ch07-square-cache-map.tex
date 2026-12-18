@@ -1,0 +1,22 @@
+% Fig. 7.6: six mappings explicitly visible in the scan.
+\begin{tikzpicture}[x=1mm,y=-.90mm,>=latex,line width=.36pt,
+                  font=\fontsize{9.1pt}{10.5pt}\selectfont]
+  \node[anchor=west,inner sep=0pt] at (0,-4.3){cache行号};
+  \node[anchor=west,inner sep=0pt] at (124,-4.3){主存块号};
+  \draw (17,0) rectangle (51,41.2);
+  \draw (84,0) rectangle (122,72.1);
+  \foreach \i in {1,...,7}{\draw (17,{5.15*\i})--(51,{5.15*\i});}
+  \foreach \i in {1,...,13}{\draw (84,{5.15*\i})--(122,{5.15*\i});}
+  \foreach \r/\c in {0/0,1/1,2/2,3/3,4/4,5/5,7/15}{%
+    \node[anchor=west,inner sep=0pt] at (7,{5.15*(\r+.5)}){\c\#};}
+  \node[anchor=west,inner sep=0pt] at (8,{5.15*6.5}){$\vdots$};
+  \node[inner sep=0pt] at (34,{5.15*6.5}){$\vdots$};
+  \foreach \r/\a/\b/\c/\blk in {0/0/0/1/100,1/0/2/3/101,2/0/4/5/102,3/0/6/7/103,4/1/0/1/104,6/3/0/1/112,7/3/2/3/113,8/3/4/5/114,10/7/0/1/128,11/7/2/3/129,12/7/4/5/130,13/7/6/7/131}{%
+    \node[inner sep=0pt] at (103,{5.15*(\r+.5)}){square[\a][\b]/ [\a][\c]};
+    \node[anchor=west,inner sep=0pt] at (125,{5.15*(\r+.5)}){\blk\#};}
+  \foreach \r in {5,9}{%
+    \node[inner sep=0pt] at (103,{5.15*(\r+.5)}){$\vdots$};
+    \node[anchor=west,inner sep=0pt] at (128,{5.15*(\r+.5)}){$\vdots$};}
+  \foreach \from/\dest in {0/4,1/5,6/0,7/1,12/2,13/3}{%
+    \draw[->] (84,{5.15*(\from+.5)})--(51,{5.15*(\dest+.5)});}
+\end{tikzpicture}

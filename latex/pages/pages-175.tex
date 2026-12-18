@@ -1,0 +1,34 @@
+% PDF physical 183; printed 175. Remaining 7th exercise, 8th, first lines of 9th.
+\begin{booklabparts}[4]
+\item 对于第 7 条指令“j loop”，假定更新 PC 的操作在“执行（Ex）”段进行，则流水线会被阻塞几个时钟周期？需要在何处、加入几条 nop 指令才可消除该控制冒险？假定更新 PC 的操作在译码（ID）段进行，则流水线又将被阻塞几个时钟周期？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 发生数据相关的是：第 1 和第 2 条指令之间关于 \$t1，第 2 和第 3 条指令之间关于 \$t1，第 3 和第 4 条指令之间关于 \$t1，第 4 和第 5 条指令之间关于 \$t0，以及第 6 和第 1 条指令之间关于 \$s3。此外，第 5 和第 7 条指令的执行都会发生控制相关。
+\item 对于数据冒险，如果不采用“转发”，而是简单地通过加入 nop 指令来避免冒险的话，那么应该在第 2、3、4、5 条指令前各加两条 nop 指令，以消除数据相关；对于第 6 条和第 1 条指令之间的数据相关，则可通过在第 7 条“j loop”指令后面加一条或两条 nop 指令消除（这样同时还能解决第 7 条“j loop”指令的控制冒险）；为解决数据冒险，共需加 13 或 14 条 nop 指令，大大增加了程序的长度，并极大地降低了指令执行效率。数据冒险在多数情况下可通过“转发”来解决，此处，第 2、3、4 条指令所需的操作数可通过“转发”得到，无须加 nop 指令。第 5 条指令所需的操作数 \$t0 是 load-use 冒险，不能用“转发”解决问题，需要在第 5 条指令前加一条 nop 指令，或通过硬件将第 5 条指令的执行阻塞 1 个时钟周期。
+\item 对于分支冒险，若检测结果是否为“零”并更新 PC 的操作在访存（Mem）段进行，则分支延迟损失时间片（分支延迟槽）为 3，此时在第 5 条分支指令后加 3 条 nop 指令，或从硬件上使分支指令后面一条指令的执行阻塞 3 个时钟周期。若检测结果是否为“零”并更新 PC 的操作在执行（Ex）段进行，则分支延迟损失时间片（分支延迟槽）为 2。
+\item 假定“j loop”指令更新 PC 的操作在执行（Ex）段进行，则流水线将被阻塞 2 个时钟周期，此时，需要在 jump 指令后加 2 条 nop 指令才能消除该控制冒险。假定更新 PC 的操作在译码（ID）段进行，则流水线只被阻塞 1 个时钟周期。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ08]
+假定有一个程序共 1000 条指令，其指令序列为 lw，add，lw，add，…。add 指令仅依赖它前面的 lw 指令，而 lw 指令也仅依赖它前面的 add 指令。寄存器写口和寄存器读口分别在一个时钟周期的前、后半个周期内独立工作。请回答下列问题：
+\begin{booklabparts}
+\item 在带转发的 5 段流水线中执行该程序，其 CPI 为多少？
+\item 在不带转发的 5 段流水线中执行该程序，其 CPI 为多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 若流水线中有“转发”逻辑，并且寄存器写口和寄存器读口分别在一个时钟周期的前、后半个周期内工作，则只存在 lw 指令和 add 指令之间的一个 load-use 数据冒险，因此，每个 lw 指令和 add 指令之间有一次流水线阻塞，即每一对 lw 和 add 指令需要用 3 个时钟周期完成，因而 CPI 为 1.5。
+\item 若流水线中没有“转发”逻辑，而寄存器写口和寄存器读口分别在一个时钟周期的前、后半个周期内工作，则在每两条相邻指令之间都会有两个周期的阻塞，这样每条指令相当于都要有 3 个时钟周期才能完成，因而 CPI 为 3。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ09]
+假定在一个如\bookfigref{orgCh06PipelineForward}所示的带“转发”功能的 5 段流水线中执行以下指令序列，则怎样调整以下指令序列才能使其性能达到最好？
+\begin{bookmipslisting}
+\bookmipslabelrow{orgCh06LabQ09LineA}{}{lw}{\$2, 100(\$6)}{}
+\bookmipslabelrow{orgCh06LabQ09LineB}{}{add}{\$2, \$2, \$3}{}
+\end{bookmipslisting}

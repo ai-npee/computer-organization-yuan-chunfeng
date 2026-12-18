@@ -1,0 +1,45 @@
+算结果发生溢出，当发生阶码下溢时，运算结果近似为 0。
+\item 浮点乘除运算：尾数用原码小数的乘/除运算实现，阶码用移码加减运算实现，需要对结果进行规格化、舍入和溢出判断。
+\end{booksubparts}
+\end{booksummaryitem}
+\end{booksection}
+
+\begin{booksection}{基本术语解释}
+\begin{bookterm}{逻辑移位}{logical shift}
+逻辑移位是对无符号数进行的移位，把无符号数看成一个逻辑数进行移位操作。左移时，高位移出，低位补 0；右移时，低位移出，高位补 0。
+\end{bookterm}
+\begin{bookterm}{算术移位}{arithmetic shift}
+算术移位是对带符号整数进行的，移位前后符号位不变。移位时，符号位不动，只是数值部分进行移位。左移时，高位移出，末位补 0，移出非符时，发生溢出。右移时高位补符，低位移出。移出时进行舍入操作。
+\end{bookterm}
+\begin{bookterm}{循环（逻辑）移位}{rotating shift}
+循环移位是一种逻辑移位，移位时把高（低）位移出的一位送到低（高）位，即：左移时，各位左移一位，并把最左边的位移到最右边；右移时，各位右移一位，并把最右边的位移到最左边。
+\end{bookterm}
+\begin{bookterm}{扩展操作}{extending}
+在计算机内部，有时需要将一个取来的短数扩展为一个长数，此时要进行填充（扩展）处理。有“零扩展”和“符号扩展”两种。
+\end{bookterm}
+\begin{bookterm}{零扩展}{zero extending}
+对无符号整数进行高位补 0 的操作称为“零扩展”。
+\end{bookterm}
+\begin{bookterm}{符号扩展}{sign extending}
+对补码整数在高位直接补符的操作称为“符号扩展”
+\end{bookterm}
+\begin{bookterm}{扩展器}{extender}
+进行扩展（填充）操作的部件，一般输入为 \(n\) 位，输出为 \(2n\) 位。
+\end{bookterm}
+\begin{bookterm}{半加器}{half adder}
+只考虑本位两个加数而不考虑低位进位来生成本位和的一位加法器。
+\end{bookterm}
+\begin{bookterm}{全加器}{full adder, (3, 2)adder}
+不仅考虑本位两个加数，而且考虑低位进位来生成本位和的一位加法器。
+\end{bookterm}
+\begin{bookterm}{加法器}{adder}
+能进行 \(n\) 位加法运算的部件。
+\end{bookterm}
+\begin{bookterm}{行波进位}{ripple carry}
+在进行 \(n\) 位加法运算时，低位向高位的进位采用像“行波”一样串行传递的方式。
+\end{bookterm}
+\begin{bookterm}{行波进位加法器}{ripple carry adder}
+也称为串行进位加法器，它通过 \(n\) 个全加器按照串行方式连起来实现。进位方式采用行波进位。
+\end{bookterm}
+\begin{bookterm}{先行进位}{Carry LookAhead, CLA}
+通过引入进位生成和进位传递两个进位辅助函数，使得加法器的各个进位之间相互独%

@@ -1,0 +1,31 @@
+% PDF physical 154; printed 146.
+\begin{bookbitdiagram}
+\bookbitfield{31}{26}{001111}
+\bookbitfield{25}{21}{00000}
+\bookbitfield{20}{16}{rt}
+\bookbitfield{15}{0}{Imm16}
+\end{bookbitdiagram}
+其功能是将立即数 Imm16 送到 rt 寄存器的高 16 位，低 16 位补 0。若使\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的多周期数据通路也能执行 lui 指令，则如何修改该多周期数据通路？需要增加什么控制信号？该指令对应的时钟周期数是多少？除取指周期和译码/取数周期外的其他周期中控制信号的取值是什么？
+\begin{bookanalysisfull}[tight]
+lui 指令采用 I-型指令格式，\(\mathrm{rs}=\$0\)。因此，该指令的功能可以描述成 \(\mathrm R[\mathrm{rt}]\gets\mathrm R[\$0]+\mathrm{Imm16}\times2^{16}\)。因此，只要在\bookcontextfig{orgCh05FigureMultiCycle}{5.6}中对原扩展器稍加修改，然后借助 I-型运算类指令数据通路就可实现 lui 指令。具体修改如下。
+\begin{booksubparts}
+\item 修改原扩展器，使其具有高位零扩展、高位符号扩展和低位零扩展三种扩展功能。
+\item 控制信号 EXTop 从原来的 1 位扩展为 2 位，用于控制扩展器进行三种扩展操作。可以定义 \(\mathrm{EXTop}=01\) 时进行高位零扩展，\(\mathrm{EXTop}=10\) 时进行高位符号扩展，\(\mathrm{EXTop}=11\) 时进行低位零扩展。
+\end{booksubparts}
+该指令的执行过程同 I-型运算类指令，因此，与 ori 指令类似，其时钟周期数为 4。第 3 个时钟周期各控制信号取值为：\(\mathrm{ALUSelA}=1\)，\(\mathrm{ALUSelB}=10\)，\(\mathrm{ALUOp}=\mathrm{add}\)，\(\mathrm{EXTop}=11\)，\(\mathrm{MemtoReg}=\mathrm{RegDst}=\mathrm{RegWr}=\mathrm{PCWr}=\mathrm{PCWrCond}=\mathrm{IRWr}=\mathrm{MemWr}=\mathrm{BrWr}=\mathrm{R\text{-}type}=0\)，其余任意；第 4 个时钟周期各控制信号取值为：\(\mathrm{ALUSelA}=\mathrm{RegWr}=1\)，\(\mathrm{ALUSelB}=10\)，\(\mathrm{ALUOp}=\mathrm{add}\)，\(\mathrm{EXTop}=11\)，\(\mathrm{MemtoReg}=\mathrm{RegDst}=\mathrm{PCWr}=\mathrm{PCWrCond}=\mathrm{IRWr}=\mathrm{MemWr}=\mathrm{BrWr}=\mathrm{R\text{-}type}=0\)，其余任意。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ15]
+假定\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的多周期数据通路中寄存器堆只有一个读口和一个写口，若要完成和原数据通路相同的功能，则需要对图中原数据通路作哪些修改？与之对应的有限状态机又如何修改？每条指令的时钟周期数有什么变化？
+\begin{bookanalysisfull}[tight]
+如果\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的多周期数据通路中寄存器堆改成只有一个读口，那么，原来可以同时读数据到 A 寄存器和 B 寄存器，现在只能先读一个到 A，再读一个到 B。
+
+由于 A 和 B 两个寄存器共用一个读地址端口，所以在读地址端口的输入端要加一个多路选择器及其控制信号 RegRead，用于选择读地址口是 rs 还是 rt。可以定义当 \(\mathrm{RegRead}=0\) 时读口地址为 rs，当 \(\mathrm{RegRead}=1\) 时读口地址为 rt。
+
+由于只有一个读数据端口，该端口的数据可能被送到 A，也可能被送到 B，所以读数据端口的输出同时连到 A 和 B 的输入端，并增加一个控制信号 AWr，可以定义当 \(\mathrm{AWr}=1\) 时将端口数据送 A，在 \(\mathrm{AWr}=0\) 时将端口数据送 B。因此，在数据通路中，AWr 信号直接连到 A 的“写使能”线，而将 AWr 信号取反后连到 B 的“写使能”线。
+
+由于每个时钟周期只能读取一个操作数，修改后的数据通路不能像原先的数据通路那样，在第 2 个周期（译码/取数周期）中同时读取 rs 和 rt，必须修改相应的有限状态机。可以有以下三种修改方式。
+\begin{booksubparts}
+\item 将原来的译码/取数周期再分成两个周期，分别读 rs 到 A 和读 rt 到 B，并在其中一个周期中投机完成转移目标地址计算。这样，每条指令的执行都多了一个时钟周期。
+\item 在原来的译码/取数周期中先读 rs 到 A，对于 R-型和 Branch 类指令，再增加一个%

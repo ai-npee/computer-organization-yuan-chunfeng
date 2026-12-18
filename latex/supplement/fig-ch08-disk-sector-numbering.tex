@@ -1,0 +1,27 @@
+\begingroup
+\newcommand\orgChEightSector[3]{%
+  \pgfmathsetmacro{\orgarcstart}{#1-18.5}%
+  \pgfmathsetmacro{\orgarcend}{#1+18.5}%
+  \path[fill=black!53,draw=black!78,line width=.66pt]
+   (\orgarcstart:#2) arc[start angle=\orgarcstart,end angle=\orgarcend,radius=#2]
+   -- (\orgarcend:#3) arc[start angle=\orgarcend,end angle=\orgarcstart,radius=#3] -- cycle;}
+\newcommand\orgChEightDisk[4]{%
+  \node[inner sep=0pt,outer sep=0pt] at (0,28){\phantomsection\label{#3}};
+  \foreach \num[count=\spoke from 0] in {#1}{%
+    \pgfmathsetmacro{\organgle}{90-45*\spoke}%
+    \orgChEightSector{\organgle}{18.3mm}{21.4mm}%
+    \node[inner sep=0pt] at (\organgle:25.2mm){\num};}
+  \foreach \num[count=\spoke from 0] in {#2}{%
+    \pgfmathsetmacro{\organgle}{90-45*\spoke}%
+    \orgChEightSector{\organgle}{13.4mm}{15.9mm}%
+    \node[inner sep=0pt] at (\organgle:10.7mm){\num};}
+  \node[inner sep=0pt] at (0,-31){#4};}
+\begin{tikzpicture}[scale=.82,transform shape,x=1mm,y=1mm,font=\fontsize{9.4pt}{11.1pt}\selectfont]
+  \begin{scope}[xshift=-35mm]
+    \orgChEightDisk{0,1,2,3,4,5,6,7}{8,9,10,11,12,13,14,15}{orgCh08FigDiskSectorContiguous}{(a) 连续编号}
+  \end{scope}
+  \begin{scope}[xshift=35mm]
+    \orgChEightDisk{0,3,6,1,4,7,2,5}{8,11,14,9,12,15,10,13}{orgCh08FigDiskSectorInterleaved}{(b) 交叉编号}
+  \end{scope}
+\end{tikzpicture}
+\endgroup

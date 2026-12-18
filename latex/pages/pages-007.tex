@@ -1,0 +1,33 @@
+\begin{bookterm}{CPU 性能}{CPU performance}
+通常用用户 CPU 时间来表示 CPU 性能。
+\end{bookterm}
+\begin{bookterm}{时钟周期}{clock cycle, tick, clock tick, clock}
+所有计算机执行指令的过程都是分成若干步骤和相应的动作来完成的，每一步动作都要有相应的控制信号进行控制，这些控制信号何时发出、作用时间多长，都要有相应的定时信号进行同步。因此，CPU 必须能够获得用于同步的时钟定时信号，也就是 CPU 的主脉冲信号，其宽度称为时钟周期。
+\end{bookterm}
+\begin{bookterm}{时钟频率}{clock rate, 主频}
+CPU 的主频就是 CPU 的主脉冲时钟信号的频率，是 CPU 时钟周期的倒数。
+\end{bookterm}
+\begin{bookterm}{CPI}{Cycle Per Instruction}
+衡量 CPU 性能的一种基本参数，它表示执行一条指令所需的平均时钟周期个数。
+\end{bookterm}
+\begin{bookterm}{基准测试程序}{benchmark}
+是专门用来进行性能评价的一组程序，这些程序能够很好地反映机器在运行实际负载时的性能。可以在不同机器上运行相同的基准测试程序来比较不同机器的运行时间，从而比较其性能。
+\end{bookterm}
+\begin{bookterm}{SPEC 基准测试程序集}{SPEC benchmark}
+系统性能评价标准 SPEC（System Performance Evaluation Cooperative）是一个应用最广泛，也是最全面的对 CPU 性能进行评测的基准程序集。分整数程序集 SPECint 和浮点程序集 SPECfp 等。
+\end{bookterm}
+\begin{bookterm}{SPEC 比值}{SPEC ratio}
+将测试程序在 Sun SPARCstation 上运行时的执行时间除以该程序在测试机器上的执行时间所得到的比值。比值越大，机器的性能越好。
+\end{bookterm}
+\begin{bookterm}{阿姆代尔定律}{Amdahl's law}
+主要内容是：系统优化某部件所获得的系统性能的改善程度取决于该部件被使用的频率或所占总执行时间的比例。该定律很好地刻画了改善“系统瓶颈”性能的重要性。
+\end{bookterm}
+\begin{bookterm}{MIPS}{Million Instructions Per Second}
+用来衡量单位时间内执行指令的条数，具体是指每秒钟执行多少百万条指令。
+\end{bookterm}
+\begin{bookterm}{加法指令执行速度}{add instruction execution speed}
+最早用来衡量计算机性能的指标是完成单个运算（如加法运算）指令所需要的时间。当时大多数指令的执行时间是相同的，加法指令能反映乘、除等运算，而其他指令的时间也大体与加法指令相当，故加法指令的速度有一定的代表性。计量单位为 KIPS（每秒千条指令）和 MIPS（每秒百万条指令）。
+\end{bookterm}
+\begin{bookterm}{平均指令执行时间}{average instruction execution time}
+也称等效指令速度法或 Gibson 混合法。随着计算机的发展，不同指令所需的执行时间差别越来越大，人们就根据等效指令速度法通过统计各类指令在程序中所占比例进行折算。设某类指令 \(i\) 在程序中所占比例为 \(w_i\)，执行时间为 \(t_i\)，则等效指令的执行时间为：\(T=w_1\times t_1+w_2\times t_2+\cdots+w_n\times t_n\)（\(n\) 为指令种类数）。如果指令执行时间用时钟周期数来衡量，平均指令执行时间就是平均 CPI。对平均指令执行时间求倒数能够得到平均 MIPS 值。
+\end{bookterm}

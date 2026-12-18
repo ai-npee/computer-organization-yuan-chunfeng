@@ -1,0 +1,40 @@
+% PDF physical 186; printed 178. Exercise 12, observed one-bit prediction routes, exercise 13 begins.
+分支指令 4（B4）：T - T - T - N - T。
+
+分支指令 5（B5）：T - T - N - T - T - N - T。
+
+假定各个分支指令在每次模块执行过程中实际执行情况都一样，并且动态预测时，每个分支指令都有各自的预测表项，每次执行时的初始预测位都相同。请给出以下几种预测方案的预测准确率。
+\begin{booklabparts}
+\item 静态预测，总是预测转移（taken）。
+\item 静态预测，总是预测不转移（not taken）。
+\item 一位动态预测，初始预测转移（taken）。
+\item 两位动态预测，初始预测弱转移（taken）。
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+预测准确率＝预测正确次数/总预测次数\(\times100\%\)。以下 R 表示正确预测次数，W 表示错误预测次数。
+\begin{booklabparts}
+\item B1：R-3，W-0；B2：R-0，W-4；B3：R-3，W-3；B4：R-4，W-1；B5：R-5，W-2。预测准确率 60\%。
+\item B1：R-0，W-3；B2：R-4，W-0；B3：R-3，W-3；B4：R-1，W-4；B5：R-2，W-5。预测准确率 40\%。
+\item 根据主教材的图 6.21 所示的状态转换图，可以得到各分支点的预测情况如下：
+
+B1：R-3，W-0；B2：R-3，W-1；B3：R-1，W-5；B4：R-3，W-2；B5：R-3，W-4。预测准确率 52\%。
+
+具体每次的预测结果如\bookfigref{orgCh06BranchPredictOneBit}所示。
+\begin{booklabfigure}{一位动态预测（初始预测为转移）的预测情况}{orgCh06BranchPredictOneBit}
+\input{assets/fig-ch06-predictor-one-bit}
+\end{booklabfigure}
+\item 根据主教材的图 6.23 所示的状态转换图，可以得到各分支点的预测情况如下：
+
+B1：R-3，W-0；B2：R-3，W-1；B3：R-3，W-3；B4：R-4，W-1；B5：R-5，W-2。预测准确率 72\%。
+
+具体每次的预测结果如\bookfigref{orgCh06BranchPredictTwoBit}所示。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ13]
+对于以下 MIPS 指令序列：
+\begin{booklooplisting}
+\booklooprow{Loop:}{lw}{\$2, 100(\$6)}
+\booklooprow{}{add}{\$3, \$2, \$7}
+\end{booklooplisting}

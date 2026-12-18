@@ -1,0 +1,33 @@
+% PDF physical 240, printed 232.
+\noindent 相应的扇区。读写数据时可能会以多个扇区为单位进行传输。
+\end{bookterm}
+\begin{bookterm}{道密度}{track density}\phantomsection\label{orgCh08TermTrackDensity}
+沿磁盘半径方向单位长度上的磁道数称为道密度。道密度的单位是道/英寸（英文表示为 tpi，是 track per inch 的缩写）或道/毫米（tpm）。道密度是相邻磁道间距的倒数。
+\end{bookterm}
+\begin{bookterm}{位密度}{bit density}\phantomsection\label{orgCh08TermBitDensity}
+沿磁道方向上单位长度所记录的二进制信息位叫位密度或线密度，早期的磁盘，每个磁道所含信息量一样。这样的磁盘因为每个磁道的周长不同，使得每个磁道的位密度也不同。一般磁盘的位密度是指最内圈上的位密度。单位是位/英寸或位/毫米（英文表示为 bpi 或 bpm）。现在也有一些磁盘的磁道采用固定位密度方式，因而在外圈的磁道上可以比内圈的磁道上多记录一些信息。
+\end{bookterm}
+\begin{bookterm}{磁盘平均存取时间}{average access time}\phantomsection\label{orgCh08TermDiskAccessTime}
+操作系统必须通过三个步骤对磁盘进行操作：寻道（seek）、旋转（rotation）、读写数据。因为读写数据所用时间相对于前两个操作而言可以忽略不计，所以，通常将前两个操作时间的平均值之和称为磁盘平均存取时间。即平均存取时间等于平均寻道时间加平均旋转时间。
+\end{bookterm}
+\begin{bookterm}{平均寻道时间}{average seek time}\phantomsection\label{orgCh08TermSeekTime}
+移动磁头使磁头定位到要读写的磁道上的操作称为寻道（seek）。平均寻道时间取决于相邻两道之间的寻道时间，称为道间移动时间，工业上也把它称为最小寻道时间。平均寻道时间有很多种测量方法，最简单的方法就是把最长寻道时间除以 2。最长寻道时间就是从最内（外）移过所有磁道到最外（内）的时间。
+\end{bookterm}
+\begin{bookterm}{平均旋转时间}{average rotational latency/delay}\phantomsection\label{orgCh08TermRotationalLatency}
+磁头定位在要读写的磁道后，磁盘开始旋转直到磁头正好落在要读写的数据上方，通常把完成这个过程的时间称为旋转（等待）时间。平均旋转时间是磁盘转一圈的时间的一半。
+\end{bookterm}
+\begin{bookterm}{传输时间}{transfer time}\phantomsection\label{orgCh08TermDiskTransferTime}
+当磁头正好落在要读写数据的起点后，就开始读/写数据，磁盘读/写一块数据（即一个扇区）的时间为传输时间。它是扇区大小、旋转速度、磁道上位密度的函数。
+\end{bookterm}
+\begin{bookterm}{磁盘数据传输率}{transfer rate}\phantomsection\label{orgCh08TermDiskTransferRate}
+分为外部数据传输率和内部数据传输率两种。外部数据传输率指主机接口从（向）硬盘缓存读出（写入）数据的速度；内部数据传输率指磁头定位在要读写的数据块的始端后，单位时间内连续从磁道中读出或写入的二进制数据的位数。
+\end{bookterm}
+\begin{bookterm}{磁盘控制器}{disk controller}\phantomsection\label{orgCh08TermDiskController}
+指用来控制磁盘进行数据读写，并控制数据在磁盘和主存间进行传输的部件。因此，一次磁盘读写操作除了寻道、旋转、传输三个操作时间以外，还要加上磁盘控制器所用的时间。
+\end{bookterm}
+\begin{bookterm}{廉价磁盘冗余阵列}{Redundant Arrays of Inexpensive Disk, RAID}\phantomsection\label{orgCh08TermRAID}
+将多个独立操作的磁盘按某种方式组织成磁盘阵列，以增加容量，利用类似于主存中的多体交叉技术，将数据存储在多个盘上，通过使这些盘并行工作来提高数据传输速度，并用冗余磁盘技术提高系统可靠性。
+\end{bookterm}
+\begin{bookterm}{总线}{bus}\phantomsection\label{orgCh08TermBus}
+是共享的信息传输介质，用于连接若干设备，由一组传输线组成，信息通过这组传输线%
+% p233 continues the definition.

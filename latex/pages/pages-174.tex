@@ -1,0 +1,38 @@
+% PDF physical 182; printed 174. Sixth solution continued, seventh exercise.
+\noindent 执行上述指令序列，则第 5 个时钟周期内各条指令的执行情况如下。
+
+第 1 条指令在写回（Wr）段，寄存器 \$t1 将被写入。
+
+第 2 条指令在访存（Mem）段，sub 指令进行的是空操作；在转发检测单元中，因为流水段寄存器 Ex/Mem 中的目的寄存器 RegRd 为 \$t2，流水段寄存器 ID/Ex 中的源寄存器 Rs 也为 \$t2，同时，流水段寄存器 Ex/Mem 中的 RegWr 控制信号为 1，所以检测到转发条件满足，因而，此时 sub 指令在上一个时钟周期中的执行结果（在流水段寄存器 Ex/Mem 中的 ALU 输出结果）正被回送到 ALU 的输入端。
+
+第 3 条指令在执行（Ex）段，ALU 正在执行 add 操作，进行地址运算，ALU 输出结果将被写入流水段寄存器 Ex/Mem 中。
+
+第 4 条指令在译码/取数（ID）段，寄存器 \$t0 和 \$s2 的内容正被读出；在 load-use 冒险检测单元中，因为流水段寄存器 IF/ID 中源操作数寄存器 Rs 为 \$t0，流水段寄存器 ID/Ex 中目的操作数寄存器 Rt 也为 \$t0，同时，因为上条指令是 lw，故流水段寄存器 ID/Ex 中的 MemRead 控制信号为 1，所以在该阶段检测到 load-use 冒险条件满足，此时，需要进行 load-use 冒险处理，在流水线中插入一个“气泡”，将指令的执行阻塞一个时钟周期。包括以下三个步骤：\begin{bookinlineitems}
+\item 将流水段寄存器 ID/Ex 中的控制信号全部清零，以保证第 4 条指令被阻塞一个时钟周期执行；
+\item 将流水段寄存器 IF/ID 中的指令维持不变，以保证第 4 条指令重新译码后执行；
+\item 将 PC 的值维持不变，以保证根据 PC 的值重新取出第 5 条指令。
+\end{bookinlineitems}
+
+第 5 条指令在取指（IF）段，指令正被读出，将要送到流水段寄存器 IF/ID 的输入端。因为之前发生了 load-use 数据冒险，所以该指令将在随后的第 6 个时钟周期内重新被读出。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ07]
+以下是一段 MIPS 指令序列：
+\begin{bookmipslisting}
+\bookmipsrow{loop:}{add}{\$t1, \$s3, \$s3}{}
+\bookmipsrow{}{add}{\$t1, \$t1, \$t1}{}
+\bookmipsrow{}{add}{\$t1, \$t1, \$s6}{}
+\bookmipsrow{}{lw}{\$t0, 0(\$t1)}{}
+\bookmipsrow{}{bne}{\$t0, \$s5, exit}{}
+\bookmipsrow{}{add}{\$s3, \$s3, \$s4}{}
+\bookmipsrow{}{j}{loop}{}
+\bookmipsrow{exit:}{}{}{}
+\end{bookmipslisting}
+
+假定在一个采用“取指、译码/取数、执行、访存、写回”的 5 段流水线中执行上述指令序列，该流水线数据通路中，寄存器写口和寄存器读口分别安排在一个时钟周期的前、后半个周期内独立工作。要求回答下列问题：
+\begin{booklabparts}
+\item 哪些指令之间发生数据相关？哪些指令的执行会发生控制相关？
+\item 如果不采用“转发”技术进行数据冒险处理，那么应该在何处、加入几条 nop 指令才能避免数据冒险？假定采用“转发”技术处理，是否可以完全解决数据冒险？不行的话，需要在发生数据相关的指令前加入几条 nop 指令，才能使这段指令序列的执行避免数据冒险？
+\item 对于第 5 条分支指令引起的控制冒险（分支冒险），假定检测结果是否为“零”并更新 PC 的操作在访存（Mem）段进行，则分支延迟损失时间片（即分支延迟槽）为多少？在何处、加入几条 nop 指令可以消除分支冒险？若检测结果是否为“零”并更新 PC 的操作在执行（Ex）段进行，则分支延迟损失时间片（即分支延迟槽）为多少？
+\end{booklabparts}

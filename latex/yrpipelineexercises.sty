@@ -1,0 +1,22 @@
+% Semantic additions limited to the original pipeline exercise series.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrpipelineexercises}[2026/12/18 streaming choices and instruction rows]
+\RequirePackage{yrcpucontinuation}
+\NewDocumentEnvironment{bookscopedexercises}{m}
+ {\begin{bookselectsection}{#1}
+  \renewcommand*{\theHbookexno}{\theHchapter.\arabic{section}.\arabic{bookexno}}}
+ {\end{bookselectsection}}
+\newlist{yrstreamchoices}{enumerate}{1}
+\setlist[yrstreamchoices]{label=\Alph*.,leftmargin=5.0em,labelwidth=1.05em,labelsep=.35em,align=left,topsep=0pt,parsep=0pt,itemsep=0pt}
+\NewDocumentEnvironment{bookstreamchoices}{}{\begin{yrstreamchoices}}{\end{yrstreamchoices}}
+\newcounter{yrmipsline}
+\NewDocumentEnvironment{bookmipslisting}{O{1} +b}
+ {\begin{bookassembly}\setcounter{yrmipsline}{\numexpr#1-1\relax}
+  \noindent\hspace{4mm}%
+  \begin{tabular}{@{}r@{\hspace{1.1mm}}p{13mm}@{\hspace{1.1mm}}l@{\hspace{1.1mm}}p{38mm}@{\hspace{1.1mm}}p{76mm}@{}}
+  #2
+  \end{tabular}\end{bookassembly}}
+ {}
+\newcommand\bookmipsrow[4]{\stepcounter{yrmipsline}\arabic{yrmipsline} & #1 & #2 & #3 & #4\\}
+\NewDocumentEnvironment{bookselectedanalysis}{}{\par\indent\textbf{【部分题目的答案解析】}\par}{\par}
+\endinput

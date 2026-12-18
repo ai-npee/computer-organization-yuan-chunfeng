@@ -1,0 +1,24 @@
+% PDF physical 158; printed 150: Q20(1) continued.
+\noindent 条指令，否则，对 rs 和 rt 所指内存单元的数据依次比较，直到发生以下情况为止。\yrcircled{1}若存在一对数据不相等，则将不相等的数据所在的内存单元地址分别保存在 rs 和 rt 中，结束执行；\yrcircled{2}若所有数据都相等，则将 0 存放在 rs 中，结束执行。rt1 和 rt2 是临时寄存器，在指令执行过程中，rs、rt、rd、rt1 和 rt2 都会被破坏。
+
+\begin{booksidepanel}{指令执行流程图}{orgCh05FigureBcmpFlow}{assets/fig-ch05-bcmp-flow}
+该指令执行流程如\bookfigref{orgCh05FigureBcmpFlow}所示。
+
+对\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的数据通路和控制信号做以下修改。
+\begin{booksteps}
+\item 在存储器的 Adr 处对原 MUX 进行修改，增加 \(\mathrm R[\mathrm{rs}]\)（在 A 中）和 \(\mathrm R[\mathrm{rt}]\)（在 B 中）两个输入，原控制信号 IorD 改为两位，当 IorD 为 0、1、2 和 3 时，分别将 PC、ALUout、A 和 B 送 Adr 处。
+\item 在寄存器堆的 Ra 处增加一个 MUX，除原来的 rs 外，增加 rt、rd 和 rt1 三个输入端，增加相应的两位控制信号 RdAdd1，当 RdAdd1 为 0、1、2 和 3 时，寄存器读地址分别为 rs、rt、rd 和 rt1。
+\item 在寄存器堆的 Rb 处增加一个 MUX，除原来的 rt 外，另一个输入来自 rt2，增加相应的一位控制信号 RdAdd2，当 RdAdd2 为 0 和 1 时，寄存器读地址分别为 rt 和 rt2。
+\item 在寄存器堆的 Rw 处对原 MUX 进行修改，除了原来的 rt 和 td 外，增加 rs、rt1 和 rt2 三个输入，原控制信号 RegDst 改为 3 位，当 RegDst 为 0、1、2、3、4 时，寄存器写地址分别为 rs、rt、rd、rt1 和 rt2。
+\end{booksteps}
+\end{booksidepanel}
+\begin{booksteps}[start=5]
+\item 在寄存器堆的 Dw 处对原 MUX 进行修改，除了原来的输入以外，增加一个输入端 0，原控制信号 MemtoReg 改为两位，当 MemtoReg 为 0、1 和 2 时，存入寄存器的内容分别为存储器读出数据、ALU 输出结果和 0。
+\item 在 ALU 的 B 输入端处对原 MUX 进行修改，再增加两个输入 0 和 1，以使 ALU 能执行 \(\mathrm R[\mathrm{rd}]-0\) 和 \(\mathrm R[\mathrm{rd}]-1\) 的操作，这样，原控制信号 ALUSelB 改为 3 位，ALUSelB 为 0、1、2、3 时，原先的定义不变，ALUSelB 为 4 和 5 时，ALU 的 B 输入端分别为 0 和 1。
+\end{booksteps}
+根据该指令执行流程，以及相应数据通路和控制信号的定义，得到该指令执行过程对应的状态转换图，如\bookfigref{orgCh05FigureBcmpStates}所示。图中在每个状态内仅给出了关键控制信号的取值，并省略了最初的两个公共状态（取指令周期和译码/取数周期）以及其他指令执行的状态（参看\bookcontextfig{orgCh05FigureMultiStates}{5.7}）。该指令的执行从第 12 状态开始，每个状态按顺序编号，分别为 12、13、…、25。
+
+\bookcontextfig{orgCh05FigureMultiStates}{5.7}对应的原 11 条指令的有限状态机已有 12 个状态和两个分支点。加上该指令的三个分支点，新的有限状态机中有 5 个分支点和 26 个状态，需用 5 位表示状态号，如果用微程序设计方式实现该指令的控制逻辑，每个状态对应一条微指令，那么，微指令地址应该有 5 位，转移控制字段 BrCtr 的位数为 3，其编码及含义如下（Next \(\mu\)addr 为下条微指令地址）：
+\begin{bookclocksteps}
+\bookclockstep{000\qquad Next \(\mu\mathrm{addr}=00000\)}
+\end{bookclocksteps}

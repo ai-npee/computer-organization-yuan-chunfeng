@@ -1,0 +1,45 @@
+% Fig. 6.2, original physical 165: IUnit and IF/ID.
+\begin{tikzpicture}[x=.192mm,y=-.177mm,
+ w/.style={draw=black!82,line width=.46pt},go/.style={w,->,>=latex},
+ tw/.style={w,<->,>=latex},ck/.style={w,dash pattern=on .7pt off .7pt},
+ every node/.style={font=\fontsize{8.6pt}{9.8pt}\selectfont,align=center,inner sep=.35mm}]
+\draw[w,line width=.62pt] (270,156)--(304,156)--(304,182)--(428,182)--(428,156)--(570,156)--(570,182)--(638,182);
+\draw[go] (304,164)--(304,181);
+\draw[go] (570,164)--(570,181);
+\node at (283,172) {Clk};
+\draw[ck] (304,188)--(304,285) (571,188)--(571,277) (313,191)--(313,213) (581,191)--(581,213);
+\draw[tw] (315,205)--(570,205);
+\node at (443,195) {Ifetch};
+\draw[go] (607,205)--(583,205);
+\node[anchor=west] at (607,205) {Reg/Dec};
+\draw[w] (289,289) rectangle (318,363);
+\node[rotate=-90] at (304,326) {PC=16};
+\draw[w] (304,286) circle[radius=.49mm];
+\draw[w] (558,281) rectangle (586,433);
+\node[rotate=-90] at (571,353) {IF/ID};
+\draw[w] (571,278) circle[radius=.49mm];
+\draw[w] (353,222)--(336,228)--(336,253)--(353,261)--cycle;
+\node at (345,231) {1};\node at (345,251) {0};
+\draw[w] (344,213)--(344,224);
+\draw[go] (336,240)--(252,240)--(252,327)--(289,327);
+\draw[w] (476,262)--(507,284)--(507,314)--(476,335)--(476,305)--(483,299)--(476,293)--cycle;
+\node[rotate=-90] at (493,298) {Adder};
+\node at (409,272) {“4”};
+\draw[go] (426,271)--(476,271);
+\draw[go] (318,327)--(476,327);
+\node[anchor=south west] at (325,327) {12};
+\fill[black!82] (425,327) circle[radius=.50mm];
+\draw[go] (425,327)--(425,356);
+\draw[w] (377,356) rectangle (473,436);
+\node at (426,369) {Adr};
+\node at (425,398) {IM};
+\node[anchor=east] at (469,416) {I};
+\draw[go] (473,417)--(558,417);
+\node[anchor=south] at (510,417) {指令};
+\draw[go] (507,299)--(558,299);
+\draw[w] (523,299)--(523,251)--(353,251);
+\fill[black!82] (523,299) circle[radius=.50mm];
+\node[anchor=north west] at (509,303) {PC+4};
+\draw[go] (586,299)--(614,299);
+\draw[go] (586,417)--(614,417);
+\end{tikzpicture}

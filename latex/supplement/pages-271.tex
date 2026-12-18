@@ -1,0 +1,63 @@
+% Physical 279, printed 271. Fig. 8.10 interrupts Q23 answer (3).
+\begin{booklabfigure}{独占查询方式下的 I/O 过程}{orgCh08ExclusivePolling}
+\begin{tikzpicture}[x=.174mm,y=-.177mm,font=\small,line width=.37pt]
+\foreach \Y/\T/\L in {0/1/A,146/2/B,285/3/C}{
+\begin{scope}[shift={(0,\Y)}]
+\node[anchor=north west,inner sep=0] at (0,-12){\phantomsection\label{orgCh08ExclusivePolling\L}\rule{0pt}{1pt}};
+\ifnum\T=2\draw (0,0)--(523,0) (606,0)--(673,0);\draw[densely dashed] (523,0)--(606,0);\else\draw (0,0)--(673,0);\fi
+\ifnum\T=1
+\foreach \x in {0,33,68,103,141,176,310,347,382,465,505,599,636,673}{\draw (\x,-10)--(\x,11);}
+\foreach \x/\c in {15/60,50/60,86/60,328/60,365/60,424/1000,483/60,617/60,656/60}{\node[anchor=north,inner sep=0pt] at (\x,4) {\c};}
+\draw[rounded corners=.7pt] (5,22)--(5,26)--(187,26)--(192,30)--(197,26)--(377,26)--(377,22);
+\node[anchor=north,inner sep=0pt] at (192,34) {周而复始进行状态查询};
+\draw[rounded corners=.7pt] (5,59)--(5,63)--(176,63)--(181,67)--(186,63)--(354,63)--(354,59);
+\node[anchor=north,inner sep=0pt] at (181,71) {20000};
+\node[anchor=north west,inner sep=0pt] at (-8,83) {启动设备};
+\node[anchor=north,inner sep=0pt] at (334,112) {(a) 前两个字节的查询过程};
+\else
+\foreach \x in {0,103,140,176,310,347,382,465,505,599,636,673}{\draw (\x,-10)--(\x,11);}
+\foreach \x/\c in {50/1000,121/60,157/60,328/60,365/60,424/1000,483/60,618/60,655/60}{\node[anchor=north,inner sep=0pt] at (\x,4) {\c};}
+\draw[rounded corners=.7pt] (110,22)--(110,27)--(238,27)--(243,32)--(248,27)--(377,27)--(377,22);
+\node[anchor=north,inner sep=0pt] at (243,38) {周而复始进行状态查询};
+\draw[rounded corners=.7pt] (5,59)--(5,64)--(176,64)--(181,69)--(186,64)--(361,64)--(361,59);
+\node[anchor=north,inner sep=0pt] at (181,74) {20000};
+\node[anchor=north,inner sep=0pt] at (8,85) {就绪};
+\ifnum\T=2
+\node[anchor=north,inner sep=0pt] at (334,112) {(b) 中间996个字节的查询过程};
+\else
+\draw (673,0)--(753,0) (753,-10)--(753,11);
+\node[anchor=north,inner sep=0pt] at (714,4) {1000};
+\node[anchor=north,inner sep=0pt] at (334,114) {(c) 最后两个字节的查询过程};
+\fi\fi
+\foreach \x in {0,382,673}{\draw[->] (\x,17)--(\x,13) (\x,78)--(\x,17);}
+\node[anchor=north,fill=white,inner sep=.5pt] at (387,33) {就绪};
+\draw (364,46)--(364,78);
+\node[anchor=north,inner sep=0pt] at (359,85) {设备完成};
+\ifnum\T=2
+\draw[rounded corners=.7pt] (373,60)--(373,65)--(453,65)--(459,70)--(465,65)--(501,65) (547,65)--(583,65)--(589,70)--(595,65)--(669,65)--(669,60);
+\draw[densely dashed] (501,65)--(547,65);
+\node[anchor=north,inner sep=0pt] at (673,85) {就绪};
+\else
+\ifnum\T=3\def\yrEdge{644}\else\def\yrEdge{669}\fi
+\draw[rounded corners=.7pt] (374,60)--(374,65)--(512,65)--(517,70)--(522,65)--(\yrEdge,65)--(\yrEdge,60);
+\node[anchor=north,inner sep=0pt] at (517,72) {20000};
+\ifnum\T=3\node[anchor=north,fill=white,inner sep=.5pt] at (673,36) {就绪};\draw (653,50)--(653,79);\node[anchor=north,inner sep=0pt] at (650,86) {设备完成};\else\node[anchor=north,inner sep=0pt] at (673,85) {就绪};\fi
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{booklabfigure}
+\noindent 一次中断，每次中断 CPU 所用时钟周期数为 \(2+1200=1202\)，因此 CPU 用在该设备的 I/O 操作上的时间为 \(1000\times1202\times1=1202000\mathrm{ns}=1.202\mathrm{ms}\)，占整个 CPU 时间的百分比至少为 \(1.202/20=6.01\%\)。
+\begin{booklabfigure}{中断方式下的 I/O 过程}{orgCh08IoInterruptTiming}
+\begin{tikzpicture}[x=.185mm,y=-.185mm,font=\small,line width=.4pt]
+\draw (0,0)--(677,0);\draw[densely dashed] (677,0)--(724,0);
+\foreach \x in {0,22,109,381,398,489}{\draw (\x,-10)--(\x,11);}
+\foreach \x/\c in {10/2,65/1200,235/执行其他用户程序,389/2,445/1200,605/执行其他用户程序}{\node[anchor=north,inner sep=0pt] at (\x,5) {\c};}
+\foreach \a/\m/\b in {7/188/375,388/537/674}{\draw[rounded corners=.7pt] (\a,31)--(\a,35)--(\m-5,35)--(\m,40)--(\m+5,35)--(\b,35);\node[anchor=north,inner sep=0pt] at (\m,44) {20000};}
+\draw[densely dashed] (674,35)--(724,35);
+\foreach \x in {0,381}{\draw[->] (\x,67)--(\x,20);\node[anchor=north,inner sep=0pt] at (\x,73) {中断请求};}
+\end{tikzpicture}
+\end{booklabfigure}
+\item DMA 方式下，由于 CPU 和 DMA 没有访存冲突，所以不需考虑由于 DMA 而影响到 CPU 执行其他程序。因此，CPU 传送 1000B 所用的时钟周期数就是 2000，在 1000B 的读取过程中，CPU 用在该设备的 I/O 操作上的时间为 \(2000\times1=2000\mathrm{ns}=2\,\mu\mathrm{s}\)，占整个 CPU 时间的百分比为 \(2/(1000\times20)=0.01\%\)。
+\item 若设备数据传输率为 5MB/s，则外设传输 1000B 所用时间为 \(10^6\times1000/(5\times10^6)=200\,\mu\mathrm{s}\)。
+
+对于定时查询和独占查询方式，CPU 传送 1000B 所用时间至少为 \(1000\times(60+1000)\times1=1060000\mathrm{ns}=1060\,\mu\mathrm{s}\)；对于中断方式，CPU 传送 1000B 所用时间为 \(1000\times(2+1200)\times1=1202000\mathrm{ns}=1202\,\mu\mathrm{s}\)。上述三种方式下，CPU 所用的时间都比设备所用时间长得多，也即设备的传输比 CPU 的处理快得多，因而发生数据丢失。因此，这三种方式都不能用于该设备的 I/O 操作。对于 DMA 方式，CPU 传送 1000B 所用时间为 \(2000\times1=2000\mathrm{ns}=2\,\mu\mathrm{s}\)，占整个 CPU 时间的百分比为 \(2/200=1\%\)。说明可以使用 DMA 方式，不过由于外设传输速度%

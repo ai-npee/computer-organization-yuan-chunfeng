@@ -1,0 +1,42 @@
+% PDF physical 188; printed 180. Exercise 13 continued and exercise 14 opening.
+\begin{booklooplisting}
+\booklooprow{Loop:}{lw}{\$2, 100(\$6)}
+\booklooppromotedrow{}{lw}{\$5, 200(\$6)}
+\booklooprow{}{add}{\$3, \$2, \$7}
+\booklooprow{}{sw}{\$3, 100(\$6)}
+\booklooprow{}{sub}{\$4, \$5, \$2}
+\booklooprow{}{sw}{\$4, 300(\$6)}
+\booklooprow{}{addi}{\$6, \$6, 8}
+\booklooprow{}{bne}{\$6, \$8, Loop}
+\end{booklooplisting}
+
+指令顺序调整后，消除了 load-use 数据冒险，因而，在不采用分支预测的情况下，每次循环需 \(8+3=11\) 个时钟周期，共 \(11\times50=550\) 个时钟周期。比调整指令顺序前少了 \(650-550=100\) 个时钟周期。
+
+指令顺序调整后，在采用静态预测（总是预测转移）的情况下，前 49 次每次循环需 8 个时钟周期，最后 1 次预测错误，需在流水线中冲刷 3 条指令，因而需 \(8+3=11\) 个时钟周期，共需 \(49\times8+1\times11=403\) 个时钟周期。与调整指令顺序前相比，总的执行时间少了 \(503-403=100\) 个时钟周期。
+
+如果将优化指令序列并采用分支预测的情况与未进行指令序列优化且未采用分支预测的情况相比，则总的执行时间少了 \(650-403=247\) 个时钟周期。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06CompQ14]
+某高级语言源程序中的一个 while 语句为“\texttt{while(save[i]==k)i+=1;}”，若对其编译时，编译器将 i 和 k 分别分配在寄存器 \$s3 和 \$s5 中，数组 save 的基址存放在 \$s6 中，则生成的 MIPS 汇编代码段如下：
+\begin{bookcommentedmipslisting}
+\bookmipsrow{loop:}{sll}{\$t1, \$s3, 2}{\#R[\$t1]\(\gets\)R[\$s3]<<2,即 R[\$t1]=i\(\times\)4}
+\bookmipsrow{}{add}{\$t1, \$t1, \$s6}{\#R[\$t1]\(\gets\)R[\$t1]+R[\$s6],即 R[\$t1]=Address of \newline \#save[i]}
+\bookmipsrow{}{lw}{\$t0, 0(\$t1)}{\#R[\$t0]\(\gets\)M[R[\$t1]+0],即 R[\$t0]=save[i]}
+\bookmipsrow{}{bne}{\$t0, \$s5, exit}{\#if R[\$t0]\(\ne\)R[\$s5] then goto exit}
+\bookmipsrow{}{addi}{\$s3, \$s3, 1}{\#R[\$s3]\(\gets\)R[\$s3]+1,即 i=i+1}
+\bookmipsrow{}{j}{loop}{\#goto loop}
+\bookmipsrow{exit:}{}{}{}
+\end{bookcommentedmipslisting}
+
+假定如\bookfigref{orgCh06PipelineOverview}所示的流水线数据通路中各主要功能部件的操作时间为：存储器——200ps，ALU 和加法器——100ps，寄存器堆（读或写）——50ps。请回答下列问题：
+\begin{booklabparts}
+\item 在不考虑流水段寄存器、多路选择器、控制单元、PC、扩展器和线路等延迟的情况下，5 段流水线处理器的最小时钟周期为多少？
+\item 请指出循环体中指令之间的数据相关性。
+\item 假定采用“转发”技术，并对分支冒险采用“一位动态预测”（初始预测为转移）方式，条件检测和分支目标地址修改都在执行（Ex）段进行，jump 指令在译码（ID）段进行跳转目标地址修改，则在流水线处理器上执行 8 次循环所用的时间为多少纳秒？对于同样的 8 次循环执行，与第 5 章的分析应用题 \bookquestionref{orgCh05CompQ16} 中的单周期和多周期处理器相比，流水线处理器的速度快了多少倍？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item {\fontsize{10.85pt}{16.35pt}\selectfont 因为最复杂的部件（存储器）所用的最长时间为 200ps，所以，在不考虑流水线寄存\par}
+\end{booklabparts}

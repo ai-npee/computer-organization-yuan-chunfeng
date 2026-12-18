@@ -1,0 +1,32 @@
+% Printed p.130; original PDF physical p.138
+\newpage\noindent
+操作码等，使当前指令无法继续执行。此时也要求 CPU 中止原程序的执行，转到处理相应情况的程序去执行，处理完后，再回到发生异常的指令继续执行。这种情况称为失效或故障（fault），是由正在执行的指令产生的。
+
+（3）还有一类是人为设定的事件，在程序中事先设定一条特殊的指令，通过执行这条特殊指令，自动中止正在执行的原程序，转到一个特定的内核管理程序去执行，执行完后，回到那条特殊指令后面的一条指令开始执行，这被称为自愿中断或自陷（trap）。这些特殊指令称为“访管指令”（访问管理程序）或“自陷指令”（自动掉入陷阱），如 80x86 中的指令\mbox{“INT n”}。
+
+（4）还有一种情况，既不是外部设备发出，也不是指令本身产生，是在执行指令过程中发生了硬件故障，如电源掉电、线路故障等，使 CPU 无法继续执行。这类异常是随机发生的，对引起异常的指令的确切位置无法确定，出现这类严重错误时，原程序无法继续执行，只好终止，而由中断服务程序重新启动操作系统。因此这种情况被称为终止（abort）。
+
+综上所述，上述 4 种中断源（异常事件）分为两大类。第一种称为外部中断（有时简称为中断，interrupt），后面 3 种称为内部异常（也称为内部中断、程序性中断或软中断），包括故障（fault）、自陷（trap）和终止（abort）3 类。内部异常是在执行特定的指令时发生的，不需要通过外部中断请求线进行中断请求。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{为什么在设计处理器时必须考虑异常和中断的情况？}
+\begin{bookshortanswer}
+异常和中断是 CPU 在执行指令过程中，指令自身或外部设备发生的一些特殊事件，这些特殊事件使得当前指令不能继续执行下去，或者，需要 CPU 停下当前程序的执行，去处理外部中断事件。因此，在数据通路中必须考虑相应的检测线路，能够发现这种特殊的异常事件，并且还要考虑相应的控制转换电路，能够完成关中断、保护断点和转中断处理程序执行等功能。通常把这种控制转换电路的执行过程称为“中断隐指令”的执行过程，在这个执行过程中实现了对“内部异常”或“外部中断”的响应。
+\end{bookshortanswer}
+\end{bookfaq}
+\end{booksection}
+\begin{bookselectsection}{单项选择题}\label{org:cpu-choices}
+\begin{bookexercise}[orgCh05ChoiceQ1]
+机器主频的倒数（一个节拍）等于\bookblank。
+\bookchoices[mode=two]{CPU 时钟周期}{主板时钟周期}{指令周期}{存储周期}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ2]
+CPU 中控制器的功能是\bookblank。
+\bookchoices[mode=vertical]{产生时序信号}{控制从主存取出一条指令}{完成指令操作码译码}{完成指令操作码译码，并产生操作控制信号}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ3]
+冯·诺依曼计算机中指令和数据均以二进制形式存放在存储器中，CPU 依据\bookblank 来区分它们。
+\bookchoices[mode=two]{指令和数据的表示形式不同}{指令和数据的寻址方式不同}{指令和数据的访问时点不同}{指令和数据的地址形式不同}
+\end{bookexercise}
+\begin{bookexercise}[orgCh05ChoiceQ4]
+下列寄存器中，对汇编语言程序员不透明的是\bookblank。

@@ -1,0 +1,40 @@
+\begin{bookterm}{码距}{code distance}
+两个码字中具有不同代码的位数叫码字间的“距离”。在一种编码方式下所有可能出现的码字中，任意两两进行比较得到一组距离，其中的最小值称为这种编码方式的码距。例如，8421 码的码距为 1。
+\end{bookterm}
+\begin{bookterm}{奇偶校验}{parity check}
+通过在原二进制数据中增加一个奇校验位（偶校验位），用它使这组代码中 1 的个数为奇数（偶数），最后在该数据传输的结果中检查 1 的个数是否保持为奇数（偶数），如是，则认为正确或有偶数个位置出错，否则，认为有奇数个位置出错。
+\end{bookterm}
+\begin{bookterm}{海明码}{Hamming codes}
+主要用于存储器中的数据校验，将数据按某种规律分成若干组，对每组进行相应的奇偶检测。最终比较时，按位进行异或操作，根据异或操作结果，确定在哪一位发生了差错。
+\end{bookterm}
+\begin{bookterm}{循环冗余校验}{Cyclic Redundancy Check, CRC}
+常用于外存储器或数据通信中的数据校验，检错纠错能力强。编码时通过某种数学运算根据原数据生成校验位，在检查时对含校验位的数据进行相应的数学运算，根据运算结果即可完成检错和纠错。
+\end{bookterm}
+\end{booksection}
+
+\begin{booksection}{常见问题解答}
+\begin{bookfaq}{真值和机器数的关系是什么？}
+\begin{bookshortanswer}
+在计算机内部用二进制编码表示的数称为机器数，而机器数真正的值（即原来带有正负号的数）称为机器数的真值，所以，它们之间的关系就是同一个数据的两种不同表示形式。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{什么是编码？}
+\begin{bookshortanswer}
+编码是指用少量简单的基本符号对大量复杂多样的信息进行一定规律的组合。基本符号的种类和组合规则是信息编码的两大要素。例如，用 10 个阿拉伯数字表示数值，电报码中用 4 位十进制数字表示汉字，等等，都是编码的典型例子。计算机内部处理的所有信息都是“数字化编码”了的信息。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{什么是数字化编码？}
+\begin{bookshortanswer}
+“数字化编码”就是对感觉媒体信息（如数值、文字、图像、声音、视频等信息）进行定时采样，将现实世界中的连续信息转换为计算机中离散的“样本”信息，然后对这些离散的“样本”信息进行二进制编码。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{计算机内部为什么用二进制来编码所有信息？}
+\begin{bookshortanswer}
+主要有 3 个方面的原因：
+\begin{booksubparts}
+\item 二进制系统只有两个基本符号：0 和 1。所以，它的基本符号少，易于用稳态电路实现。
+\item 二进制的编码、记数、运算等规则简单。
+\item 二进制中的 0 和 1 与逻辑命题的“真”和“假”的对应关系简单，为计算机中实现逻辑运算和程序中的逻辑判断提供了便利的条件，特别是能通过逻辑门电路方便地实现算术运算。
+\end{booksubparts}
+\end{bookshortanswer}
+\end{bookfaq}

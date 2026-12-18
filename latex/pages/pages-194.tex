@@ -1,0 +1,40 @@
+% PDF physical 202; printed 194. Last six terms; common questions 1–3.
+\begin{bookterm}{进程}{process}
+是程序在系统中的某个数据集合上的一次动态运行。当运行一个程序时，就启动了一个进程，同一个程序在不同的数据集上运行构成不同的进程。进程是操作系统进行资源分配的单位。当某一个进程占用 CPU 执行时，该进程是活动进程（active process），否则是非活动进程（inactive process）。
+\end{bookterm}
+\begin{bookterm}{管理模式}{supervisor mode}
+也称为系统模式、内核模式、超级用户模式、管态、内核态、核心态。在管理模式下，处理器运行内核代码，允许使用特权指令，例如停机指令、开/关中断指令、cache 冲刷指令等。
+\end{bookterm}
+\begin{bookterm}{用户模式}{user mode}
+也称目态、用户态。在用户模式下，处理器运行用户进程，此时不允许使用特权指令。
+\end{bookterm}
+\begin{bookterm}{系统调用}{system call}
+用来使 CPU 从用户态转换到内核态。系统调用是一条专门的特殊指令，执行这种指令后，CPU 就调出特定的操作系统内核模块进行执行，进入内核态。在内核态下，操作系统可以执行专门的管态指令（或称特权指令，用户程序不能使用这些指令）来对一些用户进程不能访问的 CPU 状态进行读写。
+\end{bookterm}
+\begin{bookterm}{异常返回}{return from exception}
+异常返回指令用于从操作系统内核进程返回到用户进程。通过系统调用进入操作系统内核时，需保留系统调用指令后面一条指令的地址作为返回地址，所以用异常返回指令返回用户进程时，可以根据该地址进行返回。
+\end{bookterm}
+\begin{bookterm}{存储保护}{protection}
+虚拟存储器可以实现多道程序运行，也就是说，在一个主存物理空间中同时有多个进程共存。为避免主存中多道程序相互干扰，防止某进程出错而破坏其他进程的正确性，或某进程不合法地访问其他进程的存储区，应对每个进程进行存储保护。存储保护包含两个方面：\begin{bookinlineitems}
+\item 地址越界，即访问了不该访问的区域；
+\item 访问越权，即进行了不该进行的存取操作。
+\end{bookinlineitems}
+\end{bookterm}
+\end{booksection}
+
+\begin{booksection}{常见问题解答}
+\begin{bookfaq}{ROM 和 RAM 一样，都是随机存取存储器吗？}
+\begin{bookshortanswer}
+是的。虽然经常把只读存储器（ROM）和随机访问存储器（RAM）放在一起进行分类，但 ROM 的存取方式和 RAM 是一样的，都是通过对地址进行译码，选择某个单元进行读写。所以两者采用的都是随机存取方式。不过，在程序执行过程中，ROM 存储区只能读出信息，不能修改，而 RAM 区可以读出，也可以修改信息。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{寄存器和主存储器都是用来存放信息的，它们有什么不同？}
+\begin{bookshortanswer}
+寄存器在 CPU 中，用触发器来实现，速度极快，价格高，容量只有几十个，多的机器也只有几百个，主要用来暂存指令运行时的操作数和结果。
+
+主存储器在 CPU 之外，用 MOS 管电路实现，速度没有寄存器快，价格也比寄存器便宜，容量可以达到 GB 数量级，用来存放被启动程序的代码和数据。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{存取时间 \(T_{\mathrm{A}}\) 就是存储周期 \(T_{\mathrm{M}}\) 吗？}
+\begin{bookshortanswer}
+不是。存取时间 \(T_{\mathrm{A}}\) 是执行一次读操作或写操作的时间。分为读出时间和写入时\par

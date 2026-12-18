@@ -1,0 +1,25 @@
+% PDF physical 187; printed 179. Preceding diagram is placed before the rest of Q13 in the scan.
+\begin{booklabfigure}{两位动态预测（初始预测为弱转移）的预测情况}{orgCh06BranchPredictTwoBit}
+\input{assets/fig-ch06-predictor-two-bit}
+\end{booklabfigure}
+\begin{booklooplisting}
+\booklooprow{}{sw}{\$3, 100(\$6)}
+\booklooprow{}{lw}{\$5, 200(\$6)}
+\booklooprow{}{sub}{\$4, \$5, \$2}
+\booklooprow{}{sw}{\$4, 300(\$6)}
+\booklooprow{}{addi}{\$6, \$6, 8}
+\booklooprow{}{bne}{\$6, \$8, Loop}
+\end{booklooplisting}
+
+假定在一个如\bookfigref{orgCh06PipelineForward}所示的采用“转发”技术的 5 段流水线中执行上述循环 50 次，该流水线数据通路中，寄存器写口和寄存器读口分别被安排在一个时钟周期的前、后半个周期内独立工作，分支指令的分支延迟损失时间片为 3。要求回答下列问题：
+\begin{booklabparts}
+\item 不采用分支预测时，每次循环执行需要多少时钟周期？
+\item 若采用静态分支预测，并总是预测转移（taken），则各次循环执行需多少时钟周期？总的执行时间比不采用分支预测时快多少？
+\item 如何调整指令顺序使得指令序列执行时流水线的阻塞次数最少？在不采用分支预测的情况下，指令顺序调整后总的执行时间少多少？在采用静态预测（总是预测转移）的情况下，指令顺序调整后总的执行时间少多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 因为循环中有两个 load-use 冒险和一个控制（分支）冒险，每个 load-use 冒险需要阻塞一个时钟周期，而分支指令的分支延迟损失时间片为 3，所以共有 \(2+3=5\) 次阻塞，因而每次循环的执行共需 \(8+5=13\) 个时钟周期。
+\item 若采用静态分支预测，并总是预测转移，则前面 49 次循环中的分支预测都能成功，因而无需额外的时钟周期，故一次循环需 \(8+2=10\) 个时钟周期，而最后 1 次循环中的分支预测不成功，需要在流水线中冲刷掉 3 条指令，故最后一次循环需 \(8+2+3=13\) 个时钟周期。因此，总的执行时间为 \(49\times10+1\times13=503\) 个时钟周期。不采用分支预测时总的执行时间为 \(50\times13=650\) 个时钟周期。所以两者相比，采用静态预测比不采用分支预测时少用了 \((650-503)=147\) 个时钟周期。
+\item 可以将无关指令插入到 load-use 数据相关指令之间，调整指令顺序后的指令序列如下。
+\end{booklabparts}

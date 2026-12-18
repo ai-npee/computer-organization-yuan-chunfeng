@@ -1,0 +1,15 @@
+请问 S1 和 S2 各有多少条指令？CPI 各为多少？所含的时钟周期数各为多少？执行时间各为多少？
+\begin{bookanalysisfull}
+序列 S1 的指令条数为 \(5+2+2+1=10\)，CPI 为 \((5\times1+2\times2+2\times3+1\times4)/10=1.9\)，所含的时钟周期数为 \(1.9\times10=19\)，故执行时间为 \(19/(1\times10^9)\mathrm{s}=19\mathrm{ns}\)。
+
+序列 S2 的指令条数为 \(1+1+1+5=8\)，CPI 为 \((1\times1+1\times2+1\times3+5\times4)/8=3.25\)，所含的时钟周期数为 \(3.25\times8=26\)，故执行时间为 \(26/(1\times10^9)\mathrm{s}=26\mathrm{ns}\)。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch01_comp10]
+假定机器 M 的时钟频率为 200MHz，某程序 P 在机器 M 上的执行时间为 12s。对 P 优化时，将其所有的乘 4 指令都换成了一条左移两位的指令，得到优化后的程序 \(\mathrm P'\)。若在 M 上乘法指令的 CPI 为 102，左移指令的 CPI 为 2，P 的执行时间是 \(\mathrm P'\) 执行时间的 1.2 倍，则 P 中有多少条乘法指令被替换成了左移指令执行？
+\begin{bookanalysisfull}
+\(\mathrm P'\) 的执行时间为 10s，P 比 \(\mathrm P'\) 多用了 2s，即多 \(200\times10^6\times2=4\times10^8\) 个时钟周期，每条乘法指令比左移指令多 100 个时钟周期，因为 \(4\times10^8/100=4\times10^6\)，即有 400 万条乘法指令被替换为左移指令执行。
+\end{bookanalysisfull}
+\end{bookexercise}
+\end{bookselectsection}
+\end{bookchapter}

@@ -1,0 +1,43 @@
+舍入的 100 是中间值，因此尾数取偶数 00. 1100，阶码 1101 加 1 后为 1110，所以，\(\booknotation{C+D}{浮}=\bookfloatraw{00. 1100, 1110}\)。故 \(C+D=(12/16)\times2^6\)。
+\item 计算 \(C-D\)：对阶结果与（3）相同，尾数直接减：\(\booknotation{M_C}{补}+\booknotation{-M_D}{补}=\bookfloatraw{00. 1111 00}+\bookfloatraw{11. 1000 00}=\bookfloatraw{00. 0111 00}\)。显然，尾数需左规。左规时，尾数左移一位，阶码减 1。因此，最终尾数为 00. 1110，阶码 1101 减 1 后为 1100。因此，\(\booknotation{C-D}{浮}=\bookfloatraw{00. 1110, 1100}\)，故 \(C-D=(14/16)\times2^4\)。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch03_comp17]
+采用 IEEE 754 单精度浮点数格式计算下列表达式的值。
+\begin{booktwocalculations}
+ {\(0.75+(-65.25)\)} {\(0.75-(-65.25)\)}
+\end{booktwocalculations}
+\begin{bookanalysisfull}
+\(x=0.75=0.11\mathrm B=(1.10\cdots0)_2\times2^{-1}\)，\newline\(y=-65.25=-1000001.01\mathrm B=(-1.00000101\cdots0)_2\times2^6\)。用 IEEE 754 标准单精度格式表示为 \(\booknotation{x}{浮}=0\ 01111110\ 10\cdots0\)，\newline\(\booknotation{y}{浮}=1\ 10000101\ 000001010\cdots0\)。假定用 \(E_x\)、\(E_y\) 分别表示 \(\booknotation{x}{浮}\) 和 \(\booknotation{y}{浮}\) 中的阶码，\(M_x\)、\(M_y\) 分别表示 \(\booknotation{x}{浮}\) 和 \(\booknotation{y}{浮}\) 中的尾数，即 \(E_x=\bookfloatraw{0111 1110}\)，\(M_x=0(1).10\cdots0\)，\(E_y=\bookfloatraw{1000 0101}\)，\(M_y=1(1).000001010\cdots0\)。尾数 \(M_x\) 和 \(M_y\) 的小数点前面有两位，第一位为数符，第二位加了括号，是隐藏位 1。以下是机器中浮点数加/减运算过程（假定保留 2 位附加位：保护位和舍入位）。
+\begin{booksubparts}
+\item \(0.75+(-65.25)\) 的运算过程如下。
+\begin{booksteps}
+\bookstep{org_ch03_comp17_sum_align} 对阶。
+
+\(\booknotation{\Delta E}{补}=E_x+\booknotation{-E_y}{补}=\bookfloatraw{0111 1110}+\bookfloatraw{0111 1011}=\bookfloatraw{1111 1001}\pmod{2^8}\)，\(\Delta E=-7\)，故需对 \(x\) 进行对阶，结果为 \(E_x=E_y=\bookfloatraw{1000 0101}\)，\(M_x=00.000000110\cdots0\ \mathbf{00}\)，即将 \(x\) 的尾数 \(M_x\) 右移 7 位，符号不变，数值高位补 0，隐藏位右移到小数点后面，最后移出的 2 位保留。
+\bookstep{org_ch03_comp17_sum_add} 尾数相加。
+
+\(M_b=M_x+M_y=00.000000110\cdots0\ \mathbf{00}+11.000001010\cdots0\ \mathbf{00}\)（注意小数点在隐藏位后）。根据原码加/减法运算规则，得：\(00.000000110\cdots0\ \mathbf{00}+11.000001010\cdots0\ \mathbf{00}=11.000.000100\cdots0\ \mathbf{00}\)。上式尾数中最左边第一位是符号位，其余都是数值部分，尾数后面两位是附加位（加粗）。
+\bookstep{org_ch03_comp17_sum_norm} 规格化。
+
+根据所得尾数的形式，数值部分最高位为 1，所以不需要进行规格化。
+\bookstep{org_ch03_comp17_sum_round} 舍入。
+
+将结果的尾数 \(M_b\) 中最后两位附加位舍入，从本例来看，不管采用什么舍入法，结果都一样，都是把最后两个 0 去掉，得：\(M_b=11.000000100\cdots0\)。
+\bookstep{org_ch03_comp17_sum_overflow} 溢出判断。
+
+在上述阶码计算和调整过程中，没有发生“阶码上溢”和“阶码下溢”的问题。
+
+最终结果为 \(E_b=\bookfloatraw{1000 0101}\)，\(M_b=1(1).00000010\cdots0\)，即：\((-1.0000001)_2\times2^6=-64.5\)。
+\end{booksteps}
+\Needspace{4\baselineskip}
+\item \(0.75-(-65.25)\) 的运算过程如下。
+\begin{booksteps}
+\bookstep{org_ch03_comp17_diff_align} 对阶。
+
+同上述\hyperref[org_ch03_comp17_sum_align]{（1）}中对阶过程一样。
+\bookstep{org_ch03_comp17_diff_subtract} 尾数相减。
+
+\(M_b=M_x-M_y=00.000000110\cdots0\ \mathbf{00}-11.000001010\cdots0\ \mathbf{00}\)，根据原码加/减法运算规则，得：

@@ -1,0 +1,72 @@
+% Original physical page 216, region enlarged and individually traced.
+% In particular, WR endpoints below reproduce the two ROM-side leads printed on scan.
+\begin{tikzpicture}[x=.137mm,y=-.126mm,
+ w/.style={draw=black!83,line width=.37pt},
+ e/.style={w,fill=white},
+ every node/.style={inner sep=.35mm,font=\fontsize{8.35pt}{10pt}\selectfont,align=center}]
+ \draw[w] (92,64) rectangle (270,701) (408,70) rectangle (540,273);
+ \foreach \p/\sy in {14/92,15/127,13/192,12/223,11/256,10/292,9/322,0/371}
+   {\node[anchor=east] at (264,\sy) {\(A_{\p}\)};}
+ \foreach \p/\sy in {7/502,4/556,3/587,0/637}
+   {\node[anchor=east] at (264,\sy) {\(D_{\p}\)};}
+ \node[anchor=west] at (99,141){\(\overline{\mathrm{MREQ}}\)};
+ \node[anchor=east] at (264,669){\(\overline{\mathrm{WR}}\)};
+ \foreach \sy in {344,525,607}{\node at (248,\sy){\(\vdots\)};}
+ \node at (324,344){\(\vdots\)};
+ \foreach \p/\sy in {G_1/92,{\overline{G_{2\mathrm A}}}/123,{\overline{G_{2\mathrm B}}}/156,C/190,B/222,A/255}
+   {\node[anchor=west] at (416,\sy){\(\p\)};}
+ \node[anchor=west] at (557,110){\(\overline{Y_5}\)};
+ \node[anchor=west] at (557,181){\(\overline{Y_4}\)};
+ \draw[w] (270,92)--(408,92)
+          (270,127)--(400,127)
+          (92,142)--(55,142)--(55,41)--(337,41)--(337,162)--(400,162)
+          (270,192)--(408,192)
+          (270,223)--(408,223)
+          (270,256)--(408,256);
+ \foreach \sy in {127,162}{\draw[e] (404,\sy) ellipse [x radius=.50mm,y radius=.48mm];}
+ \foreach \sy in {85,109,133,157,181,205,229,253}{\draw[e] (544,\sy) ellipse [x radius=.50mm,y radius=.48mm];}
+ \draw[w] (548,133)--(881,133) (548,157)--(724,157)
+          (607,157)--(607,222)--(660,222)
+          (626,292)--(626,176)--(654,176)
+          (626,241)--(660,241)
+          (270,292)--(852,292)--(852,152)--(881,152);
+ \draw[w] (654,166)--(674,176)--(654,186)--cycle;
+ \draw[e] (683,176) ellipse [x radius=.54mm,y radius=.52mm];
+ \draw[w] (674,176)--(679,176) (687,176)--(724,176);
+ \def\yrmemgate#1#2{%
+   \begin{scope}[shift={(#1,#2)}]
+   \draw[w] (4,-16)--(22,-16) .. controls (47,-16) and (47,16) .. (22,16)--(4,16)--cycle;
+   \foreach \sy in {-9,9}{\draw[e] (0,\sy) ellipse [x radius=.49mm,y radius=.47mm];}
+   \draw[e] (46,0) ellipse [x radius=.49mm,y radius=.47mm];%
+   \end{scope}}
+ \yrmemgate{885}{142}
+ \yrmemgate{728}{166}
+ \yrmemgate{664}{231}
+ \draw[w] (935,142)--(1068,142)--(1068,439)--(1045,439)
+          (1068,234)--(886,234)--(886,439)--(863,439)
+          (778,166)--(803,166)--(803,266)--(688,266)--(688,439)--(663,439)
+          (714,231)--(740,231)--(740,345)--(491,345)--(491,439)--(468,439);
+ \draw[w] (270,322)--(942,322)--(942,405)
+          (270,371)--(1068,371)
+          (270,502)--(759,502)
+          (270,556)--(832,556)
+          (270,587)--(942,587)
+          (270,637)--(1014,637)
+          (270,669)--(509,669)--(509,439)--(538,439)
+          (313,669)--(313,439)--(342,439);
+ \def\yrmemchip#1#2#3#4#5#6{%
+   \draw[w] (#1,405) rectangle ++(118,68);
+   \node at ({#1+59},439) {\(1\mathrm{K}\times#2\)位\\#3};
+   \draw[e] ({#1+122},439) ellipse [x radius=.49mm,y radius=.47mm];
+   \node[anchor=north west] at ({#1+124},447) {\(\overline{\mathrm{CS}}\)};
+   \draw[w] ({#1+22},405)--({#1+22},322)
+            ({#1+95},405)--({#1+95},371)
+            ({#1+22},473)--({#1+22},#4)
+            ({#1+95},473)--({#1+95},#5);
+   \node at ({#1+59},387){\(\cdots\)};
+   \node at ({#1+59},486){\(\cdots\)};}
+ \yrmemchip{342}{8}{ROM}{502}{637}{}
+ \yrmemchip{538}{8}{ROM}{502}{637}{}
+ \yrmemchip{737}{4}{RAM}{502}{556}{}
+ \yrmemchip{920}{4}{RAM}{587}{637}{}
+\end{tikzpicture}

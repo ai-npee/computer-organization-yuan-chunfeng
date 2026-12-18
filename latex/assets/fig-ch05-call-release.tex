@@ -1,0 +1,24 @@
+% Original physical page 148: figure 5.11 traffic direction verified against arrows.
+\begin{tikzpicture}[x=.183mm,y=-.171mm,
+ edge/.style={draw=black!82,line width=.40pt},route/.style={edge,->,>=latex},
+ reg/.style={edge,minimum width=19mm,minimum height=5mm,inner sep=.5mm},
+ every node/.style={font=\fontsize{8.4pt}{9.5pt}\selectfont,inner sep=.6mm}]
+\def\yrverticalbus#1{\draw[edge] (#1,685)--({#1-8},694)--({#1-4},694)--({#1-4},1042)--({#1-8},1042)--(#1,1050)
+ --({#1+8},1042)--({#1+4},1042)--({#1+4},694)--({#1+8},694)--cycle;}
+\yrverticalbus{685}\yrverticalbus{900}
+\node at (685,670) {总线 A};
+\node at (900,670) {总线 B};
+\foreach \regname/\regy in {IR/717,MDR/760,MAR/803,PC/847,SP/890,Y/933}{%
+ \node[reg] (\regname) at (791,\regy) {\regname};
+ \draw[route] (689,\regy)--(\regname.west);
+ \draw[route] (\regname.east)--(896,\regy);
+}
+\draw[edge] (748,985)--(777,985)--(791,995)--(801,985)--(832,985)--(819,1013)--(761,1013)--cycle;
+\node at (790,1003) {ALU};
+\draw[route] (Y.south)--(791,960)--(764,960)--(764,984);
+\draw[route] (896,960)--(819,960)--(819,984);
+\draw[route] (792,1013)--(792,1029)--(689,1029);
+\node at (756,973) {A};
+\node at (809,973) {B};
+\node at (804,1022) {F};
+\end{tikzpicture}

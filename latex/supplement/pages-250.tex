@@ -1,0 +1,49 @@
+% Physical 258, printed 250. Ends Q23, Q24–31, Q32 stem.
+\item 系统中多个总线不可能同时传输信息
+\end{bookstreamchoices}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ24]
+主机和外设之间的正确连接通路是\bookblank。
+\bookchoices[mode=vertical]{CPU 和主存—I/O 总线—I/O 接口（外设控制器）—通信总线（电缆）—外设}{CPU 和主存—I/O 接口（外设控制器）—I/O 总线—通信总线（电缆）—外设}{CPU 和主存—I/O 总线—通信总线（电缆）—I/O 接口（外设控制器）—外设}{CPU 和主存—I/O 接口（外设控制器）—通信总线（电缆）—I/O 总线—外设}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ25]
+以下有关 I/O 接口功能和结构的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{I/O 接口就是像显卡或网卡之类的一种外设控制逻辑}{CPU 可以向 I/O 接口传送用来对设备进行控制的命令}{CPU 可以从 I/O 接口取状态信息，以了解接口和外设的状态}{I/O 接口中主机侧数据宽度与设备侧数据宽度总是一样}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ26]
+以下有关 I/O 端口的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{I/O 接口中程序可访问的寄存器被称为 I/O 端口}{I/O 接口中有命令端口、状态端口和数据端口}{I/O 端口可以和主存统一编号，也可以单独编号}{I/O 接口中命令端口和状态端口不能共用同一个}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ27]
+以下给出的部件中，不包含在外设控制接口电路中的是\bookblank。
+\bookchoices[mode=two]{标志寄存器}{数据缓存器}{命令（控制）寄存器}{状态寄存器}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ28]
+以下有关统一编址方式的描述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{I/O 端口地址和主存地址一定不重号}{CPU 通过执行访存指令来访问 I/O 端口}{根据指令类型可区分访问主存还是访问 I/O 端口}{可利用主存的存储保护措施对 I/O 端口进行存储保护}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ29]
+以下给出的通信总线（连接外设控制器和外设）中，可以采用并行传输方式的是\bookblank。
+\bookchoices[mode=two]{USB}{RS-232}{SCSI}{IEEE 1394（火线）}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ30]
+以下 I/O 控制方式中，主要由硬件而不是软件实现数据传送的方式是\bookblank。
+\bookchoices[mode=two]{程序查询方式}{中断方式}{DMA 方式}{无条件程序控制方式}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ31]
+以下是有关程序直接控制（查询）I/O 方式的叙述：
+\begin{booksteps}
+\bookstep{orgCh08Q31StepA} 无条件传送接口中不记录状态，无须状态查询，可直接定时访问。
+\bookstep{orgCh08Q31StepB} 条件传送接口中有“就绪”“完成”等状态，可定时查询或独占查询。
+\bookstep{orgCh08Q31StepC} 通过 CPU 执行相应的无条件传送程序或查询程序来完成数据传送。
+\bookstep{orgCh08Q31StepD} 适合于巡回检测采样系统或过程控制系统，以及非随机启动的字符型设备。
+\end{booksteps}
+以上叙述中，正确的有\bookblank。
+\bookchoices[mode=four]
+{\bookitemref{orgCh08Q31StepA}和\bookitemref{orgCh08Q31StepB}}
+{\bookitemref{orgCh08Q31StepA}和\bookitemref{orgCh08Q31StepB}和\bookitemref{orgCh08Q31StepC}}
+{\bookitemref{orgCh08Q31StepA}和\bookitemref{orgCh08Q31StepC}和\bookitemref{orgCh08Q31StepD}}
+{全部}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ32]
+下列选项中，能引起外部中断的事件是\bookblank。\par

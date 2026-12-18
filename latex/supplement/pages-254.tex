@@ -1,0 +1,47 @@
+% Physical 262, printed 254.
+\noindent 就不能提高总线带宽。因此，答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh08ChoiceQ19}
+目前内存条大多采用 DDR、DDR2、DDR3 等 SDRAM 芯片技术，与这种内存条相连的存储器总线，每个时钟周期总是在上升沿和下降沿各传送一次数据，因此，一个时钟周期内可以并行传输两次数据。显然，选项 D 的描述是错误的，答案为选项 D。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ21}
+因为串行传输方式每次在一根信号线上传送数据位，传输速率可以比并行总线高得多，而且，因为每个位各自传输，因而传输时延的细微变化不会影响其他数据位的传送。通过多个数据通道的组合，可以实现比传统并行总线高得多的数据传输带宽。显然，选项 D 的说法是错误的。答案为选项 D。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ25}
+I/O 接口中主机侧通过 I/O 总线与主机相连，设备侧通过通信总线（电缆）与外设相连，显然，I/O 总线中的数据线宽度和连接设备的电缆中的数据线宽度不一定相同。选项 D 的说法是错误的。答案为选项 D。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ26}
+因为 CPU 对 I/O 接口中的命令端口总是写操作，对状态端口总是读操作，因此，命令端口和状态端口可以共用同一个端口，当然，也可以有独立的命令端口和独立的状态端口。选项 D 的说法是错误的。答案为选项 D。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ28}
+统一编址方式中，I/O 端口地址和主存单元地址统一编址。它们各自分配在不同的地址范围内，因此，I/O 端口地址和主存单元地址一定不重号。选项 A 的说法正确。
+
+统一编址方式中，CPU 通过访存指令来访问 I/O 端口，只要根据给出的地址是在主存地址范围内还是 I/O 地址范围内，就可区分访问的是主存单元还是 I/O 端口，而且可以把 I/O 端口的空间看成是主存空间的一部分，利用存储保护措施对 I/O 端口进行存储保护。选项 B 和 D 的说法正确。
+
+因为 CPU 使用统一的访存指令进行访问，因此，无法通过指令类型来区分访问的是内存单元还是 I/O 端口。选项 C 的说法不正确。答案是选项 C。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ32}
+除数为 0、浮点运算下溢和访存时缺页都是在执行某条指令时 CPU 发现的异常事件，不属于外部中断请求事件，只有鼠标输入是和任何指令的执行无关的、能引起外部中断的事件。答案为选项 A。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ33}
+无效操作码是由 CPU 在对某条指令译码的时候发现的，因而是内部异常，而不是外部中断。定时采样中的定时时间到、打印机缺纸、键盘缓冲慢都是与任何指令的执行无关的、由 CPU 外部的中断源发出的外部中断请求事件。答案为选项 B。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ34}
+外部中断请求事件通常是由于外部设备完成 I/O 任务或遇到像打印机缺纸之类的异常情况需要 CPU 进行处理时向 CPU 发出的一种请求信号，CPU 在每条指令执行结束时会检测这个请求信号。显然，一条指令执行结束、一次总线传输结束和一次中断处理结束都不可能引起外部请求事件，而 DMA 操作结束时需要 CPU 进行数据校验等处理，因而会引起外部中断请求事件。答案是选项 D。
+\end{bookanswerfor}
+
+\begin{bookanswerfor}{orgCh08ChoiceQ35}
+CPU 在每条指令执行结束时会检测中断请求信号，若该信号有效，则 CPU 进入中断响应周期。因而答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh08ChoiceQ36}
+CPU 在每条指令执行结束时检测中断请求信号。若检测到中断请求信号有效，则进入中断响应周期；若检测到中断请求信号无效，则不会进入中断响应周期。因此，选项 A 的说法是错误的。答案为选项 A。
+
+在中断响应周期中，CPU 会发出“中断回答”信号，该信号启动中断控制器进行中断查%
+% Printed p255 continues.

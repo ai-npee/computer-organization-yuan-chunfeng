@@ -1,0 +1,17 @@
+上述 ALU 中的核心部件是加法器，减法运算也在该加法器中实现，加法器有进位标志 Add-carry、零标志 Zero、溢出标志 Add-Overflow 和符号标志 Add-Sign。该 ALU 的输入为两个 32 位操作数 A 和 B，Result 作为 ALU 运算的结果被输出，同时，零标志 Zero 和溢出标志 Overflow 也被作为 ALU 的结果标志信息输出。
+
+为了实现对 ALU 操作的控制，需要有相应的操作控制信号。在操作控制端 ALUctr 的控制下，\bookfigref{org_ch05_fig_alu_eleven}中的“ALU 操作控制信号生成部件”用来生成各种操作控制信号，以控制在 ALU 中执行“加法”“减法”“按位或”“带符号整数比较小于置 1”和“无符号数比较小于置 1”等运算。
+\item 设计取指令部件。取指令操作是每条指令的公共操作，其功能是取指令并计算下条指令地址。若是顺序执行，则下条指令地址为 PC+4；若是转移执行，则要根据当前指令是分支指令还是跳转指令分别计算转移目标地址。因为指令长度为 32 位，主存按字节编址，所以指令地址总是 4 的倍数，即最后两位总是 00，因此，PC 中只需存放前 30 位地址 \(\mathrm{PC}{<}31{:}2{>}\)，在取指令时，指令地址 \(=\mathrm{PC}{<}31{:}2{>}\parallel\text{“00”}\)。下条指令地址的计算方法如下。
+
+顺序执行指令时：\(\mathrm{PC}{<}31{:}2{>}\leftarrow\mathrm{PC}{<}31{:}2{>}+1\)。
+
+Branch 指令中条件满足转移执行时：\(\mathrm{PC}{<}31{:}2{>}\leftarrow\mathrm{PC}{<}31{:}2{>}+1+\mathrm{SignExt}[\mathrm{Imm16}]\)。
+
+Jump 指令跳转执行时：\(\mathrm{PC}{<}31{:}2{>}\leftarrow\mathrm{PC}{<}31{:}28{>}\parallel\mathrm{target}{<}25{:}0{>}\)。
+
+根据上述指令地址计算方法，\bookfigref{org_ch05_fig_fetch_unit}给出了完整的取指令部件。
+\begin{bookisasolidfigure}{完整的取指令部件}{org_ch05_fig_fetch_unit}
+\input{assets/fig-ch05-fetch-unit}
+\end{bookisasolidfigure}
+取指令部件的输出是指令，输入有三个：标志 Zero 和控制信号 Branch、Jump。下地址逻辑中的立即数 imm16 和目标地址 \(\mathrm{target}{<}25{:}0{>}\) 都直接来自取出的指令。分支指令时 \(\mathrm{Branch}=1\)，\(\mathrm{Jump}=0\)，跳转指令时 \(\mathrm{Branch}=0\)，\(\mathrm{Jump}=1\)，其他指令时 \(\mathrm{Branch}=\mathrm{Jump}=0\)。
+\item 单周期数据通路设计。11 条指令中，lw 指令最复杂，执行 lw 指令过程中数据所经过的部件最多，路径最长，因此，以它为基准设计单周期数据通路。\bookfigref{org_ch05_fig_singlecycle}给出了能够执行 11 条目标指令的完整的单周期数据通路。

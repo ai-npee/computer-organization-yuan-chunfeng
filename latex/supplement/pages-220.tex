@@ -1,0 +1,42 @@
+% PDF physical 228; printed 220. Q19 and 20 complete; Q21 continues on p221.
+\enlargethispage{1.35\baselineskip}
+\noindent 定开始时 cache 为空，采用字编址方式。要求找出一个访问地址序列，使得 cache2 具有更低的缺失率，但总的缺失损失反而比 cache1 大。
+\begin{bookanalysisfull}[tight]
+假设 cache1 和 cache2 的缺失次数分别为 \(x\) 和 \(y\)，根据题意，\(x\) 和 \(y\) 必须满足以下条件：\(11y>8x\) 且 \(x>y\)，显然，满足该条件的 \(x\) 和 \(y\) 有许多，例如，\(x=4,y=3\) 或 \(x=5,y=4\) 等。
+
+对于以下的访问地址序列：0，1，4，8，cache1 缺失 4 次，而 cache2 缺失 3 次。
+
+对于以下的访问地址序列：0，2，4，8，12，cache1 缺失 5 次，而 cache2 缺失 4 次。
+
+对于以下的访问地址序列：0，3，4，8，12，16，20，cache1 缺失 7 次，而 cache2 缺失 6 次。
+
+如此等等，可以找出很多。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ20]
+提高关联度通常会降低缺失率，但并不总是这样。请给出一个地址访问序列，使得采用 LRU 替换算法的 2 路组相联映射 cache 比具有同样大小的直接映射 cache 的缺失率更高。
+\begin{bookanalysisfull}[tight]
+2 路组相联 cache 的组数是直接映射 cache 的行数的一半，所以，可以找到一个地址序列 A、B、C，使得 A 映射到某一个 cache 行，B 和 C 同时映射到另一个 cache 行，并且 A、B、C 映射到同一个 cache 组。这样，如果访存的地址序列为 A、B、C、A、B、C、A、B、C、…，则对于直接映射 cache，其命中情况为 miss/miss/miss/hit/miss/miss/hit/miss/miss/…命中率可达 33.3\%；对于组相联 cache，因为 A、B、C 映射到同一个组，每组只有 2 行，采用 LRU 替换算法，所以，每个地址处的数据刚调出 cache 就又被访问到，每次都是 miss，命中率为 0。例如，假定直接映射 cache 为 \(4\) 行\(\times1\) 字/行，同样大小的 2 路组相联 cache 为 \(2\) 组\(\times2\) 行/组\(\times1\) 字/行，当访问序列为 0，2，4，0，2，4，0，2，4，…（局部块大小为 3，大于每一组的行数）时，则出现上述情况。
+
+当访问的局部块比组大时，可能会发生“颠簸（抖动）”现象：刚被替换出去的数据又被访问，导致缺失率为 100\%！
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ21]
+假定有 3 个处理器，分别带有以下不同的 cache。
+
+cache1：采用直接映射方式，块大小为 1 个字，指令和数据的缺失率分别为 4\% 和 6\%。
+
+cache2：采用直接映射方式，块大小为 4 个字，指令和数据的缺失率分别为 2\% 和 4\%。
+
+cache3：采用 2 路组相联映射方式，块大小为 4 个字，指令和数据的缺失率分别为 2\% 和 3\%。
+
+在这些处理器上运行相同的程序，该程序的 CPI 为 2.0，其中有一半是访存指令。若缺失损失为“块大小\(+6\)”个时钟周期，处理器 1 和处理器 2 的时钟周期都为 420ps，带有 cache3 的处理器 3 的时钟周期为 450ps。请问：哪个处理器因 cache 缺失而引起的额外开销最大？哪个处理器执行速度最快？
+\begin{bookanalysisfull}[tight]
+假设所运行的程序共执行 \(N\) 条指令，每条访存指令仅读写一次内存数据，则在该程序执行过程中各处理器因 cache 缺失而引起的额外开销和执行时间计算如下。
+
+对于处理器 1，额外开销为 \(N\times(4\%+6\%\times50\%)\times(1+6)=0.49N\) 个时钟周期，执行程序所需时间为 \((N\times2.0+0.49N)\times420=1045.8N\)（单位为 ps）。
+
+对于处理器 2，额外开销为 \(N\times(2\%+4\%\times50\%)\times(4+6)=0.4N\) 个时钟周期，执行%
+% p221 continues the sentence, Q21 answer remains open.

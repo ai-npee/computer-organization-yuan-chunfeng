@@ -1,0 +1,84 @@
+% PDF physical 175; printed 167.
+\begin{booksteps}[start=3]
+\bookstep{orgCh06Q10StepC} 重复设置功能部件可以避免结构冒险
+\bookstep{orgCh06Q10StepD} 数据 cache 和代码 cache 分离可解决两条指令同时分别访问数据和指令的冒险
+\end{booksteps}
+以上叙述中，正确的有\bookblank。
+\bookchoices[mode=four]
+{\bookitemref{orgCh06Q10StepA}和\bookitemref{orgCh06Q10StepB}和\bookitemref{orgCh06Q10StepD}}
+{\bookitemref{orgCh06Q10StepA}和\bookitemref{orgCh06Q10StepB}和\bookitemref{orgCh06Q10StepC}}
+{\bookitemref{orgCh06Q10StepA}和\bookitemref{orgCh06Q10StepC}和\bookitemref{orgCh06Q10StepD}}
+{全部}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ11]
+以下是关于数据冒险的叙述：
+\begin{booksteps}
+\bookstep{orgCh06Q11StepA} 数据冒险是指后面指令用到的数据还未来得及由前面指令产生
+\bookstep{orgCh06Q11StepB} 在发生数据冒险的指令之间插入空操作指令能避免数据冒险
+\bookstep{orgCh06Q11StepC} 采用转发（旁路）技术可以解决一部分数据冒险现象
+\bookstep{orgCh06Q11StepD} 通过编译器调整指令顺序可解决部分数据冒险
+\end{booksteps}
+以上叙述中，正确的有\bookblank。
+\bookchoices[mode=four]
+{\bookitemref{orgCh06Q11StepA}和\bookitemref{orgCh06Q11StepB}和\bookitemref{orgCh06Q11StepD}}
+{\bookitemref{orgCh06Q11StepA}和\bookitemref{orgCh06Q11StepB}和\bookitemref{orgCh06Q11StepC}}
+{\bookitemref{orgCh06Q11StepA}和\bookitemref{orgCh06Q11StepC}和\bookitemref{orgCh06Q11StepD}}
+{全部}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ12]
+以下是关于控制冒险的叙述：
+\begin{booksteps}
+\bookstep{orgCh06Q12StepA} 条件转移指令执行时可能会发生控制冒险
+\bookstep{orgCh06Q12StepB} 在分支指令后加入若干空操作指令可避免控制冒险
+\bookstep{orgCh06Q12StepC} 采用转发（旁路）技术可以解决部分控制冒险
+\bookstep{orgCh06Q12StepD} 通过编译器调整指令顺序可解决部分控制冒险
+\end{booksteps}
+以上叙述中，正确的有\bookblank。
+\bookchoices[mode=four]
+{\bookitemref{orgCh06Q12StepA}和\bookitemref{orgCh06Q12StepB}和\bookitemref{orgCh06Q12StepD}}
+{\bookitemref{orgCh06Q12StepA}和\bookitemref{orgCh06Q12StepB}和\bookitemref{orgCh06Q12StepC}}
+{\bookitemref{orgCh06Q12StepA}和\bookitemref{orgCh06Q12StepC}和\bookitemref{orgCh06Q12StepD}}
+{全部}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ13]
+以下是有关分支预测的叙述：
+\begin{booksteps}
+\bookstep{orgCh06Q13StepA} 分支预测技术可用于控制冒险和数据冒险处理
+\bookstep{orgCh06Q13StepB} 采用静态预测技术时，每次的预测结果总是一样
+\bookstep{orgCh06Q13StepC} 通常情况下，动态预测比静态预测的预测成功率高
+\bookstep{orgCh06Q13StepD} 预测错误时已被错误地取到流水线执行的指令必须被冲刷掉
+\end{booksteps}
+以上叙述中，正确的有\bookblank。
+\bookchoices[mode=four]
+{\bookitemref{orgCh06Q13StepA}和\bookitemref{orgCh06Q13StepB}和\bookitemref{orgCh06Q13StepC}}
+{\bookitemref{orgCh06Q13StepA}和\bookitemref{orgCh06Q13StepB}和\bookitemref{orgCh06Q13StepD}}
+{\bookitemref{orgCh06Q13StepB}和\bookitemref{orgCh06Q13StepC}和\bookitemref{orgCh06Q13StepD}}
+{全部}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ14]
+以下是一段 MIPS 指令序列：
+\begin{bookmipslisting}
+\bookmipsrow{loop:}{add}{\$t1, \$s3, \$s3}{\#R[\$t1]\(\gets\)R[\$s3]+R[\$s3]}
+\bookmipsrow{}{add}{\$t1, \$t1, \$t1}{\#R[\$t1]\(\gets\)R[\$t1]+R[\$t1]}
+\bookmipsrow{}{lw}{\$t0, 0(\$t1)}{\#R[\$t0]\(\gets\)M[R[\$t1]+0]}
+\bookmipsrow{}{bne}{\$t0, \$s5, exit}{\#if(R[\$t0]\(\ne\)R[\$s5])then go to exit}
+\bookmipsrow{}{add}{\$s3, \$s3, \$s4}{\#R[\$s3]\(\gets\)R[\$s3]+R[\$s4]}
+\bookmipsrow{}{j}{loop}{\#go to loop}
+\bookmipsrow{exit:}{}{}{}
+\end{bookmipslisting}
+以上指令序列中，第\bookblank 条指令产生了一个分支控制冒险。
+\bookchoices[mode=four]{2}{4}{5}{7}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh06ChoiceQ15]
+以下是一段 MIPS 指令序列：
+\begin{bookmipslisting}
+\bookmipsrow{}{add}{\$t1, \$t0, \$t1}{\#R[\$t1]\(\gets\)R[\$t0]+R[\$t1]}
+\bookmipsrow{}{lw}{\$t0, 0(\$t1)}{\#R[\$t0]\(\gets\)M[R[\$t1]+0]}
+\bookmipsrow{}{bne}{\$t0, \$s5, exit}{\#if(R[\$t0]\(\ne\)R[\$s5])then go to exit}
+\end{bookmipslisting}
+% The last two code lines and the options appear on printed p.168.

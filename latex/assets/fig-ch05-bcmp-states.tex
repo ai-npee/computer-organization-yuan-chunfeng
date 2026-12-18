@@ -1,0 +1,52 @@
+% Original p.151: Fig. 5.15 finite-state transition diagram for bcmp.
+\begin{tikzpicture}[x=.178mm,y=-.172mm,
+ ring/.style={draw=black!82,line width=.40pt},
+ go/.style={ring,->,>=latex},
+ every node/.style={font=\fontsize{8.25pt}{9.7pt}\selectfont,align=center,inner sep=.4mm}]
+\def\yrst#1#2#3#4#5#6{%
+ \draw[ring] (#2,#3) ellipse[x radius={#4*.178mm},y radius={#5*.172mm}];
+ \node at (#2,#3) {#6};}
+\yrst{0}{169}{215}{60}{52}{取指状态}
+\yrst{12}{445}{215}{75}{66}{RdAdd1=10\\ALUSelA=1\\ALUSelB=100\\ALUOp=Sub\\PCWrCond=0}
+\yrst{13}{559}{315}{55}{36}{MemRead\\IorD=10}
+\yrst{14}{711}{364}{66}{43}{RegDst=011\\MemtoReg=01\\RegWr}
+\yrst{15}{579}{420}{55}{36}{MemRead\\IorD=11}
+\yrst{16}{438}{474}{66}{46}{RegDst=100\\MemtoReg=01\\RegWr}
+\yrst{17}{288}{563}{79}{72}{RdAdd1=11\\RdAdd2=1\\ALUSelA=1\\ALUSelB=000\\ALUOp=Sub}
+\yrst{18}{184}{680}{66}{49}{RdAdd1=00\\ALUSelB=010\\ALUOp=add}
+\yrst{19}{364}{715}{66}{49}{RegDst=000\\MemtoReg=00\\RegWr}
+\yrst{20}{515}{652}{66}{49}{RdAdd1=01\\ALUSelB=010\\ALUOp=add}
+\yrst{21}{694}{689}{66}{49}{RegDst=001\\MemtoReg=00\\RegWr}
+\yrst{22}{747}{808}{66}{49}{RdAdd1=10\\ALUSelB=101\\ALUOp=sub}
+\yrst{23}{664}{912}{66}{49}{RegDst=010\\MemtoReg=01\\RegWr}
+\yrst{24}{514}{837}{66}{49}{RdAdd1=10\\ALUSelB=100\\ALUOp=sub}
+\yrst{25}{472}{972}{66}{49}{RegDst=000\\MemtoReg=10\\RegWr}
+\foreach \n/\x/\y in {0/221/158,12/514/158,13/588/272,14/707/303,15/606/376,16/472/420,17/308/480,18/220/627,19/366/652,20/518/586,21/700/627,22/783/749,23/748/911,24/545/782,25/525/918}{
+ \node at (\x,\y) {\n};}
+\node at (261,215) {\ldots};
+\node at (324,200) {bcmp};
+\draw[go] (290,215)--(370,215);
+\draw[go] (538,972)--(823,972)--(823,142)--(212,142)--(189,165);
+\draw[go] (520,215)--(823,215);
+\node at (568,201) {ZF=1};
+\draw[go] (498,261)--(530,284);
+\node at (540,257) {ZF=0};
+\draw[go] (614,319)--(652,342);
+\draw[go] (648,378)--(617,394);
+\draw[go] (526,429)--(489,447);
+\draw[go] (377,491)--(343,510);
+\draw[go] (367,563)--(823,563);
+\node at (406,550) {ZF=0};
+\draw[go] (218,596)--(179,631);
+\node at (186,604) {ZF=1};
+\draw[go] (249,684)--(299,703);
+\draw[go] (416,684)--(451,662);
+\draw[go] (581,654)--(630,676);
+\draw[go] (730,730)--(751,760);
+\draw[go] (729,856)--(707,875);
+\draw[go] (619,875)--(579,849);
+\draw[go] (448,837)--(101,837)--(101,315)--(504,315);
+\node at (389,825) {ZF=0};
+\draw[go] (490,882)--(490,924);
+\node at (465,896) {ZF=1};
+\end{tikzpicture}

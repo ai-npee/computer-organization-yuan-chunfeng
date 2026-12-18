@@ -1,0 +1,40 @@
+\begin{booktablecontinuation}
+\begin{bookproductgrid}
+无符号数&001&1&111&7&000111&7&111&7\\\hline
+二进制补码&001&\(+1\)&111&\(-1\)&111111&\(-1\)&111&\(-1\)\\\hline
+无符号数&111&7&111&7&\textbf{110001}&\textbf{49}&\textbf{001}&\textbf{1}\\\hline
+二进制补码&111&\(-1\)&111&\(-1\)&000001&\(+1\)&001&\(+1\)\\
+\end{bookproductgrid}
+\end{booktablecontinuation}
+对\booktabref{org_ch03_tab_product_values}中结果分析如下：
+\begin{booksubparts}
+\item 对于两个相同的机器数，作为无符号数进行乘法运算和作为带符号整数进行乘法运算，因为其所用的乘法算法不同，所以，乘积的机器数可能不同。但是，从表中看出，截断后的乘积是一样的，也即不同的仅是乘积中的高 \(n\) 位，而低 \(n\) 位完全一样。
+\item 对于 \(n\) 位乘法运算，无论是无符号数乘法还是带符号整数乘法，若截取 \(2n\) 位乘积的低 \(n\) 位作为最终的乘积，则都有可能结果溢出，即 \(n\) 位数字无法表示正确的乘积。虽然表中给出的带符号整数乘积截断后都没有发生溢出，但实际上还是存在溢出的情况，例如，\(011\times011=001001\)，截断后 \(011\times011=001\)，显然截断后的结果发生了溢出。
+\item 表中加粗的地方是截断后发生溢出的情况。可以看出，对于无符号整数乘法，若乘积中高 \(n\) 位为全 0，则截断后的低 \(n\) 位乘积不发生溢出，否则溢出；对于带符号整数乘法，若高 \(n\) 位中的每一位都等于低 \(n\) 位中的第一位，则截断后的低 \(n\) 位乘积不发生溢出，否则溢出。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch03_comp09]
+考虑以下 C 语言程序代码：
+\begin{bookcsource}
+int func1(unsigned short si)
+{
+    return(si * 256);
+}
+
+int func2(unsigned short si)
+{
+    return(si/256);
+}
+
+int func3(unsigned short si)
+{
+    return(((short)si * 256)/256);
+}
+
+int func4(unsigned short si)
+{
+    return(short)((si * 256)/256);
+}
+\end{bookcsource}

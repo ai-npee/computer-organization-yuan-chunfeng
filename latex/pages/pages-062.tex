@@ -1,0 +1,18 @@
+\begin{booksubparts}
+\item 等于：相减后结果为 0，即 \(F=\mathrm{ZF}\)。
+\item 大于：没有借位且相减后不为 0，即 \(F=\overline{\mathrm{CF}}\cdot\overline{\mathrm{ZF}}=\overline{\mathrm{CF}+\mathrm{ZF}}\)。
+\item 小于：有借位且相减后不为 0，即 \(F=\mathrm{CF}\cdot\overline{\mathrm{ZF}}\)。
+\item 大于等于：没有借位或相减后结果为 0，即 \(F=\overline{\mathrm{CF}}+\mathrm{ZF}\)。
+\item 小于等于：有借位或相减后结果为 0，即 \(F=\mathrm{CF}+\mathrm{ZF}\)。
+\end{booksubparts}
+在带符号整数情况下：
+\begin{booksubparts}
+\item 等于：相减后结果为 0，即 \(F=\mathrm{ZF}\)。
+\item 大于：结果不为 0，且不溢出时为正，溢出时为负。即 \(F=\overline{\mathrm{ZF}}\cdot\overline{(\mathrm{SF}\oplus\mathrm{OF})}\)。
+\item 小于：结果不为 0，且不溢出时为负，溢出时为正。即 \(F=\overline{\mathrm{ZF}}\cdot(\mathrm{SF}\oplus\mathrm{OF})\)。
+\item 大于等于：结果为 0，或者不溢出时为正，溢出时为负。即 \(F=\mathrm{ZF}+\overline{(\mathrm{SF}\oplus\mathrm{OF})}\)。
+\item 小于等于：结果为 0，或者不溢出时为负，溢出时为正。即 \(F=\mathrm{ZF}+(\mathrm{SF}\oplus\mathrm{OF})\)。
+\end{booksubparts}
+可以对照上述判断表达式，验证上述例子。无符号整数 9 和 12 是小于关系，相减后得到的标志 \(\mathrm{ZF}=0\)，\(\mathrm{CF}=1\)，故 \(F=\mathrm{CF}\cdot\overline{\mathrm{ZF}}=1\)。无符号整数 9 和 4 是大于关系，相减后得到的标志 \(\mathrm{CF}=0\)，\(\mathrm{ZF}=0\)，故 \(F=\overline{\mathrm{CF}}\cdot\overline{\mathrm{ZF}}=1\)。带符号整数 \(-7\) 和 \(-4\) 是小于关系，相减后得到的标志 \(\mathrm{ZF}=0\)，\(\mathrm{OF}=0\)，\(\mathrm{SF}=1\)，故 \(F=\overline{\mathrm{ZF}}\cdot(\mathrm{SF}\oplus\mathrm{OF})=1\)。带符号整数 \(-7\) 和 4 是小于关系，相减后得到的标志 \(\mathrm{ZF}=0\)，\(\mathrm{OF}=1\)，\(\mathrm{SF}=0\)，故 \(F=\overline{\mathrm{ZF}}\cdot(\mathrm{SF}\oplus\mathrm{OF})=1\)。
+\end{bookanalysisfull}
+\end{bookexercise}

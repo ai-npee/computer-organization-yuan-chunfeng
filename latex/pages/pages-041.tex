@@ -1,0 +1,59 @@
+\begin{bookfigure}{源程序及其运行结果示例}{org_ch02_fig_float_example}
+\begin{bookfigurepanel}{.48\linewidth}{C++源程序}
+\begin{bookfigurecode}
+#include <iostream>
+using namespace std;
+int main()
+{
+    float heads;
+    cout.setf(ios::fixed,ios::floatfield);
+    while(1)
+    {
+    cout << "Please enter a number: ";
+    cin>> heads;
+    cout<<heads<<endl;
+    }
+
+    return 0;
+}
+\end{bookfigurecode}
+\end{bookfigurepanel}\hfill
+\begin{bookfigurepanel}{.48\linewidth}{程序运行结果}
+\begin{bookfigurecode}
+
+Please enter a number: 61.419997
+61.419998
+Please enter a number: 61.419998
+61.419998
+Please enter a number: 61.419999
+61.419998
+Please enter a number: 61.42
+61.419998
+Please enter a number: 61.420001
+61.420002
+Please enter a number:
+\end{bookfigurecode}
+\end{bookfigurepanel}
+\end{bookfigure}
+\noindent 之间的间隔就是 0.000004。因此，在 61.419998 前面的可表示数为 61.419994，后面的可表示数为 61.420002。
+
+显然，当输入 61.419997 和 61.419999 时，其最靠近的可表示数为 61.419998；而 61.420001 的最邻近可表示数为 61.420002；当输入为 61.42 时，从十进制形式 61.42000 来看，它位于可表示数 61.419998 和 61.420002 的中点，但是，实际上机器内部是按照二进制表示来判断的，从二进制表示形式来看，61.42 应该更靠近 61.419998，因此，61.42 对应输出的可表示数为 61.419998。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp22]
+假定在一个程序中定义了变量 x、y 和 i，其中，x 和 y 是 float 型变量（用 IEEE 754 单精度浮点数表示），i 是 16 位 short 型变量（用补码表示）。程序执行到某一时刻，\(\mathrm x=-130\)，y=7.25，i=130，它们都被写到了主存（按字节编址），其地址分别是 \&x、\&y 和 \&i。请分别给出在大端机器和小端机器上变量 x、y 和 i 在内存的存放位置。
+\begin{bookanalysisfull}
+\(\mathrm x=-130=-100\,00010\mathrm B=-1.00\,0001\mathrm B\times2^7\)，阶码 \(\mathrm e=127+7=128+6=1000\,0110\)，所以，用 IEEE 754 单精度浮点数表示为 1 100 0011 0 000 0010 0000 0000 0000 0000\(=\)C302 0000H。
+
+\(\mathrm y=7.25=111.01\mathrm B=+1.1101\mathrm B\times2^2\)，阶码 \(\mathrm e=127+2=128+1=1000\,0001\)，所以，用 IEEE 754 单精度浮点数表示为 0 100 0000 1 110 1000 0000 0000 0000 0000\(=\)40E8 0000H。
+
+\(\mathrm i=130=1000\,0010\mathrm B\)，用 16 位补码表示为 0082H。
+
+上述 3 个数据在大端机器和小端机器上的存放位置如\booktabref{org_ch02_tab_byteorder} 所示。
+\begin{booksolidtable}{数据在大端和小端机器中的存放位置}{org_ch02_tab_byteorder}
+\begin{bookgrid}{C{.325}|C{.325}|C{.325}}
+\bookgridhead
+地\quad 址 & 大端机器 & 小端机器 \\ \hline
+\&x & C3H & 00H \\ \hline
+\&x+1 & 02H & 00H \\ \hline
+\&x+2 & 00H & 02H \\ \hline

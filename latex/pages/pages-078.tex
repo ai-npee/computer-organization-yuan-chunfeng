@@ -1,0 +1,39 @@
+\begin{bookterm}{标志寄存器}{flags register}
+80x86 体系结构中用来表示程序状态和标志的寄存器。
+\end{bookterm}
+\begin{bookterm}{栈}{stack}
+栈是一块特殊的存储区。采用“先进后出”的方式进行访问。主要用来在程序切换（如过程调用）时保存各种信息。栈底固定不动，栈顶浮动，用一个专门的寄存器（SP）来作为栈顶指针。从栈生长的方向来分，有“自顶向下”和“自底向上”两种。从栈的位置来分，有硬栈和软栈。硬栈的栈区由寄存器实现，软栈的栈区由内存实现。
+\end{bookterm}
+\begin{bookterm}{栈指针}{Stack Pointer, SP}
+是一个特殊的地址寄存器，用来存放栈的栈顶指针。如果是硬栈，栈顶指针是栈顶寄存器的编号；如果是软栈，栈顶指针是栈顶所指向的存储单元的地址。
+\end{bookterm}
+\begin{bookterm}{双目运算}{two-operand operate}
+需要两个操作数才能进行的运算。例如，加、减、乘、除、与、或等算术或逻辑运算都是双目运算。
+\end{bookterm}
+\begin{bookterm}{单目运算}{one-operand operate}
+只需要一个操作数就能进行的运算。例如，取负、取反等算术或逻辑运算都是单目运算。
+\end{bookterm}
+\begin{bookterm}{寻址方式}{addressing mode}
+在程序执行过程中，需要取指令和操作数，确定指令和操作数的存放位置的方式称为寻址方式。确定指令存放位置的过程称为指令寻址，确定操作数存放位置的过程称为数据寻址。
+\end{bookterm}
+\begin{bookterm}{有效地址}{effective address}
+存储器操作数所在存储单元的地址。若不采用虚拟存储机制，则有效地址是主存地址；若采用虚拟存储机制，则有效地址是虚拟地址。
+\end{bookterm}
+\begin{bookterm}{立即寻址}{immediate addressing}
+指令中的地址码直接给出操作数本身。
+\end{bookterm}
+\begin{bookterm}{直接寻址}{direct addressing}
+指令中的地址码给出的是操作数所在的存储单元地址，称为直接地址。
+\end{bookterm}
+\begin{bookterm}{间接寻址}{indirect addressing}
+指令中的地址码给出的是操作数所在的存储单元地址所在的存储单元地址，称为间接地址。
+\end{bookterm}
+\begin{bookterm}{寄存器寻址}{register addressing}
+指令中的地址码给出的是操作数所在的寄存器的编号。
+\end{bookterm}
+\begin{bookterm}{寄存器间接寻址}{register indirect addressing}
+指令中的地址码给出的是操作数所在的存储单元的地址所存放的寄存器的编号。
+\end{bookterm}
+\begin{bookterm}{偏移寻址}{displacement addressing}
+指令通过某种方式给出一个形式地址和一个基地址（往往在某个寄存器中），经过相应的计算（基地址加形式地址）得到操作数所在的存储单元地址。具体的偏移寻址方式有变址寻址、相对寻址和基址寻址。
+\end{bookterm}

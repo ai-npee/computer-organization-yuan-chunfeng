@@ -1,0 +1,10 @@
+% Original Section 7.4 referenced workflow and Section 7.5 reuse of option formatting.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrcachefaq}[2026/12/18 cross-referenced memory-access steps]
+\RequirePackage{yrmemory}
+\newlist{yrmemworkflow}{enumerate}{1}
+\setlist[yrmemworkflow]{label=（\arabic*）,ref=\arabic*,wide=2em,leftmargin=0pt,topsep=0pt,itemsep=0pt,parsep=0pt,labelsep=0pt}
+\NewDocumentEnvironment{bookmemoryworkflow}{}{\begin{yrmemworkflow}}{\end{yrmemworkflow}}
+\NewDocumentCommand\bookmemstage{m}{\item\label{#1}}
+\NewDocumentCommand\bookmemstageref{m}{\hyperref[#1]{（\ref*{#1}）}}
+\endinput

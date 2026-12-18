@@ -1,0 +1,37 @@
+% PDF physical 150; printed 142. Fig. 5.12 is placed ahead of the continuing paragraph.
+\begin{bookcircuitfigure}{bgt 指令的数据通路}{orgCh05FigureBgt}
+\input{assets/fig-ch05-bgt}
+\end{bookcircuitfigure}
+\noindent 确执行，因为寄存器不发生写操作。
+
+若 \(\mathrm{RegDst}=0\)，则所有 R-型指令都不能正确执行，因为目的寄存器指定为 Rt 而不是 Rd。
+
+若 \(\mathrm{Branch}=0\)，则 branch 类指令可能出错，因为永远不会发生转移。
+
+若 \(\mathrm{MemWr}=0\)，则 store 类指令不能正确执行，因为存储器不能写入所需数据。
+
+若 \(\mathrm{ExtOp}=0\)，则需要符号扩展的指令（如 beq、lw/sw 等）发生错误，因为进行的是 0 扩展。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ8]
+如果\bookcontextfig{orgCh05FigureSingleCycle}{5.4}给出的单周期数据通路对应的控制逻辑发生错误，使得控制信号 RegWr、RegDst、Branch、MemWr、ExtOp 中某一个在任何情况下总是为 1，则该控制信号为 1 时哪些指令不能正确执行？要求分别对每个控制信号进行讨论。
+\begin{bookanalysisfull}[tight]
+若 \(\mathrm{RegWr}=1\)，则所有不需写结果到寄存器的指令（如 sw、beq 等）都不能正确执行，因为可能错误地将某个值写入了某个寄存器。
+
+若 \(\mathrm{RegDst}=1\)，则 lw 等部分 I-型指令不能正确执行，因为目的寄存器指定为 Rd 而不是 Rt。
+
+若 \(\mathrm{Branch}=1\)，则非 branch 类指令可能出错，因为可能会发生不必要的转移。
+
+若 \(\mathrm{MemWr}=1\)，则除 store 类指令外其他指令都不能正确执行，因为会写入数据到存储器。
+
+若 \(\mathrm{ExtOp}=1\)，则需要零扩展的指令（如 ori 等）会发生错误，因为进行的是符号扩展。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ9]
+如果\bookcontextfig{orgCh05FigureMultiCycle}{5.6}给出的多周期数据通路对应的控制逻辑发生错误，使得控制信号 PCWr、IRWr、RegWr、BrWr、PCSource、MemWr、MemtoReg、PCWrCond、R-type 中某一个在任何情况下总是为 0，则该控制信号为 0 时哪些指令不能正确执行？要求分别对每个控制信号进行讨论。
+\begin{bookanalysisfull}[tight]
+若 \(\mathrm{PCWr}=0\)，则所有指令都不能正确执行，因为无法正确地更新 PC。
+
+若 \(\mathrm{IRWr}=0\)，则所有指令都不能正确执行，因为 IR 中不能写入当前指令，也就无法进行正确的指令译码，因此后续的指令执行过程都不正确。

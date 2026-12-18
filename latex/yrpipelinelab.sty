@@ -1,0 +1,56 @@
+% Structures for 6.6 short exercises, scheduling listings and reusable vectors.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrpipelinelab}[2026/12/18 pipeline application exercises]
+\RequirePackage{yrpipelineexercises}
+\NewDocumentEnvironment{booklabparts}{O{1}}
+ {\begin{yrsubparts}[start=#1]}
+ {\end{yrsubparts}}
+\NewDocumentEnvironment{booklabfigure}{m m}
+ {\par\vspace{1.1mm}\begingroup\let\bfseries\mdseries\begin{bookfigure}{#1}{#2}}
+ {\end{bookfigure}\endgroup\vspace{1.6mm}}
+\newcounter{yrpiperefserial}
+\providecommand\theHyrmipsline{}
+\renewcommand\theHyrmipsline{\arabic{yrpiperefserial}}
+\newcommand\bookmipslabelrow[5]{%
+ \stepcounter{yrpiperefserial}\refstepcounter{yrmipsline}\label{#1}\arabic{yrmipsline} & #2 & #3 & #4 & #5\\}
+\newcommand\bookmipsreorderedrow[4]{\ref{#1} & #2 & #3 & #4 & \\}
+\newcommand\bookmipsmovedrow[4]{\textbf{\ref{#1}} & \textbf{#2} &
+ \textbf{#3} & \textbf{#4} & \\}
+\newcommand\booktiminglabela{add \$t1, \$s1, \$s0}
+\newcommand\booktiminglabelb{sub \$t2, \$s0, \$s3}
+\newcommand\booktiminglabelc{add \$t1, \$t1, \$t2}
+\NewDocumentEnvironment{bookpipetiming}{m m}
+ {\begin{tikzpicture}[x=.185mm,y=-.177mm,
+    w/.style={draw=black!82,line width=.39pt},
+    ar/.style={w,->,>=latex},
+    guide/.style={w,dash pattern=on 3.2pt off 1.5pt},
+    every node/.style={font=\fontsize{8.25pt}{9.7pt}\selectfont,align=center,inner sep=.45mm}]
+  \draw[ar] (260,0)--(810,0);
+  \node at (535,-19) {时间(时钟周期)};
+  \foreach \x in {352,411,470,529,589,648,707,766}{\draw[guide] (\x,7)--(\x,#1);}
+  \foreach \s/\x in {IF/320,ID/382,Ex/441,Mem/501,Wr/558}{\node at (\x,16) {\s};}
+  \draw[ar] (#2,48)--(#2,#1);}
+ {\end{tikzpicture}}
+\newcommand\bookpipetimingrow[4]{%
+ \node[anchor=west,font=\ttfamily\fontsize{7.8pt}{9.2pt}\selectfont]
+  at (#3,{58+62*#1}) {#2};
+ \begin{scope}[shift={({59*#1},{62*#1})}]
+ \ifcase#4\or \fill[black!14] (540,39) rectangle (560,78);%
+             \or \fill[black!14] (382,39) rectangle (402,78);\fi
+ \draw[w] (303,39) rectangle (344,78)
+          (362,39) rectangle (402,78)
+          (480,39) rectangle (522,78)
+          (540,39) rectangle (580,78);
+ \node at (323,59) {IM};
+ \node at (382,59) {Reg};
+ \node at (501,59) {DM};
+ \node at (560,59) {Reg};
+ \draw[w] (426,25)--(456,47)--(456,72)--(426,94)--(426,70)--(435,59)--(426,50)--cycle;
+ \node[rotate=-90] at (443,58) {ALU};
+ \draw[w] (344,59)--(362,59) (402,46)--(426,46) (402,72)--(426,72)
+          (456,59)--(480,59) (522,59)--(540,59);
+ \draw[w] (351,59)--(351,43)--(362,43);
+ \draw[w] (419,72)--(419,96)--(461,96)--(461,60);
+ \draw[w] (475,59)--(475,84)--(525,84)--(525,59);
+ \end{scope}}
+\endinput

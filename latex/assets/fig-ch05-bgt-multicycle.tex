@@ -1,0 +1,206 @@
+% Fig. 5.13, original physical 153, printed 145; coordinate grid follows the original.
+\begin{tikzpicture}[x=.181mm,y=-.174mm,
+ e/.style={draw=black!82,line width=.37pt},
+ ar/.style={e,->,>=latex},
+ ctl/.style={ar,dash pattern=on 2.6pt off 1.4pt},
+ every node/.style={font=\fontsize{8.05pt}{9.3pt}\selectfont,inner sep=.25mm}]
+\def\yrjunction#1#2{\fill[black!80] (#1,#2) circle[radius=.50mm];}
+\def\yrinputmux#1#2#3{%
+ \draw[e] (#1,#2)--({#1+25},{#2+11})--({#1+25},{#2+#3-11})--(#1,{#2+#3})--cycle;
+ \node[rotate=-90] at ({#1+13},{#2+#3/2}) {MUX};}
+\def\yrclock#1#2{\draw[e] (#1,{#2+3}) circle[radius=.53mm];\draw[e] (#1,{#2+6})--(#1,{#2+15});}
+\def\yrbitmark#1#2#3{\draw[e] ({#1-6},{#2-5})--({#1+6},{#2+5});\node at ({#1+10},{#2+10}) {#3};}
+% Shaded addition: bgt/xnor/ZF branch conditions, alongside the beq path.
+\draw[e,fill=black!12] (115,428) rectangle (399,563);
+\draw[e] (153,445)--(137,445) .. controls (121,445) and (121,469) .. (137,469)--(153,469)--cycle;
+\draw[e] (177,535)--(159,535) .. controls (143,535) and (143,559) .. (159,559)--(177,559)--cycle;
+\draw[e] (320,446) .. controls (310,453) and (310,461) .. (320,469)
+ .. controls (308,469) and (296,467) .. (290,457)
+ .. controls (296,449) and (308,446) .. cycle;
+\draw[e] (325,445) .. controls (314,452) and (314,462) .. (325,470);
+\draw[e] (287,457) circle[radius=.60mm];
+\draw[ar] (284,457)--(153,457);
+\draw[ar] (365,450)--(321,450);
+\draw[ar] (365,464)--(321,464);
+\node[anchor=west] at (367,448) {OF};
+\node[anchor=west] at (367,467) {SF};
+\draw[ctl] (230,449)--(153,449);
+\node at (218,441) {\underline{bgt}};
+\draw[e] (249,512)--(258,497)--(268,512)--cycle;
+\draw[e] (258,493) circle[radius=.54mm];
+\draw[ar] (258,490)--(258,465)--(153,465);
+\draw[ar] (278,553)--(177,553);
+\draw[e] (258,553)--(258,512);
+\yrjunction{258}{553}
+\node[anchor=west] at (270,555) {ZF};
+\draw[ctl] (259,542)--(177,542);
+\node at (237,536) {\underline{beq}};
+\draw[e] (125,457)--(100,457)--(100,564) (148,547)--(109,547)--(109,564);
+\node at (74,516) {\underline{PCWr}};
+\draw[ctl] (91,524)--(91,565);
+\draw[e] (88,562) .. controls (96,569) and (106,569) .. (114,562)
+ .. controls (113,573) and (111,587) .. (101,590)
+ .. controls (91,588) and (89,574) .. cycle;
+\draw[ar] (101,590)--(101,621);
+% OF-inhibited register write.
+\node at (459,517) {\underline{RegWr}};
+\draw[ctl] (489,523)--(489,557);
+\draw[e] (563,527)--(546,534)--(563,542)--cycle (542,534) circle[radius=.57mm];
+\draw[ar] (539,534)--(504,534)--(504,557);
+\draw[e] (563,534)--(596,534);
+\node[anchor=west] at (598,534) {OF};
+\draw[e] (485,557)--(509,557)--(509,570) .. controls (509,589) and (485,589) .. (485,570)--cycle;
+\draw[e] (497,584)--(497,663);
+
+% PC, main memory, and IR.
+\draw[e] (87,621) rectangle (113,711);
+\node at (100,668) {PC};
+\yrclock{100}{711}
+\node[anchor=east] at (94,726) {Clk};
+\draw[ar] (852,666)--(867,666)--(867,602)--(68,602)--(68,666)--(87,666);
+\yrinputmux{145}{645}{100}
+\node at (154,663) {0};\node at (154,728) {1};
+\draw[ar] (113,666)--(145,666);
+\yrjunction{121}{666}
+\node at (158,570) {\underline{IorD}};
+\draw[ctl] (158,580)--(158,648);
+\draw[e] (187,676) rectangle (248,828);
+\node[anchor=west] at (189,692) {Adr};
+\node at (218,732) {存储器};
+\node[anchor=east] at (246,757) {Dout};
+\node[anchor=west] at (189,806) {Din};
+\draw[ar] (170,692)--(187,692);
+\node at (210,570) {\underline{MemWr}};
+\draw[ctl] (200,581)--(200,676);
+\draw[e] (278,657) rectangle (357,844);
+\node[anchor=east] at (354,684) {$\langle25{:}21\rangle$};
+\node[anchor=east] at (354,730) {$\langle20{:}16\rangle$};
+\node[anchor=east] at (354,763) {$\langle15{:}0\rangle$};
+\node at (317,833) {IR};
+\yrclock{292}{844}
+\node at (292,877) {Clk};
+\node at (313,570) {\underline{IRWr}};
+\draw[ctl] (313,581)--(313,657);
+\draw[ar] (248,754)--(278,754);
+\yrjunction{256}{754}
+
+% Instruction fields, register addressing, and register data.
+\draw[e] (466,663) rectangle (554,852);
+\node[align=center] at (513,748) {寄\\存\\器\\堆};
+\node[anchor=west] at (470,683) {Ra};
+\node[anchor=west] at (470,732) {Rb};
+\node[anchor=west] at (470,783) {Rw};
+\node[anchor=west] at (470,831) {Dw};
+\node[anchor=east] at (552,707) {Da};
+\node[anchor=east] at (552,794) {Db};
+\draw[ar] (357,683)--(466,683);
+\draw[ar] (357,731)--(466,731);
+\draw[e] (357,763)--(369,763) (391,683)--(391,641) (380,731)--(380,641);
+\draw[ar] (369,763)--(369,641)--(673,641);
+\yrjunction{380}{641}\yrjunction{391}{641}\yrjunction{391}{683}\yrjunction{380}{731}
+\yrjunction{369}{763}
+\yrinputmux{427}{737}{87}
+\node at (436,749) {0};\node at (436,808) {1};
+\draw[ar] (399,731)--(399,749)--(427,749);
+\yrjunction{399}{731}
+\draw[ar] (369,808)--(427,808);
+\yrjunction{369}{808}
+\node[align=center] at (398,785) {Instr.\\$\langle15{:}11\rangle$};
+\node at (438,571) {\underline{RegDst}};
+\draw[ctl] (440,581)--(440,738);
+\draw[ar] (452,781)--(466,781);
+\yrinputmux{419}{821}{89}
+\node at (428,837) {0};\node at (428,896) {1};
+\draw[ar] (443,829)--(466,829);
+\draw[ar] (256,754)--(256,897)--(419,897);
+\draw[ar] (401,1035)--(401,840)--(419,840);
+\yrjunction{401}{1035}
+\draw[ctl] (431,1048)--(431,910);
+\node at (428,1059) {\underline{MemtoReg}};
+\draw[e] (576,691) rectangle (594,725) (576,778) rectangle (594,813);
+\node at (585,708) {A};\node at (585,795) {B};
+\yrclock{585}{725}\yrclock{585}{813}
+\draw[ar] (554,708)--(576,708);
+\draw[ar] (554,795)--(576,795);
+
+% ALU inputs and result.
+\yrinputmux{633}{649}{100}
+\node at (643,667) {0};\node at (643,732) {1};
+\draw[ar] (121,666)--(121,628)--(613,628)--(613,668)--(633,668);
+\yrjunction{613}{628}
+\draw[ar] (594,709)--(613,709)--(613,733)--(633,733);
+\node at (646,570) {\underline{ALUSelA}};
+\draw[ctl] (646,581)--(646,651);
+\draw[ar] (658,705)--(672,705);
+\yrinputmux{627}{774}{99}
+\node at (638,794) {00};\node at (638,856) {11};
+\draw[ar] (594,795)--(627,795);
+\yrjunction{603}{795}
+\draw[ar] (612,814)--(627,814);
+\node at (610,806) {4};
+\draw[ar] (650,799)--(672,799);
+\draw[ar] (603,795)--(603,1012)--(160,1012)--(160,806)--(187,806);
+\node at (641,1059) {\underline{ALUSelB}};
+\draw[ctl] (639,1048)--(639,874);
+\draw[e] (672,685)--(743,712)--(743,789)--(672,815)--(672,766)--(685,752)--(672,737)--cycle;
+\node at (712,717) {OF};\node at (712,738) {SF};
+\node at (713,756) {ALU};\node at (712,779) {ZF};
+\draw[ar] (743,721)--(759,721);
+\draw[ar] (743,738)--(759,738);
+\draw[ar] (743,777)--(759,777);
+\draw[ar] (743,762)--(779,762);
+\yrjunction{759}{762}
+\draw[e] (722,796)--(722,866);
+\node[anchor=east] at (721,826) {ALUctr};
+
+% PC source, branch-target register and the main return route.
+\draw[e] (817,618)--(852,630)--(852,698)--(817,710)--cycle;
+\node[rotate=-90] at (841,664) {MUX};
+\node at (828,637) {00};\node at (828,667) {01};\node at (828,697) {10};
+\node at (839,570) {\underline{PCSource}};
+\draw[ctl] (835,583)--(835,620);
+\draw[e] (696,649) ellipse[x radius=24,y radius=33];
+\node[align=center] at (696,650) {左移\\2位};
+\yrbitmark{596}{641}{26}
+\draw[ar] (720,638)--(817,638);
+\yrbitmark{725}{639}{28}
+\draw[ar] (613,628)--(613,612)--(737,612)--(737,638);
+\node[anchor=west] at (739,626) {PC$\langle31{:}28\rangle$};
+\draw[ar] (759,762)--(759,668)--(817,668);
+\draw[e] (779,735) rectangle (833,794);
+\node[align=center] at (806,765) {分支\\目标\\地址};
+\yrclock{802}{794}
+\node at (801,819) {Clk};
+\node at (781,570) {\underline{BrWr}};
+\draw[ctl] (785,582)--(785,735);
+\draw[ar] (833,763)--(846,763)--(846,726)--(797,726)--(797,700)--(817,700);
+\draw[ar] (759,762)--(759,838)--(829,838)--(829,1035)--(126,1035)--(126,727)--(145,727);
+
+% Sign extension, second shift, and ALU control.
+\draw[e] (480,907) rectangle (515,974);
+\node[align=center] at (497,940) {扩\\展\\器};
+\draw[ar] (369,763)--(369,940)--(480,940);
+\yrjunction{369}{940}
+\node[anchor=east] at (363,940) {IR$\langle15{:}0\rangle$};
+\node at (498,1060) {\underline{ExtOp}};
+\draw[ctl] (496,1048)--(496,974);
+\draw[e] (575,940) ellipse[x radius=24,y radius=33];
+\node[align=center] at (575,941) {左移\\2位};
+\draw[ar] (515,940)--(551,940);
+\yrbitmark{448}{940}{16}
+\yrbitmark{525}{940}{32}
+\yrjunction{534}{940}
+\draw[ar] (534,940)--(534,877)--(582,877)--(582,836)--(627,836);
+\draw[ar] (599,940)--(610,940)--(610,857)--(627,857);
+\draw[e] (700,866)--(743,866)--(765,899)--(677,899)--cycle;
+\node at (719,881) {MUX};\node at (692,892) {1};\node at (746,892) {0};
+\draw[e] (653,925) rectangle (735,969);
+\node[align=center] at (694,948) {ALU局部\\控制器};
+\draw[ar] (692,925)--(692,899);
+\draw[ar] (369,940)--(369,998)--(692,998)--(692,969);
+\yrbitmark{693}{990}{6}
+\node at (744,1059) {\underline{ALUop}};
+\draw[ctl] (746,1048)--(746,899);
+\node at (811,1059) {\underline{R-type}};
+\draw[ctl] (795,1048)--(795,879)--(752,879);
+\end{tikzpicture}

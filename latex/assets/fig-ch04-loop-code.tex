@@ -1,0 +1,13 @@
+% Original figure 4.4, with the three I-format right blocks and the jump block spanning columns.
+\begin{bookisaencoding}
+\foreach \x/\bits in {9/6,27/5,45/5,63/5,81/5,99/6}
+  \node at (\x,-3.4) {\bits 位};
+\bookisafieldrow{0}{80000}{18/0,18/0,18/19,18/9,18/2,18/0}
+\bookisafieldrow{5.1}{80004}{18/0,18/9,18/22,18/9,18/0,18/32}
+\bookisafieldrow{10.2}{80008}{18/35,18/9,18/8,54/0}
+\bookisafieldrow{15.3}{80012}{18/5,18/8,18/21,54/2}
+\bookisafieldrow{20.4}{80016}{18/8,18/19,18/21,54/1}
+\bookisafieldrow{25.5}{80020}{18/2,90/20000}
+\node[anchor=east,inner sep=0pt] at (-4,33) {80024};
+\node at (9,33) {\(\cdots\)};
+\end{bookisaencoding}

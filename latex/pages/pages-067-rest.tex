@@ -1,0 +1,19 @@
+% Chapter 3 source p.67 continued after analysis exercise 12.
+\begin{bookexercise}[org_ch03_comp13]
+假设有两个实数 \(x\) 和 \(y\)，\(x=-68\)，\(y=-8.25\)，它们在 C 语言程序中定义为 float 型变量（用 IEEE 754 单精度浮点数格式表示），\(x\) 和 \(y\) 分别存放在寄存器 A 和 B 中。另外，还有两个寄存器 C 和 D。A、B、C、D 都是 32 位寄存器。请回答下列问题（要求最终用十六进制表示二进制序列）。
+\begin{booksubparts}
+\item 寄存器 A 和 B 中的内容分别是什么？
+\item 若 \(x\) 和 \(y\) 相加后的结果存放在寄存器 C 中，则寄存器 C 中的内容是什么？
+\item 若 \(x\) 和 \(y\) 相减后的结果存放在寄存器 D 中，则寄存器 D 中的内容是什么？
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item \(x=-68=-\bookfloatraw{100 0100B}=-1.0001\mathrm B\times2^6\)，因此，符号位为 1，阶码为 1000 0101B，尾数小数部分为 000 1000 0000 0000 0000 0000B，浮点数表示形式为 1 1000 0101 000 1000 0000 0000 0000 0000，十六进制形式为 C288 0000H。\(y=-8.25=-1000.01\mathrm B=-1.00001\mathrm B\times2^3\)，因此，符号位为 1，阶码为 1000 0010B，尾数小数部分为 000 0100 0000 0000 0000 0000B，浮点数表示形式为 1 1000 0010 000 0100 0000 0000 0000 0000，十六进制形式为 C104 0000H。因此，寄存器 A 和 B 中的内容分别是 C288 0000H、C104 0000H。
+\item 两个浮点数相加的步骤如下。
+\begin{booksteps}
+\bookstep{org_ch03_comp13_align} 对阶。
+
+\(\booknotation{E_x}{移}=\bookfloatraw{1000 0101}\)，\(\booknotation{E_y}{移}=\bookfloatraw{1000 0010}\)，\(\booknotation{\Delta E}{补}=\booknotation{E_x-E_y}{补}=\booknotation{E_x}{移}+\booknotation{-\booknotation{E_y}{移}}{补}=\bookfloatraw{1000 0101}+\bookfloatraw{0111 1110}=\bookfloatraw{0000 0011}\)，\(E_x-E_y=+3\)，\(E_x\) 大于 \(E_y\)，所以对 \(y\) 进行对阶。对阶后，\(y=-0.00100001\times2^6\)。即 \(y\) 的浮点表示为 1 1000 0101（0）001 0000 1000 0000 0000 0000。
+\bookstep{org_ch03_comp13_add} 尾数相加。
+
+\(x\) 的尾数为 −1. 000 1000 0000 0000 0000 0000，\(y\) 的尾数为 −0. 001 0000 1000 0000 0000 0000。

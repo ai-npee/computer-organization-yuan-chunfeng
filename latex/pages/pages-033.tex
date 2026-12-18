@@ -1,0 +1,53 @@
+表示为 C3109A00H。
+\end{bookanswerfor}
+\end{bookanswercommentary}
+\end{bookselectsection}
+\begin{bookselectsection}{分析应用题}
+\begin{bookexercise}[org_ch02_comp01]
+实现下列各数的转换。
+\begin{bookconversion}
+\item \(\bookradix{25.8125}{10}=\bookradix{?}{2}=\bookradix{?}{8}=\bookradix{?}{16}\)
+\item \(\bookradix{101101.011}{2}=\bookradix{?}{10}=\bookradix{?}{8}=\bookradix{?}{16}=\bookradix{?}{8421}\)
+\item \(\bookradix{0101\,1001\,0110.0011}{8421}=\bookradix{?}{10}=\bookradix{?}{2}=\bookradix{?}{16}\)
+\item \(\bookradix{4\mathrm E.\mathrm C}{16}=\bookradix{?}{10}=\bookradix{?}{2}\)
+\end{bookconversion}
+\begin{bookanalysisfull}
+\begin{bookconversion}
+\item \(\bookradix{25.8125}{10}=\bookradix{1\,1001.1101}{2}=\bookradix{31.64}{8}=\bookradix{19.\mathrm D}{16}\)
+\item {\small\(\bookradix{101101.011}{2}=\bookradix{45.375}{10}=\bookradix{55.3}{8}=\bookradix{2\mathrm D.6}{16}=\bookradix{0100\,0101.0011\,0111\,0101}{8421}\)}
+\item \(\bookradix{0101\,1001\,0110.0011}{8421}=\bookradix{596.3}{10}=\bookradix{1001010100.010011\cdots}{2}=\bookradix{254.4\cdots}{16}\)
+\item \(\bookradix{4\mathrm E.\mathrm C}{16}=\bookradix{78.75}{10}=\bookradix{100\,1110.11}{2}\)
+\end{bookconversion}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp02]
+假定机器数为 8 位（1 位符号，7 位数值），写出下列各二进制数的原码和补码表示。
+\[
+ +0.1001,-0.1001,+1.0,-1.0,+0.010100,-0.010100,+0,-0
+\]
+\begin{bookanalysisfull}
+上述各二进制数的原码和补码表示在\booktabref{org_ch02_tab_small}中给出。
+\begin{booksolidtable}{小数的原码和补码表示}{org_ch02_tab_small}
+\begin{bookgrid}{C{.325}|C{.325}|C{.325}}
+\bookgridhead
+数\quad 值 & 原\quad 码 & 补\quad 码\\ \hline
+\(+0.1001\) & 0.1001000 & 0.1001000 \\ \hline
+\(-0.1001\) & 1.1001000 & 1.0111000 \\ \hline
+\(+1.0\) & 溢出 & 溢出 \\ \hline
+\(-1.0\) & 溢出 & 1.0000000 \\ \hline
+\(+0.010100\) & 0.0101000 & 0.0101000 \\ \hline
+\(-0.010100\) & 1.0101000 & 1.1011000 \\ \hline
+\(+0\) & 0.0000000 & 0.0000000 \\ \hline
+\(-0\) & 1.0000000 & 0.0000000 \\
+\bookgridfoot
+\end{bookgrid}
+\end{booksolidtable}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp03]
+假定机器数为 8 位（1 位符号，7 位数值），写出下列各二进制数的补码和移码表示。
+\[
+ +1001,-1001,+1,-1,+10100,-10100,+0,-0
+\]
+\begin{bookanalysisfull}
+上述各二进制数的补码和移码表示在\booktabref{org_ch02_tab_integer}中给出。

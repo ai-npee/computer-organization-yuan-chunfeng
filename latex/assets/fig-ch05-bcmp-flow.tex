@@ -1,0 +1,41 @@
+% Original p.150: Fig. 5.14 instruction flow with three separate condition decisions.
+\begin{tikzpicture}[x=.149mm,y=-.177mm,
+ wire/.style={draw=black!83,line width=.42pt},going/.style={wire,->,>=latex},
+ every node/.style={font=\fontsize{7.7pt}{8.9pt}\selectfont,inner sep=.45mm}]
+\draw[wire,rounded corners=2.35mm] (707,267) rectangle (786,295);
+\node at (746,282) {开始};
+\draw[going] (746,295)--(746,319);
+\draw[wire] (746,319)--(808,340)--(746,362)--(684,340)--cycle;
+\node at (746,341) {\(\mathrm R[\mathrm{rd}]=0\)};
+\draw[wire] (808,340)--(907,340)--(907,754);
+\node at (853,322) {是};
+\draw[going] (746,362)--(746,400);
+\node[anchor=west] at (752,378) {否};
+\draw[wire] (603,400) rectangle (889,427);
+\node at (746,413) {\(\mathrm R[\mathrm{rt1}]{\gets}\mathrm M[\mathrm R[\mathrm{rs}]],\ \mathrm R[\mathrm{rt2}]{\gets}\mathrm M[\mathrm R[\mathrm{rt}]]\)};
+\draw[going] (746,427)--(746,457);
+\draw[wire] (746,457)--(829,479)--(746,502)--(663,479)--cycle;
+\node at (746,479) {\(\mathrm R[\mathrm{rt1}]=\mathrm R[\mathrm{rt2}]\)};
+\draw[wire] (829,479)--(907,479);
+\node at (863,467) {否};
+\draw[going] (746,502)--(746,531);
+\node[anchor=west] at (752,515) {是};
+\draw[wire] (603,531) rectangle (889,558);
+\node at (746,544) {\(\mathrm R[\mathrm{rs}]{\gets}\mathrm R[\mathrm{rs}]+4,\ \mathrm R[\mathrm{rt}]{\gets}\mathrm R[\mathrm{rt}]+4\)};
+\draw[going] (746,558)--(746,591);
+\draw[wire] (672,591) rectangle (821,620);
+\node at (746,605) {\(\mathrm R[\mathrm{rd}]{\gets}\mathrm R[\mathrm{rd}]-1\)};
+\draw[going] (746,620)--(746,644);
+\draw[wire] (746,644)--(809,666)--(746,688)--(685,666)--cycle;
+\node at (746,666) {\(\mathrm R[\mathrm{rd}]=0\)};
+\draw[going] (685,666)--(589,666)--(589,374)--(746,374);
+\node at (637,651) {否};
+\draw[going] (746,688)--(746,716);
+\node[anchor=west] at (752,702) {是};
+\draw[wire] (706,716) rectangle (789,743);
+\node at (747,729) {\(\mathrm R[\mathrm{rs}]{\gets}0\)};
+\draw[going] (907,754)--(746,754);
+\draw[going] (746,743)--(746,775);
+\draw[wire,rounded corners=2.35mm] (707,775) rectangle (786,803);
+\node at (746,790) {结束};
+\end{tikzpicture}

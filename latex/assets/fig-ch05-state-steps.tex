@@ -1,0 +1,45 @@
+% Original figure 5.7: finite-state transition diagram for the multicycle datapath.
+\begin{bookcpuwirediagram}{.144}
+ \newcommand\cpustate[4]{%
+  \draw (#1,#2) circle[radius=80];
+  \node[cpu label,font=\fontsize{8.2pt}{9.55pt}\selectfont] at (#1,#2) {#4};
+  \node[cpu label,anchor=south west] at ({#1+5},{#2-82}) {#3};
+ }
+ \cpustate{390}{136}{0:IFetch}{ALUOp=addu\\1:PCWr, IRWr\\x:PCWrCond\\RegDst\\\(\cdots\)}
+ \cpustate{614}{136}{1:RFetch/ID}{ALUOp=addu\\1:BrWr,EXTOp\\ALUSelB=11\\x:RegDst\\\(\cdots\)}
+ \cpustate{906}{136}{2:BrFinish}{1:ALUSelA\\PCWrCond\\PCSource=10\\ALUOp=subu\\ALUSelB=00\\\(\cdots\)}
+ \cpustate{931}{352}{3:JumpFinish}{1:PCWr\\PCSource=00\\0:RegWr, IRWr,\\MemWr, BrWr\\\(\cdots\)}
+ \cpustate{749}{352}{4:oriExec}{1:ALUSelA\\ALUSelB=10\\ALUOp=or\\0:MemtoReg\\\(\cdots\)}
+ \cpustate{749}{554}{5:oriFinish}{1:RegWr\\ALUSelA\\ALUSelB=10\\ALUOp=or\\0:MemtoReg\\\(\cdots\)}
+ \cpustate{562}{352}{}{1:RegDst\\ALUSelA\\ALUSelB=00\\ALUOp=R-type\\x:IorD\\\(\cdots\)}
+ \cpustate{562}{554}{7:RFinish}{1:RegDst,\\ALUSelA, RegWr\\ALUSelB=00\\ALUOp=R-type\\x:IorD\\\(\cdots\)}
+ \cpustate{362}{352}{}{1:ALUSelA\\IorD, EXTOP\\ALUSelB=10\\ALUOp=addu\\\(\cdots\)}
+ \cpustate{362}{554}{9:swFinish}{1:ALUSelA\\IorD, EXTOP\\MemWr\\ALUSelB=10\\ALUOp=addu\\\(\cdots\)}
+ \cpustate{169}{352}{10:MemFetch}{1:ALUSelA\\IorD, EXTOP\\MemtoReg\\ALUSelB=10\\ALUOp=addu\\\(\cdots\)}
+ \cpustate{169}{554}{11:lwFinish}{1:ALUSelA\\IorD, EXTOP\\MemtoReg, RegWr\\ALUSelB=10\\ALUOp=addu\\\(\cdots\)}
+ \bookcpuwirelabel[anchor=south west]{585}{271}{6:RExec}
+ \bookcpuwirelabel[anchor=south west]{405}{277}{8:MemAdr}
+ % Branches and returns to instruction fetch.
+ \draw[cpu arrow] (470,135)--(533,135);
+ \draw[cpu arrow] (694,135)--(826,135);
+ \draw[cpu arrow] (690,154)--(915,274);
+ \draw[cpu arrow] (666,196)--(742,272);
+ \draw[cpu arrow] (584,210)--(569,272);
+ \draw[cpu arrow] (539,163)--(377,273);
+ \draw[cpu arrow] (281,350)--(249,350);
+ \draw[cpu arrow] (986,135)--(1048,135);
+ \draw[cpu arrow] (1011,350)--(1048,350);
+ \draw[cpu arrow] (169,432)--(169,474);
+ \draw[cpu arrow] (362,432)--(362,474);
+ \draw[cpu arrow] (562,432)--(562,474);
+ \draw[cpu arrow] (749,432)--(749,474);
+ \foreach \x in {169,362,562,749}{\draw[cpu arrow] (\x,634)--(\x,669);}
+ \draw[cpu arrow] (169,669)--(1048,669)--(1048,27)--(390,27)--(390,55);
+ \bookcpuwirelabel[anchor=south west]{702}{133}{beq}
+ \bookcpuwirelabel[anchor=south west]{725}{170}{jump}
+ \bookcpuwirelabel[anchor=south west]{687}{225}{ori}
+ \bookcpuwirelabel[anchor=south west]{584}{240}{R-type}
+ \bookcpuwirelabel[anchor=south]{507}{224}{lw/sw}
+ \bookcpuwirelabel[anchor=south]{264}{348}{lw}
+ \bookcpuwirelabel[anchor=west]{368}{447}{sw}
+\end{bookcpuwirediagram}

@@ -1,0 +1,67 @@
+% Fig. 5.12. Original physical 150; redrawn with the source arrows and gate bubbles.
+\begin{tikzpicture}[x=.177mm,y=-.176mm,
+ edge/.style={draw=black!82,line width=.38pt},
+ arr/.style={edge,->,>=latex},
+ every node/.style={font=\fontsize{8.7pt}{10pt}\selectfont,inner sep=.45mm,align=center}]
+\begin{scope}[edge]
+\draw (200,175) rectangle (381,203) (246,175)--(246,203) (294,175)--(294,203);
+\node[anchor=east] at (193,190) {IR};
+\node at (223,190) {OP};
+\node at (270,190) {MOD};
+\node at (337,190) {Imm8};
+\draw (283,234) rectangle (383,263);
+\node at (333,249) {符号扩展};
+\draw (264,294) rectangle (403,323);
+\node at (334,309) {移位器(左移一位)};
+\draw[arr] (333,203)--(333,234);
+\draw (328,211)--(337,219);
+\node[anchor=west] at (341,220) {8};
+\draw[arr] (333,263)--(333,294);
+\draw (328,272)--(337,280);
+\node[anchor=west] at (341,279) {16};
+\draw (408,175) rectangle (590,203);
+\node at (499,190) {PC};
+\draw (637,250)--(675,250)--(682,264)--(690,250)--(726,250)
+  --(707,288)--(657,288)--cycle;
+\node at (682,277) {加法器};
+\draw[arr] (497,203)--(497,224)--(655,224)--(655,249);
+\draw[arr] (707,219)--(707,249);
+\node at (707,207) {\(+2\)};
+\draw (461,328)--(496,328)--(505,343)--(514,328)--(551,328)
+  --(529,367)--(481,367)--cycle;
+\node at (505,354) {加法器};
+\draw[arr] (334,323)--(334,350)--(422,350)--(422,295)--(480,295)--(480,328);
+\draw[arr] (682,304)--(532,304)--(532,328);
+\draw (612,407)--(699,407)--(679,448)--(631,448)--cycle;
+\node at (629,420) {1};
+\node at (680,420) {0};
+\node at (655,437) {MUX};
+\draw[arr] (505,367)--(505,385)--(629,385)--(629,407);
+\draw[arr] (682,288)--(682,407);
+\draw[arr] (655,448)--(655,464)--(876,464)--(876,146)--(497,146)--(497,175);
+
+% SF XOR OF with output bubble, then NOR with ZF, then bgt-enabled AND.
+\draw (750,175) rectangle (846,203) (782,175)--(782,203) (815,175)--(815,203);
+\node at (766,190) {ZF};
+\node at (799,190) {SF};
+\node at (831,190) {OF};
+\draw (805,203)--(805,230) (819,203)--(819,230);
+\draw (800,226) .. controls (806,232) and (817,234) .. (824,226);
+\draw (800,231) .. controls (808,238) and (817,238) .. (824,231)
+      .. controls (822,246) and (820,256) .. (812,260)
+      .. controls (804,255) and (801,244) .. cycle;
+\draw (812,263) circle[radius=3];
+\draw (812,266)--(812,321);
+\draw (767,203)--(767,285)--(799,285)--(799,321);
+\draw (794,316) .. controls (801,325) and (809,326) .. (819,316)
+      .. controls (817,330) and (816,340) .. (807,345)
+      .. controls (799,342) and (794,331) .. cycle;
+\draw (807,348) circle[radius=3];
+\draw (807,351)--(807,412)--(772,412);
+\draw (772,407)--(757,407) .. controls (739,407) and (739,432) .. (757,432)
+ --(772,432)--cycle;
+\draw (772,425)--(824,425);
+\node[anchor=west] at (827,425) {bgt};
+\draw[arr] (744,419)--(694,419);
+\end{scope}
+\end{tikzpicture}

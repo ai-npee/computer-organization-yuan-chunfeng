@@ -1,0 +1,50 @@
+\bookchoices[mode=four]{原码}{补码}{反码}{移码}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q23]
+假定某数采用 IEEE 754 单精度浮点数格式表示为 4510 0000H，则该数的值是\bookblank。
+\bookchoices[mode=two,content=math]{(+1.125)_{10}\times2^{10}}{(+1.125)_{10}\times2^{11}}{(+0.125)_{10}\times2^{11}}{(+0.125)_{10}\times2^{10}}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q24]
+假定某数采用 IEEE 754 单精度浮点数格式表示为 C820 0000H，则该数的值是\bookblank。
+\bookchoices[mode=two,content=math]{(-1.01)_{10}\times2^{17}}{(-1.01)_{10}\times2^{144}}{(-1.25)_{10}\times2^{17}}{(-1.25)_{10}\times2^{144}}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q25]
+假定变量 i、f 的数据类型分别是 int、float。已知 i=12345，f=1.2345e3，则在一个 32 位机器中执行下列表达式时，结果为“假”的是\bookblank。
+\bookchoices[mode=two]{i==(int)(float)i}{i==(int)(double)i}{f==(float)(int)f}{f==(float)(double)f}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q26]
+IBM 370 的短浮点数格式中，总位数为 32 位，左边第一位（\(b_0\)）为数符，随后 7 位（\(b_1\)～\(b_7\)）为阶码，用移码表示，偏置常数为 64，右边 24 位（\(b_8\)～\(b_{31}\)）为 6 位十六进制原码小数表示的尾数，采用规格化形式。若将十进制数 \(-265.625\) 用该浮点数格式表示，则应表示为\bookblank。（用十六进制形式表示）
+\bookchoices[mode=four]{C310 9A00H}{4310 9A00H}{8310 9A00H}{0310 9A00H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q27]
+假定两种浮点数表示格式的位数都是 32 位，但格式 1 的阶码长，尾数短，而格式 2 的阶码短，尾数长，其他所有规定都相同。则它们可表示的数的精度和范围为\bookblank。
+\bookchoices[mode=vertical]
+{两者可表示的数的范围和精度均相同}
+{格式 1 可表示的数的范围更小，但精度更高}
+{格式 2 可表示的数的范围更小，但精度更高}
+{格式 1 可表示的数的范围更大，且精度更高}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q28]
+在一般的计算机系统中，西文字符编码普遍采用\bookblank。
+\bookchoices[mode=four]{BCD 码}{ASCII 码}{格雷码}{CRC 码}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q29]
+假定某计算机按字节编址，采用小端方式，有一个 float 型变量 x 的地址为 FFFF C000H，x=1234 5678H，则在内存单元 FFFF C001H 中存放的内容是\bookblank。
+\bookchoices[mode=four]{1234H}{34H}{56H}{5678H}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q30]
+下面有关机器字长的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]
+{机器字长是指 CPU 中定点运算数据通路宽度}
+{机器字长一般与 CPU 中寄存器的位数有关}
+{机器字长决定了数的表示范围和表示精度}
+{机器字长对计算机硬件的造价没有影响}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_q31]
+下面是关于计算机中存储器容量单位的叙述，其中错误的是\bookblank。
+\bookchoices[mode=vertical]
+{最小的计量单位为位（b），表示一位 0 或 1}
+{最基本的计量单位是字节（B），一个字节等于 8b}
+{一台计算机的编址单位、指令字长和数据字长都一样，且是字节的整数倍}
+{主存容量为 1KB，其含义是主存中能存放 1024B 的二进制信息}
+\end{bookexercise}

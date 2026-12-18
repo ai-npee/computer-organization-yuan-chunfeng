@@ -1,0 +1,39 @@
+\begin{booksummaryitem}{数据通路设计举例}
+以 MIPS 指令系统为例，以下概要介绍单周期数据通路和多周期数据通路的设计原理和设计步骤。
+\begin{booksubparts}
+\item 确定实现目标。为方便起见，假定数据通路实现的目标是\booktabref{org_ch05_tab_target_instructions}所示的 11 条 MIPS 指令。
+\begin{booksolidtable}{11 条目标指令及其功能描述}{org_ch05_tab_target_instructions}
+\label{orgCh05TableMipsInstructions}% cross-chapter alias
+\begin{bookcpuinstructions}
+add rd,rs,rt\newline sub rd,rs,rt&
+ \(\bookcpumem{PC},\mathrm{PC}\leftarrow\mathrm{PC}+4\)\newline
+ \(\bookcpureg{rd}\leftarrow\bookcpureg{rs}\pm\bookcpureg{rt}\)&
+ 从 PC 所指的内存单元中取指令，并 PC 加 4\newline
+ 从 rs、rt 中取数后相加减，若溢出则异常处理，否则结果送 rd\\\hline
+subu rd,rs,rt&\(\bookcpureg{rd}\leftarrow\bookcpureg{rs}-\bookcpureg{rt}\)&从 rs、rt 中取数后相减，结果送 rd（不进行溢出判断）\\\hline
+slt rd,rs,rt&\bookcpucompare&
+ 从 rs、rt 中取数后按带符号整数来判断两数大小\newline 小于则 rd 中置 1，否则，rd 中清零\newline （不进行溢出判断）\\\hline
+sltu rd,rs,rt&\bookcpucompare&
+ 从 rs、rt 中取数后按无符号数来判断两数大小\newline 小于则 rd 中置 1，否则，rd 中清零\newline （不进行溢出判断）\\\hline
+ori rt,rs,imm16&\(\bookcpureg{rt}\leftarrow\bookcpureg{rs}\mid\mathrm{ZeroExt}(\mathrm{imm16})\)&从 rs 取数，将 imm16 进行零扩展，然后两者按位或，结果送 rt\\\hline
+addiu rt,rs,imm16&\(\bookcpureg{rt}\leftarrow\bookcpureg{rs}+\bookcpuextimm\)&从 rs 取数，将 imm16 进行符号扩展，然后两者相加，结果送 rt（不进行溢出判断）\\\hline
+lw rt,rs,imm16&
+ \(\mathrm{Addr}\leftarrow\bookcpureg{rs}+\bookcpuextimm\)\newline
+ \(\bookcpureg{rt}\leftarrow\bookcpumem{Addr}\)&
+ 从 rs 取数，将 imm16 进行符号扩展，然后两者相加，结果作为访存地址 Addr，从 Addr 中取数并送 rt\\\hline
+sw rt,rs,imm16&
+ \(\mathrm{Addr}\leftarrow\bookcpureg{rs}+\bookcpuextimm\)\newline
+ \(\bookcpumem{Addr}\leftarrow\bookcpureg{rt}\)&
+ 从 rs 取数，将 imm16 进行符号扩展，然后两者相加，结果作为访存地址 Addr，将 rt 送 Addr 中\\\hline
+beq rs,rt,imm16&
+ \(\mathrm{Cond}\leftarrow\bookcpureg{rs}-\bookcpureg{rt}\)\newline
+ if \((\mathrm{Cond}\ \mathrm{eq}\ 0)\)\newline
+ \hspace*{1em}\(\mathrm{PC}\leftarrow\mathrm{PC}+4+\)\newline
+ \hspace*{1em}\((\bookcpuextimm\times4)\)&
+ 做减法以比较 rs 和 rt 中内容的大小，并计算下一条指令地址，然后根据比较结果修改 PC。转移目标地址采用相对寻址，基准地址为下一条指令地址（即 PC+4），位移量为立即数 imm16 经符号扩展后的值的 4 倍。因此，转移目标指令的范围为相对于当前指令的前 32 767 到后 32 768 条指令\\\hline
+j target&
+ \(\mathrm{PC}{<}31;2{>}\leftarrow\mathrm{PC}{<}31;28{>}\parallel\)\newline
+ \(\mathrm{target}{<}25;0{>}\)&
+ 第一步无须进行 PC+4 而直接计算目标地址，符号 \(\parallel\) 表示“拼接”\\
+\end{bookcpuinstructions}
+\end{booksolidtable}

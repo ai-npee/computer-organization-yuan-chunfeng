@@ -1,0 +1,54 @@
+% Shared helpers discovered while transcribing the exact CPU source.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrchapterfive}[2026/12/18 register-transfer and response environments]
+\RequirePackage{array,amsmath,enumitem,fontspec,hyperref,xstring}
+\usetikzlibrary{decorations.pathreplacing}
+\newfontfamily\yrregistersymbols[Path=../fonts/]{DejaVuSans.ttf}
+\providecommand\bookcircleone{{\yrregistersymbols①}}
+\providecommand\bookcircletwo{{\yrregistersymbols②}}
+\providecommand\bookcirclethree{{\yrregistersymbols③}}
+\providecommand\bookquestionref[1]{\ref{#1}}
+\providecommand\bookregtransfer[2]{\ensuremath{\mathrm{#1}\gets#2}}
+\providecommand\bookcellpair[2]{\begin{tabular}[c]{@{}l@{}}#1\\[-1pt]#2\end{tabular}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\leftskip=10mm\relax}
+  p{\dimexpr#1\linewidth-2\tabcolsep\relax}}
+\NewDocumentEnvironment{bookanswerfor}{m}
+  {\par\indent\bookquestionref{#1}.\enspace\ignorespaces}{\par}
+
+\NewDocumentEnvironment{bookcircuitfigure}{m m}
+  {\par\vspace{2.55mm}\begingroup\let\bfseries\mdseries\begin{bookfigure}{#1}{#2}}
+  {\end{bookfigure}\endgroup\vspace{3.28mm}}
+\NewDocumentEnvironment{bookregistertable}{m m}
+  {\par\smallskip\begingroup\setlength\extrarowheight{1.0pt}\begin{booktable}{#1}{#2}}
+  {\end{booktable}\endgroup}
+\newlist{yrsubparts}{enumerate}{1}
+\setlist[yrsubparts]{label=（\arabic*）,wide=2em,leftmargin=0pt,topsep=0pt,itemsep=0pt,parsep=0pt,labelsep=0pt}
+\NewDocumentEnvironment{booksubparts}{}{\begin{yrsubparts}}{\end{yrsubparts}}
+\NewDocumentEnvironment{bookanalysisfull}{O{normal}}
+  {\par\IfStrEq{#1}{tight}{}{\medskip}\begin{bookanalysis}\textbf{【分析解答】}\par\ignorespaces}
+  {\end{bookanalysis}}
+
+\NewDocumentEnvironment{bookregistercontinuation}{m}
+ {\par\begingroup\centering\normalfont\setlength\extrarowheight{1.0pt}%
+  {\raggedleft\hyperref[#1]{续表}\hspace{8mm}\par}\smallskip
+  \fontsize{10.5pt}{14pt}\selectfont\ignorespaces}
+ {\par\endgroup\medskip}
+\newcommand\bookfigpartref[3]{\hyperref[#2]{图\hspace{.18em}\ref*{#1}(#3)}}
+
+\NewDocumentEnvironment{bookclocksteps}{}{\par}{\par}
+\newcommand\bookclockstep[1]{\par\indent#1\par}
+% Paragraphs beside a source drawing, with a stable shared caption and destination.
+\NewDocumentEnvironment{booksidepanel}{m m m +b}
+ {\par\vspace{-.36\baselineskip}\noindent%
+  \begin{minipage}[t]{.655\linewidth}\vspace{0pt}%
+  \setlength\parindent{2em}\setlength\parskip{0pt}\fontsize{10.85pt}{15.4pt}\selectfont
+  #4\par\end{minipage}\hfill%
+  \begin{minipage}[t]{.320\linewidth}\vspace{0pt}%
+  \let\bfseries\mdseries
+  \begin{bookfigure}{#1}{#2}\input{#3}\end{bookfigure}
+  \end{minipage}\par}
+ {}
+\NewDocumentEnvironment{bookanalysiscontinuation}{}{\par\noindent}{\par}
+\newcommand\bookanalysisheading{\par\indent\textbf{【分析解答】}\par}
+\endinput
+

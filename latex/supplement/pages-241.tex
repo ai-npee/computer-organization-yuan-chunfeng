@@ -1,0 +1,40 @@
+% Physical 249, printed 241. 8.4 FAQ 3–10.
+\noindent 数能否达到很大，使得同时有很多事务在很短的时间内得到快速响应。也就是说，对响应时间的要求更高，而不大在乎吞吐率。但是，像多媒体点播系统，就希望系统的吞吐量很大，要求单位时间内能有大量数据读出，以满足播放要求。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{数据传输率中的 K、M、G 等的含义和主存容量中的含义一样吗？在磁盘容量中的含义呢？}\label{orgCh08FAQQ4}
+\begin{bookshortanswer}
+不一样。在主存容量中，K 表示 \(2^{10}\)，M 表示 \(2^{20}\)，G 表示 \(2^{30}\)。但是，在数据传输率中，因为数据传输速度和时钟频率有关，时钟频率通常以 kHz、MHz、GHz 来表示，所以，传输速率一般用 kB/s、MB/s、GB/s 来表示，这里的 k 表示 \(10^3\)，M 表示 \(10^6\)，G 表示 \(10^9\)。在计算中，可能会混淆使用，因为，数据块的大小还是用 K 表示 \(2^{10}\)，M 表示 \(2^{20}\)，G 表示 \(2^{30}\)，而传输速率又和数据块大小有关，这样使得计算变得很复杂，所以，很多场合下，不区分它们之间的差别，而是看成一样的来处理。
+
+磁盘容量以兆字节（MB）或吉字节（GB）为单位，\(1\mathrm{GB}=1024\mathrm{MB}=2^{30}\mathrm{B}\)。但硬盘厂商在标称硬盘容量时通常取 \(1\mathrm{GB}=1000\mathrm{MB}=10^9\mathrm{B}\)，因此在 BIOS 中或在格式化硬盘时显示的容量会比厂家的标称值小。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{什么是 I/O 设备的数据速率？各种外设的数据速率相差很大吗？}\label{orgCh08FAQQ5}
+\begin{bookshortanswer}
+是在 I/O 设备和主机之间传输数据时的峰值速率。各种 I/O 设备的数据速率相差很大。有键盘、鼠标这种极慢速的设备，大约每秒 10B，也有磁盘和网络设备等这些每秒能达到几十兆字节到上百兆字节的快速设备。不同传输速率的外设所用的外设接口不同，在主板上的连接方式不同，所用的 I/O 方式也不同。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{磁盘上信息是如何组织的？磁盘的最小编址单位是什么？}\label{orgCh08FAQQ6}
+\begin{bookshortanswer}
+磁盘表面被分为许多同心圆，每个同心圆被称为一个磁道。信息存储在磁道上。每个磁道被划分为若干段，又叫扇区。每个扇区存放一个记录块，每个记录块有相应的地址标识字段、数据字段和校验字段等。到磁盘上寻找数据时，只要定位到数据在哪个磁头的哪个磁道的哪个扇区。所以，扇区是磁盘的最小编址单位。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{一个磁盘扇区的大小总是 512B 吗？}\label{orgCh08FAQQ7}
+\begin{bookshortanswer}
+不是。以前，一个磁盘扇区的大小一直都是 512B。但是，最近几年，硬盘制造公司正在从传统的 512B 扇区迁移到更大、更高效的 4096B 扇区，通常称为 4K 扇区。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{盘面号和磁头号是一回事吗？}\label{orgCh08FAQQ8}
+\begin{bookshortanswer}
+是的。硬盘是一个盘组，由多个盘片组成，每个盘片有两个面。每个盘面上有一个磁头，用于对该盘面上的信息进行读写。所以，磁头号就是盘面号。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{柱面号和磁道号是一回事吗？}\label{orgCh08FAQQ9}
+\begin{bookshortanswer}
+是的。硬盘是一个盘组，由多个盘面组成，所有盘面上相同编号的磁道构成了一个圆柱面（但物理上这个圆柱面是不存在的），有多少磁道就形成多少圆柱面，磁道号就是圆柱面号。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{当一个磁道存满后，信息是在同一个盘面的下一个磁道存放，还是在同一个柱面的下一个盘面存放？}\label{orgCh08FAQQ10}
+\begin{bookshortanswer}
+当一个磁道存满后，如果信息是在同一个盘面的下一个磁道存放，则需要移动磁头，移动磁头是机械运动，花费时间较长，且有机械磨损；如果信息在同一个柱面的下一个盘面存放，则不需移动磁头，即，磁道号不变，只要给出一个相邻盘面号，通过译码电路选取该%
+% p242 continues.

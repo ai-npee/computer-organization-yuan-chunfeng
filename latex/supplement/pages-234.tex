@@ -1,0 +1,28 @@
+% Physical 242, printed 234. 8.3 bus operation terms.
+\begin{bookterm}{并行传输}{parallel transfer}\phantomsection\label{orgCh08TermParallelTransfer}
+总线中传输的数据在数据线上同时有多位一起传送，每一位要有一根数据线，因此由多根数据线组成。其特点是同时可以传输多个数据，但数据之间必须同步，而且因为数据线多，使得相互间干扰大，因而，数据传输的速度受到很大影响。
+\end{bookterm}
+\begin{bookterm}{串行传输}{serial transfer}\phantomsection\label{orgCh08TermSerialTransfer}
+总线中传输的数据在数据线上按位进行传输，因此只需要一根或两根数据信号线，线路的成本低，适合于远距离或者近距离快速数据传输。对于串行传输的总线，提高时钟速度比并行传输总线容易得多，且几乎没有线间串扰。因而串行传输总线的速度可以比并行传输总线快得多。
+\end{bookterm}
+\begin{bookterm}{信号线复用}{signal multiplexing}\phantomsection\label{orgCh08TermSignalMultiplexing}
+信号线复用指同一组线在不同的时刻传送不同的信号，例如，数据/地址线复用时，用同一组线在总线事务的地址阶段传送地址信息，在数据阶段传送数据信息，这样就使得地址和数据通过同一组线进行传输。
+\end{bookterm}
+\begin{bookterm}{总线事务}{bus transaction}\phantomsection\label{orgCh08TermBusTransaction}
+通常把在总线上一对设备之间的一次信息交换过程称为一个总线事务。把发出事务请求的部件称为主控设备或主设备（master），也称起动者（initiator），另一个部件称为从设备（slave），也称目标（target）。总线事务类型由其操作性质来定义。例如，存储器读事务是指将数据从主存取出到处理器，存储器写事务是指将数据写到主存。典型的总线事务类型有存储器读、存储器写、I/O 读、I/O 写、中断响应等。
+\end{bookterm}
+\begin{bookterm}{总线传输周期}{bus transmission cycle}\phantomsection\label{orgCh08TermBusCycle}
+在总线上完成一次总线事务所用的时间。通常由若干个总线时钟周期组成，简称为总线周期。
+\end{bookterm}
+\begin{bookterm}{总线宽度}{bus width}\phantomsection\label{orgCh08TermBusWidth}
+总线中数据线的条数被称为总线的宽度，即总线能同时传送的数据位数，它决定了每次能同时传输的数据信息的位数。用位表示时，也称为总线位宽；用字节表示时，其值为总线位宽/8。
+\end{bookterm}
+\begin{bookterm}{总线时钟频率}{bus clock frequency}\phantomsection\label{orgCh08TermBusClockFrequency}
+总线中用于定时的公共时钟信号的频率就是总线的时钟频率。常以 MHz、GHz 等为单位。这里 M 和 G 都是 10 的幂次。
+\end{bookterm}
+\begin{bookterm}{总线传输速率}{bus transfer speed}\phantomsection\label{orgCh08TermBusTransferSpeed}
+单位时间内传输数据的次数，也称为总线工作频率，常以 MT/s、GT/s 等为单位，分别表示每秒传输多少 M 次或多少 G 次数据。也有人会用 MHz、GHz 来作为总线工作频率。早期的总线通常一个时钟周期传送一次数据，因此，总线工作频率等于总线时钟频率。现在有些总线一个时钟周期可以传送 2 次或 4 次数据，因此，总线工作频率是总线时钟频率的 2 倍或 4 倍。
+\end{bookterm}
+\begin{bookterm}{总线带宽}{bus bandwidth}\phantomsection\label{orgCh08TermBusBandwidth}
+总线带宽就是总线的最大数据传输率，即总线在进行数据传输时单位时间内在总线上可传输的最大数据量。它与总线宽度、总线工作频率等有关。用公式表示为 \(B=W\times F/N\)（式中 \(B\) 为总线带宽，\(W\) 为总线宽度，\(F\) 为总线时钟频率，\(N\) 为传输一个数据所用的总线时%
+% p235 continues the parenthetical definition.

@@ -1,0 +1,38 @@
+% PDF physical 217; printed 209. Applications 6–9, with original page boundary.
+\noindent 序列为 3，9，17，2，51，37，13，4，8，41，67，10，则哪些地址访问会发生体冲突？
+\begin{bookanalysisfull}[tight]
+对于 4 体交叉访问的存储系统，理想情况下，每隔 1/4 周期可读写一个数据，假定这个时间为 \(\Delta t\)。每个存储模块内的地址分布如下。
+\begin{bookclocksteps}
+\bookclockstep{模块 0：0，4，8，12，16，…}
+\bookclockstep{模块 1：1，5，9，13，17，…，37，…，41，…}
+\bookclockstep{模块 2：2，6，10，14，18，…}
+\bookclockstep{模块 3：3，7，11，15，19，…，51，…，67，…}
+\end{bookclocksteps}
+很显然，如果相邻 4 次访问中给定的访存地址出现在同一个模块内，就会发生访存冲突。所以 17 和 9、37 和 17、13 和 37、8 和 4 会发生冲突。41 和 13 也在同一个模块内且访问间隔小于 4 个 \(\Delta t\)，但是，由于访问第 8 单元发生冲突而使其访问延迟 3 个 \(\Delta t\) 进行，从而使得 41 号单元也延迟 3 个 \(\Delta t\) 访问，因而，其访问不会和 13 号单元的访问发生冲突。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ07]
+现代计算机中，SRAM 一般用于实现快速小容量的 cache，而 DRAM 用于实现慢速大容量的主存。以前超级计算机通常不提供 cache，而是用 SRAM 来实现主存（如 Cray 巨型机）。如果不考虑成本，你会这样设计高性能计算机吗？为什么？
+\begin{bookanalysisfull}[tight]
+不会。其理由主要有以下两个方面：
+\begin{booklabparts}
+\item 主存越大越好，主存大，缺页率降低，因而减少了访问磁盘所需的时间。DRAM 芯片的集成度比 SRAM 芯片的高得多，因而，用 DRAM 芯片比用 SRAM 芯片构成的主存容量大得多。
+\item 程序访问的局部性特点使得 cache 的命中率很高，因而，CPU 访问的主要是 cache，对主存的访问不多，而且现代 DRAM 芯片中也有 SRAM 构成的高速缓存区。因此即使主存没有用快速的 SRAM 芯片而是用 DRAM 芯片，也不会对存储访问速度有多大影响。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ08]
+某计算机主存地址空间大小有 8MB，分成 32 768 个主存块，按字节编址。cache 可存放 8KB 数据（不包括有效位、标记等附加信息），采用直接映射方式。cache 共有多少行？主存地址如何划分？要求说明每个字段的含义、位数和在主存地址中的位置。
+\begin{bookanalysisfull}[tight]
+每个主存块大小为 \(8\mathrm{MB}/32\,768=256\mathrm{B}\)，故 cache 共有 \(8\mathrm{KB}/256\mathrm{B}=32\) 行。直接映射方式下，cache 行号（即行索引）有 5 位；由于每个主存块大小为 256B，按字节编址，故块内地址为 8 位；主存地址空间大小为 8MB，所以地址位数为 23 位，故主存地址中标记有 \(23-5-8=10\) 位。综上所述，主存地址共有以下三个字段：高 10 位为标记字段，中间 5 位为行索引，低 8 位为块内地址。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh07CompQ09]
+某计算机主存地址空间大小为 1GB，按字节编址。cache 可存放 64KB 数据，主存块大小为 128B，采用直接映射和直写（write through）方式。请回答下列问题：
+\begin{booklabparts}
+\item 主存地址如何划分？要求说明每个字段的含义、位数和在主存地址中的位置。
+\item cache 的总容量为多少位？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item {\fontsize{10.88pt}{16.35pt}\selectfont cache 共有 \(64\mathrm{KB}/128\mathrm{B}=512\) 行，直接映射方式下，cache 行号占 9 位；由于每个主存块大小为 128B，按字节编址，故块内地址为 7 位；主存地址空间大小为 1GB，所以主存地\par}

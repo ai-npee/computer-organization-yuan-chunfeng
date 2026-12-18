@@ -1,0 +1,16 @@
+% PDF physical 153; printed 145. Q13 begins on the preceding page.
+\noindent 周期数据通路中增加实现 bgt 指令的数据通路，并给出指令在执行周期中相应的控制信号取值。
+\begin{bookanalysisfull}[tight]
+比较指令需要对两个寄存器 rs 和 rt 中的内容做减法运算（用 ALU 中的加法器实现），ALU 根据运算结果得到 ZF、SF 和 OF 三个标志信息。在此，rs 和 rt 中的内容被看成带符号整数，因此，判断 \(\mathrm R[\mathrm{rs}]>\mathrm R[\mathrm{rt}]\) 的条件表达式为 \(\overline{\mathrm{ZF}}\cdot\overline{(\mathrm{SF}\oplus\mathrm{OF})}\)。\bookcontextfig{orgCh05FigureMultiCycle}{5.6}中的多周期数据通路已能支持 beq 指令的执行，而 beq 指令和 bgt 指令的目标转移地址是一样的，因此，只要在\bookcontextfig{orgCh05FigureMultiCycle}{5.6}中原先 beq 指令的条件判断逻辑基础上增加 bgt 指令的条件判断逻辑即可，修改后的数据通路如\bookfigref{orgCh05FigureMultiBgt}所示，其中带阴影部分是修改或增加的数据通路。
+
+\begin{bookcircuitfigure}{增加了 bgt 指令的多周期数据通路}{orgCh05FigureMultiBgt}
+\input{assets/fig-ch05-bgt-multicycle}
+\end{bookcircuitfigure}
+
+在多周期数据通路中，bgt 指令与 beq 指令一样，都需要三个时钟周期，前两个时钟周期为取指周期和译码/取数周期，它们在所有指令的执行过程中都是一样的，第三个周期为执行周期，在此周期中，各控制信号的取值为：\(\mathrm{beq}=\mathrm{PCWr}=\mathrm{MemWr}=\mathrm{IRWr}=\mathrm{RegWr}=\mathrm{BrWr}=\mathrm{R\text{-}type}=0\)，\(\mathrm{bgt}=\mathrm{ALUSelA}=1\)，\(\mathrm{ALUSelB}=00\)，\(\mathrm{ALUOp}=\mathrm{sub}\)，\(\mathrm{PCSource}=10\)，其余任意。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ14]
+已知 MIPS 中有一条 lui（load upper immediate）指令，其指令格式如下：
+% Instruction bit layout begins printed 146.

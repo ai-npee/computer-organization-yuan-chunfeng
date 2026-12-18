@@ -1,0 +1,53 @@
+% Physical 259, printed 251.
+\bookchoices[mode=four]{鼠标输入}{除数为 0}{浮点运算下溢}{访存缺页}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ33]
+下列选项中，不属于外部中断的事件是\bookblank。
+\bookchoices[mode=four]{采样定时到}{无效操作码}{打印机缺纸}{键盘缓冲满}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ34]
+下列选项中，能引起外部中断请求的事件是\bookblank。
+\bookchoices[mode=two]{一条指令执行结束}{一次总线传输结束}{一次中断处理结束}{一次 DMA 操作结束}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ35]
+以下\bookblank 情况出现时，会引起 CPU 自动查询有无中断请求，进而可能进入中断响应周期。
+\bookchoices[mode=two]{一条指令执行结束}{一次 I/O 操作结束}{一次中断处理结束}{一次 DMA 操作结束}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ36]
+以下有关 CPU 响应外部中断请求的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{每条指令结束后，CPU 都会转到“中断响应”周期进行中断响应处理}{在“中断响应”周期，CPU 将中断允许触发器清零，以使 CPU 关中断}{在“中断响应”周期，CPU 把后继指令地址作为返回地址保存在固定地方}{在“中断响应”周期，CPU 把取得的中断服务程序的入口地址送 PC}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ37]
+单级中断系统中，中断服务程序内的执行顺序是\bookblank。
+\begin{bookioromansteps}
+\bookioromanstep{orgCh08Q37StepA}{保护现场}&\bookioromanstep{orgCh08Q37StepB}{开中断}&\bookioromanstep{orgCh08Q37StepC}{关中断}&\bookioromanstep{orgCh08Q37StepD}{保存断点}\\
+\bookioromanstep{orgCh08Q37StepE}{中断事件处理}&\bookioromanstep{orgCh08Q37StepF}{恢复现场}&\bookioromanstep{orgCh08Q37StepG}{中断返回}&
+\end{bookioromansteps}
+\bookchoices[mode=two]
+{\bookioromanref{orgCh08Q37StepA}\bookioarrow\bookioromanref{orgCh08Q37StepE}\bookioarrow\bookioromanref{orgCh08Q37StepF}\bookioarrow\bookioromanref{orgCh08Q37StepB}\bookioarrow\bookioromanref{orgCh08Q37StepG}}
+{\bookioromanref{orgCh08Q37StepC}\bookioarrow\bookioromanref{orgCh08Q37StepA}\bookioarrow\bookioromanref{orgCh08Q37StepE}\bookioarrow\bookioromanref{orgCh08Q37StepG}}
+{\bookioromanref{orgCh08Q37StepC}\bookioarrow\bookioromanref{orgCh08Q37StepD}\bookioarrow\bookioromanref{orgCh08Q37StepE}\bookioarrow\bookioromanref{orgCh08Q37StepF}\bookioarrow\bookioromanref{orgCh08Q37StepG}}
+{\bookioromanref{orgCh08Q37StepD}\bookioarrow\bookioromanref{orgCh08Q37StepA}\bookioarrow\bookioromanref{orgCh08Q37StepE}\bookioarrow\bookioromanref{orgCh08Q37StepF}\bookioarrow\bookioromanref{orgCh08Q37StepG}}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ38]
+中断向量地址是指\bookblank。
+\bookchoices[mode=two]{子程序入口地址}{中断服务程序入口地址}{中断服务程序入口地址的地址}{中断查询程序的入口地址}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ39]
+以下操作中，不是通过执行指令而是由硬件完成的是\bookblank。
+\bookchoices[mode=two]{保护断点}{保护现场}{设置中断屏蔽字}{从 I/O 接口取数}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ40]
+设置中断屏蔽字可以动态地改变\bookblank 优先级。
+\bookchoices[mode=four]{中断查询}{中断响应}{中断处理}{中断返回}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ41]
+开中断和关中断两种操作都用于对\bookblank 进行设置。
+\bookchoices[mode=two]{中断允许触发器}{中断屏蔽寄存器}{中断请求寄存器}{中断向量寄存器}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ42]
+以下有关中断 I/O 方式的叙述中，错误的是\bookblank。
+\bookchoices[mode=vertical]{中断请求的是 CPU 时间，要求 CPU 执行程序来处理发生的相关事件}{CPU 对外部中断的响应不可能发生在一条指令的执行过程中}{中断 I/O 方式下，外设接口中的数据和 CPU 中的寄存器内容直接交换}{只要有中断请求发生，那么一条指令执行结束后 CPU 就进入中断响应周期}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08ChoiceQ43]
+假设计算机系统中软盘以中断方式与 CPU 进行数据交换，主频为 50MHz，传输单位为 16 位，软盘的数据传输率为 50kB/s。若每次数据传输的开销（包括中断响应和中断处理）为 100 个时钟周期，则软盘工作时 CPU 用于软盘数据传输的时间占整个 CPU 时间的百分比是\bookblank。\par

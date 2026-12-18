@@ -1,0 +1,32 @@
+\begin{bookterm}{反码}{one's complement}
+一种对定点整数或定点小数进行二进制编码的编码方案。由于计算机处理反码没有补码方便，反码已很少使用了。
+\end{bookterm}
+\begin{bookterm}{补码}{two's complement}
+补码编码规则是：正号“\(+\)”用符号位 0 表示，负号“\(-\)”用符号位 1 表示，正数的数值部分不变，负数的数值部分是“各位取反，末位加 1”。这种编码较原码复杂，但由于它是一种模运算系统，计算机处理很方便。常用补码表示带符号整数。
+\end{bookterm}
+\begin{bookterm}{变形补码}{four's complement}
+变形补码是一种双符号位补码，又称为“模 4-补码”。双符号位可以用来检测定点整数是否发生溢出，左符号位为真正的符号位，右符号位用来判别是否溢出。采用“变形补码”进行溢出检测时的判断规则为“当结果的两个符号位不同时发生溢出”。双符号位通常用于保存运算过程中进到高位的数值部分。
+\end{bookterm}
+\begin{bookterm}{移码}{excess notation, biased notation}
+移码编码规则是：将真值加上一个偏置常数（bias）。因为在浮点数的加减运算中要进行对阶操作，需要比较两个阶的大小。用移码表示阶码后，使得所有数的阶码都相当于一个正整数，比较大小时，就只要按高位到低位顺序比较就行了，因而，移码主要用来表示浮点数的阶码，可以简化阶码的比较过程。
+\end{bookterm}
+\begin{bookterm}{单精度浮点数}{single precision floating point}
+指 IEEE 754 标准规定的 32 位浮点数格式表示的浮点数。阶码用 8 位移码表示，偏置常数为 127，尾数用原码表示，规格化浮点数的最高位 1 隐含不表示，显式表示的尾数有 23 位，所以一共有 24 位尾数。
+\end{bookterm}
+\begin{bookterm}{双精度浮点数}{double precision floating point}
+指 IEEE 754 标准规定的 64 位浮点数格式表示的浮点数。阶码用 11 位移码表示，偏置常数为 1023，尾数用原码表示，规格化浮点数的最高位 1 隐含不表示，显式表示的尾数有 52 位，所以一共有 53 位尾数。
+\end{bookterm}
+\begin{bookterm}{机器零}{machine “0”}
+用一种专门的位序列表示“机器 0”。例如，IEEE 754 单精度浮点数中，用 0000 0000H 表示 \(+0\)，用 8000 0000H 表示 \(-0\)。当运算结果出现阶码过小时，计算机将该数近似表示为“机器 0”。
+\end{bookterm}
+\begin{bookterm}{BCD 码}{}
+十进制数用二进制编码的形式表示称为 BCD（Binary Coded Decimal）码。
+\end{bookterm}
+\begin{bookterm}{逻辑数据}{logic data}
+逻辑数据用来表示命题的“真”和“假”，分别用 1 和 0 来表示。进行逻辑运算时，按位进行。
+\end{bookterm}
+\begin{bookterm}{ASCII 码}{}
+目前计算机中使用最广泛的西文字符集及其编码，即美国标准信息交换码（American Standard Code for Information Interchange），简称 ASCII 码。
+\end{bookterm}
+\begin{bookterm}{汉字输入码}{Chinese character input code}
+对每个汉字用一个标准键盘上按键的组合来表示的编码方式。一般分为数字编码（如%

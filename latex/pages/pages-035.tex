@@ -1,0 +1,43 @@
+就变成了求 \(-238\) 的补码表示，其结果为 \(\booknotation{-000\,0000\,0000\,0000\,0000\,0000\,0000\,1110\,1110}{补}=\) 1111 1111 1111 1111 1111 1111 0001 0010\(=\)FFFF FF12H。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp08]
+假定 sizeof(int)\(=4\)，\booktabref{org_ch02_tab_relationblank} 中第一列给出了 C 语言程序中的关系表达式，请参照已有表栏内容完成表中后三栏内容的填写，并对其中的关系表达式 \bookcformula{2147483647<(int)2147483648U} 的结果进行说明。
+\begin{booksolidtable}{关系表达式的运算结果}{org_ch02_tab_relationblank}
+\begin{bookrelationgrid}
+\bookgridhead
+关系表达式 & 运算类型 & 结果 & 说\quad 明\\ \hline
+0==0U & & & \\ \hline
+\(-1<0\) & & & \\ \hline
+\(-1<0\mathrm U\) & 无符号整数 & 0 & \(11\cdots1\mathrm B(2^{32}-1)>00\cdots0\mathrm B(0)\) \\ \hline
+\(2147483647>-2147483647-1\) & 带符号整数 & 1 & \(011\cdots1\mathrm B(2^{31}-1)>100\cdots0\mathrm B(-2^{31})\) \\ \hline
+\(2147483647\mathrm U>-2147483647-1\) & & & \\ \hline
+2147483647<(int)2147483648U & & & \\ \hline
+\(-1>-2\) & & & \\ \hline
+(unsigned)\(-1>-2\) & & & \\
+\bookgridfoot
+\end{bookrelationgrid}
+\end{booksolidtable}
+\begin{bookanalysisfull}
+按照题目要求填表，如\booktabref{org_ch02_tab_relationfilled} 所示。
+\begin{booksolidtable}{与\booktabref{org_ch02_tab_relationblank} 对应的关系表达式的运算结果}{org_ch02_tab_relationfilled}
+\begin{bookrelationgrid}
+\bookgridhead
+关系表达式 & 运算类型 & 结果 & 说\quad 明\\ \hline
+0==0U & 无符号整数 & 1 & \(00\cdots0\mathrm B=00\cdots0\mathrm B\) \\ \hline
+\(-1<0\) & 带符号整数 & 1 & \(11\cdots1\mathrm B(-1)<00\cdots0\mathrm B(0)\) \\ \hline
+\(-1<0\mathrm U\) & 无符号整数 & 0 & \(11\cdots1\mathrm B(2^{32}-1)>00\cdots0\mathrm B(0)\) \\ \hline
+\(2147483647>-2147483647-1\) & 带符号整数 & 1 & \(011\cdots1\mathrm B(2^{31}-1)>100\cdots0\mathrm B(-2^{31})\) \\ \hline
+\(2147483647\mathrm U>-2147483647-1\) & 无符号整数 & 0 & \(011\cdots1\mathrm B(2^{31}-1)<100\cdots0\mathrm B(2^{31})\) \\ \hline
+2147483647<(int)2147483648U & 带符号整数 & 0 & \(011\cdots1\mathrm B(2^{31}-1)>100\cdots0\mathrm B(-2^{31})\) \\ \hline
+\(-1>-2\) & 带符号整数 & 1 & \(11\cdots1\mathrm B(-1)>11\cdots10\mathrm B(-2)\) \\ \hline
+(unsigned)\(-1>-2\) & 无符号整数 & 1 & \(11\cdots1\mathrm B(2^{32}-1)>11\cdots10\mathrm B(2^{32}-2)\) \\
+\bookgridfoot
+\end{bookrelationgrid}
+\end{booksolidtable}
+
+8 个关系表达式运算结果分别是 1、1、0、1、0、0、1、1，其中 1 表示“真”，0 表示“假”。关系表达式 \bookcformula{2147483647<(int)2147483648U} 的结果为“假”。因为小于号右边的 2147483648U 是一个带后缀 U 的整数，因而是无符号整数，其机器数为 \(100\cdots0\)（1 后面跟 31 个 0），其值为 \(2^{31}\)。强制类型转换为 int 型后，其真值为 \(-2^{31}\)，即 \(-2147483648\)，显然 \(2147483647<-2147483648\) 是不成立的，即结果为“假”。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[org_ch02_comp09]
+以下是一个 C 语言程序，用来计算一个数组 a 中每个元素的和。当参数 len 为 0 时，返回值应该是 0，但在执行时却发生了存储器访问异常。请问这是什么原因造成的，并说明%

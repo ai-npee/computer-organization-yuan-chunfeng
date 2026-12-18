@@ -1,0 +1,8 @@
+\newcounter{yriosequence}
+\renewcommand*\theyriosequence{\Roman{yriosequence}}
+\providecommand*\theHyriosequence{}
+\renewcommand*\theHyriosequence{\theHbookexno.\arabic{yriosequence}}
+\NewDocumentEnvironment{bookioromansteps}{}{\par\setcounter{yriosequence}{0}\noindent\begin{tabular}{@{}llll@{}}}{\end{tabular}\par}
+\newcommand\bookioromanstep[2]{\refstepcounter{yriosequence}\label{#1}\theyriosequence.\enspace#2}
+\newcommand\bookioromanref[1]{\ref{#1}}
+\newcommand\bookioarrow{\(\to\)}

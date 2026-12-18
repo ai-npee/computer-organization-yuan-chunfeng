@@ -1,0 +1,130 @@
+% Fig. 6.1, original physical 164: five-stage pipeline overview.
+\begin{tikzpicture}[x=.182mm,y=-.177mm,
+ w/.style={draw=black!81,line width=.38pt},
+ go/.style={w,->,>=latex},
+ tw/.style={w,<->,>=latex},
+ dotline/.style={w,dash pattern=on .5pt off .75pt},
+ clkline/.style={w,dash pattern=on 3pt off 1.6pt},
+ every node/.style={font=\fontsize{8.2pt}{9.5pt}\selectfont,align=center,inner sep=.3mm}]
+\def\pnode#1#2{\fill[black!80] (#1,#2) circle[radius=.48mm];}
+\def\preg#1#2#3#4#5{\draw[w] (#1,#2) rectangle (#3,#4);
+ \node[rotate=-90,font=\bfseries\fontsize{8.1pt}{9.3pt}\selectfont] at ({(#1+#3)/2},{(#2+#4)/2}) {#5};}
+\def\pclk#1#2{\draw[w] (#1,{#2-3}) circle[radius=.5mm];\draw[clkline] (#1,606)--(#1,{#2-6});}
+\draw[w,line width=.62pt] (124,557)--(169,557)--(169,592)--(240,592)--(240,557)--(313,557)--(313,592)--(401,592)--(401,557)--(488,557)--(488,592)--(575,592)--(575,557)--(662,557)--(662,592)--(756,592)--(756,557)--(844,557)--(844,592)--(895,592);
+\foreach \x in {169,313,488,662,844}{\draw[go] (\x,572)--(\x,590);}
+\node at (132,583) {Clk};
+\pclk{169}{800}\pclk{313}{800}\pclk{488}{800}\pclk{662}{800}\pclk{844}{800}
+\foreach \x in {181,327,501,677,857}{\draw[dotline] (\x,608)--(\x,632);}
+\draw[tw] (182,622)--(312,622);\node at (246,635) {Ifetch(IF)};
+\draw[tw] (328,622)--(479,622);\node at (401,635) {Reg/Dec(ID)};
+\draw[tw] (502,622)--(661,622);\node at (584,635) {Exec(Ex)};
+\draw[tw] (677,622)--(843,622);\node at (764,635) {Mem};
+\draw[go] (915,622)--(859,622);\node at (903,636) {Write(Wr)};
+
+% Fetch unit, PC and parallel latch boundaries.
+\preg{152}{800}{185}{908}{PC}
+\draw[w] (213,803) rectangle (258,1007);
+\node[rotate=-90] at (236,826) {PC+4};
+\node at (237,873) {Adr};
+\node[rotate=-90,font=\bfseries\fontsize{8.2pt}{9.4pt}\selectfont] at (237,925) {IUnit};
+\node at (244,980) {I};
+\preg{298}{800}{330}{1020}{IF/ID}
+\preg{472}{800}{504}{1020}{ID/Ex}
+\preg{647}{800}{679}{1020}{Ex/Mem}
+\preg{829}{800}{861}{1020}{Mem/Wr}
+\draw[w] (218,748)--(193,757)--(193,789)--(218,798)--cycle;
+\node at (206,761) {1};\node at (206,786) {0};
+\draw[go] (193,772)--(128,772)--(128,873)--(152,873);
+\draw[go] (185,873)--(213,873);
+\draw[go] (258,815)--(298,815);
+\pnode{269}{815}
+\draw[go] (269,815)--(269,787)--(218,787);
+\draw[go] (679,815)--(700,815)--(700,760)--(218,760);
+\draw[go] (258,980)--(298,980);
+\draw[go] (330,815)--(472,815);
+\node[anchor=west] at (342,805) {PC+4};
+\draw[go] (343,844)--(472,844);
+\node[anchor=west] at (342,834) {imm16};
+\draw[w] (330,980)--(343,980)--(343,844) (343,980)--(343,1008);
+\draw[go] (343,989)--(472,989);
+\draw[go] (343,1008)--(472,1008);
+\node[anchor=west] at (345,981) {Rt};
+\node[anchor=west] at (345,1000) {Rd};
+
+% Decode-stage register file and write-enable path.
+\draw[w] (376,851) rectangle (437,975);
+\node[anchor=west] at (380,881) {Ra};
+\node[anchor=west] at (380,907) {Rb};
+\node[anchor=west,font=\bfseries\fontsize{8.1pt}{9.4pt}\selectfont] at (380,933) {RFile};
+\node at (396,964) {Rw};\node at (423,964) {Di};
+\node at (420,863) {WE};
+\draw[go] (343,879)--(376,879);
+\draw[go] (343,908)--(376,908);
+\node[anchor=west] at (346,869) {Rs};
+\node[anchor=west] at (346,899) {Rt};
+\draw[go] (437,865)--(472,865);
+\draw[go] (437,894)--(472,894);
+\draw[w] (412,698)--(436,698)--(436,710) .. controls (436,731) and (412,731) .. (412,710)--cycle;
+\draw[w] (424,726)--(424,851);
+\draw[dotline] (417,668)--(417,698);
+\node at (382,667) {\underline{RegWr}};
+\draw[w] (430,698)--(430,686)--(879,686)--(879,746);
+\draw[w] (879,750) circle[radius=.53mm];
+\draw[w] (871,771)--(879,753)--(887,771)--cycle;
+\draw[w] (879,771)--(879,846)--(861,846);
+
+% Execute unit, immediate/zero/overflow outputs and branch selection.
+\draw[w] (552,800) rectangle (613,945);
+\foreach \t/\y in {PC+4/815,imm16/841,busA/866,busB/894}{
+ \node[anchor=west] at (556,\y) {\t};}
+\node[font=\bfseries\fontsize{8.2pt}{9.5pt}\selectfont] at (583,923) {Exec\\Unit};
+\foreach \y in {815,844,865,894}{\draw[go] (504,\y)--(552,\y);}
+\foreach \y in {815,834,846,908}{\draw[go] (613,\y)--(647,\y);}
+\pnode{516}{894}
+\draw[go] (516,894)--(516,958)--(647,958);
+\draw[w] (523,972)--(549,982)--(549,1010)--(523,1021)--cycle;
+\node at (533,988) {0};\node at (533,1008) {1};
+\draw[w] (504,988)--(523,988) (504,1009)--(523,1009);
+\draw[go] (549,996)--(647,996);
+\draw[dotline] (532,1021)--(532,1060);
+\node at (510,1066) {\underline{RegDst}};
+\draw[dotline] (563,669)--(563,800) (600,669)--(600,800) (563,945)--(563,1073) (600,945)--(600,1059);
+\node at (537,666) {\underline{ExtOp}};
+\node at (634,666) {\underline{ALUOp}};
+\node at (560,1084) {\underline{ALUSrc}};
+\node at (613,1066) {\underline{R-type}};
+\draw[go] (679,846)--(829,846);
+\node[anchor=south] at (769,847) {Overflow};
+\draw[w] (679,834)--(719,834)--(719,809)--(750,809);
+\node[anchor=south west] at (679,835) {Zero};
+\draw[w] (750,791)--(767,791) .. controls (782,791) and (782,815) .. (767,815)--(750,815)--cycle;
+\draw[dotline] (729,667)--(729,796)--(750,796);
+\node at (763,666) {Branch};
+\draw[w] (779,802)--(807,802)--(807,732)--(205,732)--(205,750);
+
+% Memory-stage data routes and register writeback selection.
+\draw[w] (736,854) rectangle (795,966);
+\node[font=\bfseries\fontsize{8.2pt}{9.4pt}\selectfont] at (768,876) {Data\\Mem};
+\node[anchor=west] at (740,909) {RA};
+\node[anchor=west] at (740,932) {WA};
+\node[anchor=west] at (740,955) {Di};
+\node[anchor=east] at (792,914) {Do};
+\draw[go] (679,908)--(736,908);
+\draw[go] (700,932)--(736,932);
+\draw[go] (700,908)--(700,976)--(829,976);
+\pnode{700}{908}\pnode{700}{932}
+\draw[go] (679,958)--(736,958);
+\draw[go] (795,915)--(829,915);
+\draw[go] (679,996)--(829,996);
+\draw[dotline] (760,966)--(760,1060);
+\node at (762,1071) {\underline{MemWr}};
+\draw[w] (883,897)--(907,909)--(907,981)--(883,993)--cycle;
+\node at (895,915) {1};\node at (895,978) {0};
+\draw[go] (861,915)--(883,915);
+\draw[go] (861,976)--(883,976);
+\draw[w] (907,938)--(918,938)--(918,1046)--(422,1046);
+\draw[go] (422,1046)--(422,975);
+\draw[go] (861,996)--(875,996)--(875,1030)--(394,1030)--(394,975);
+\draw[dotline] (897,992)--(897,1060);
+\node at (878,1068) {\underline{MemtoReg}};
+\end{tikzpicture}

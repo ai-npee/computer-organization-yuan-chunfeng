@@ -1,0 +1,46 @@
+\begin{booktablecontinuation}
+\begin{bookconversiongrid}
+ &255& & & & \\\hline
+ &256& & & & \\
+\end{bookconversiongrid}
+\end{booktablecontinuation}
+\begin{bookanalysisfull}
+函数 func1 的功能是把无符号数高 24 位清零（左移 24 位再逻辑右移 24 位），结果一定是正的带符号整数；而函数 func2 的功能是把无符号数的高 24 位都变成和第 25 位一样，因为左移 24 位后左边第一位变为原来的第 25 位，然后进行算术右移，高位补符号，即高 24 位都变成和原来第 25 位相同。
+
+根据程序执行的结果填写\booktabref{org_ch03_tab_shift_values}，表中机器数用十六进制表示。
+\begin{booktable}{题 2 中填入结果后的表}{org_ch03_tab_shift_values}
+\begin{bookconversiongrid}
+0000007FH&127&0000007FH&\( +127\)&0000007FH&\( +127\)\\\hline
+00000080H&128&00000080H&\( +128\)&\textbf{FFFFFF80H}&\textbf{−128}\\\hline
+000000FFH&255&000000FFH&\( +255\)&\textbf{FFFFFFFFH}&\textbf{−1}\\\hline
+00000100H&256&\textbf{00000000H}&\textbf{0}&\textbf{00000000H}&\textbf{0}\\
+\end{bookconversiongrid}
+\end{booktable}
+因为逻辑左移和算术左移的结果完全相同，所以，函数 func1 和 func2 中第一步左移 24 位得到的结果完全相同，所不同的是右移 24 位后的结果不同。
+
+\booktabref{org_ch03_tab_shift_values}中，加粗数据是一些“异常”结果。当 \(w=128\) 和 255 时，第 25 位正好是 1，因此函数 func2 执行的结果为一个负数，出现了“异常”。当 \(w=256\) 时，低 8 位为 00，高 24 位为非 0 值，左移 24 位后使得有效数字被移出，因而发生了“溢出”，使得出现了“异常”结果 0。
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch03_comp03]
+以下是两段 C 语言代码，函数 arith() 是直接用 C 语言写的，而 optarith() 是对 arith() 函数以某个确定的 M 和 N 编译生成的机器代码反编译生成的。根据 optarith()，可以推断函数 arith() 中 M 和 N 的值各是多少？
+\begin{bookcsource}
+#define M
+#define N
+int arith(int x, int y)
+{
+    int result=0 ;
+    result=x*M+y/N;
+    return result;
+}
+
+int optarith(int x, int y)
+{
+    int t=x;
+    x <<=4;
+    x-=t;
+    if(y<0) y+=3;
+    y>>=2;
+    return x+y;
+}
+\end{bookcsource}

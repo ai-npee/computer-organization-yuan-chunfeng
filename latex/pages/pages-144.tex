@@ -1,0 +1,40 @@
+% PDF physical 152; printed 144.
+\begin{bookanalysisfull}[tight]
+\begin{booksubparts}
+\item 若在伪指令“swap rs, rt”的指令序列中使用除 rs 和 rt 以外的额外寄存器，则额外寄存器的内容会被指令序列破坏，因此，伪指令的指令序列中一般不能用额外寄存器。伪指令“swap rs, rt”的指令序列包含以下 3 条指令，没有用到额外寄存器。
+\begin{bookassembly}
+\bookinstruction{xor}{rs, rs, rt}
+\bookinstruction{xor}{rt, rs, rt}
+\bookinstruction{xor}{rs, rs, rt}
+\end{bookassembly}
+\item 假定“swap rs, rt”指令所占比例为 \(x(0\le x\le1)\)，其他指令比例为 \(1-x\)，则用硬件实现该指令时，程序执行时间为原来的 \(1.1\times(x+1-x)=1.1\) 倍。用软件实现该指令时，程序执行时间为原来的 \(3x+1-x=2x+1\) 倍。因此，当 \(1.1<2x+1\) 时，硬件实现才有意义，由此可知，\(x>0.05\)，也即：当“swap rs, rt”指令在程序中的比例大于 \(5\%\) 时，才值得用硬件方式来实现该指令。
+\item 在单周期数据通路中，所有指令的执行都在一个时钟周期内完成，数据总是在时钟边沿被写入寄存器堆，即本条指令执行的结果总是下条指令开始（即下个时钟到来）时才被写到寄存器堆中，因此一个时钟周期只能写一次寄存器。而 swap 指令执行过程中需要多次写寄存器，在不对寄存器堆进行修改的情况下，无法在单周期数据通路中实现 swap 指令；对于多周期数据通路，一个指令周期可以有多个时钟周期，因而可以多次写寄存器，因此，在不对寄存器堆进行修改的情况下，swap 指令可以在多周期数据通路中实现。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ12]
+已知 MIPS 中有一条转移指令 jr（jump register），其指令格式如下：
+\begin{bookbitdiagram}
+\bookbitfield{31}{26}{000000}
+\bookbitfield{25}{21}{rs}
+\bookbitfield{20}{16}{0}
+\bookbitfield{15}{11}{0}
+\bookbitfield{10}{6}{0}
+\bookbitfield{5}{0}{001000}
+\end{bookbitdiagram}
+其功能是读出 rs 寄存器的内容送 PC。若使\bookcontextfig{orgCh05FigureSingleCycle}{5.4}所示的单周期数据通路也能执行 jr 指令，则如何修改单周期数据通路？需要增加什么控制信号？
+\begin{bookanalysisfull}[tight]
+jr 指令采用 R-型指令格式，其中的 rt 和 rd 字段都是 0，也即 \(\mathrm{rt}=\mathrm{rd}=\$0\)。因为 MIPS 处理器中寄存器 \$0 的内容永远是全 0，它可被读出，但不能改变其值，因此，写入信号对寄存器 \$0 不起作用，因而，可以把 jr 指令看成是结果送 PC 的加法指令，其功能为：\(\mathrm R[\mathrm{rd}]\gets\mathrm R[\mathrm{rs}]+\mathrm R[\mathrm{rt}]\)，\(\mathrm{PC}\gets\mathrm R[\mathrm{rs}]+\mathrm R[\mathrm{rt}]\)。因此，原 R-型指令的数据通路不需要改动，而只要增加 ALU 结果送 PC 的数据通路，并对控制信号作相应修改即可。具体修改如下。
+\begin{booksubparts}
+\item PC 的输入端再增加一个来源：ALU 输出，因此，在 PC 输入端需再加一个多路选择器 MUX，原先的输入作为 MUX 其中的一个输入，另一个输入为 ALU 输出。
+\item 增加一个控制信号 JReturn，用于对新加 MUX 进行控制，执行 jr 指令时，\(\mathrm{JReturn}=1\)，选择 ALU 输出送 PC；执行其他指令时，\(\mathrm{JReturn}=0\)，选择原来的输入值送 PC。
+\item ALU 控制器中增加 \(\mathrm{func}=001000\mathrm B\) 时相应的译码输出，其输出控制信号取值为 \(\mathrm{ALUctr}=\mathrm{add}\)。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh05CompQ13]
+假设 MIPS 指令系统中有一条 I-型带符号整数比较指令“bgt rs, rt, Imm16”，其功能为：若 \(\mathrm R[\mathrm{rs}]>\mathrm R[\mathrm{rt}]\)，则 \(\mathrm{PC}=\mathrm{PC}+4+\mathrm{Imm16}\times4\)，否则 \(\mathrm{PC}=\mathrm{PC}+4\)。
+
+若 ALU 能产生 ZF（零）、SF（符号）和 OF（溢出）三个标志的输出，请在\bookcontextfig{orgCh05FigureMultiCycle}{5.6}所示的多%

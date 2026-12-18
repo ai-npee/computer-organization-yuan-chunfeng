@@ -1,0 +1,23 @@
+% Printed p.118; original PDF physical p.126
+\newpage
+\begin{bookterm}{寄存器堆}{register file}\phantomsection\label{org:cpu-register-file}
+寄存器堆就是寄存器集合，因此也称为通用寄存器组（GRS）。其中的寄存器可以通过给定相应的寄存器编号来进行读写。在指令中用编号标识寄存器。执行指令时，指令中的寄存器编号被送到一个地址译码器进行译码，选中某个寄存器进行写入，读出时寄存器编号作为控制信号来控制一个多路选择器，选择相应的寄存器读出。实质上它是 CPU 中暂时存放数据的地方，里面保存着那些等待处理的数据或已经处理过的数据，CPU 访问寄存器所用的时间要比访问内存的时间短。采用寄存器，可以减少 CPU 访问内存的次数，从而加快指令执行的速度。不过，因为受到芯片面积和集成度的限制，寄存器堆的容量不可能很大。
+\end{bookterm}
+\begin{bookterm}{寄存器写信号}{register write}
+寄存器堆中的寄存器是由触发器构成的，而触发器的输出状态的变化只能发生在时钟边沿，因此寄存器写控制信号在时钟边沿有效。时钟边沿到来时，事先稳定在输入端的数据开始向寄存器写入，经过一段时间延迟（这个延迟时间称为 Click-to-Q）才能稳定地写入到寄存器并输出，因此，时钟边沿到来时，在寄存器输出端的数据实际上还是上一个时钟周期内的老数据。
+\end{bookterm}
+\begin{bookterm}{指令存储器}{instruction memory}
+专门存放指令的存储器，也称为代码存储器（Code Memory）。实际上，现代计算机中，CPU 内的一级 cache 采用数据 cache 和代码 cache 分离的方式，因此指令存储器实际上是 CPU 中的代码 cache。
+\end{bookterm}
+\begin{bookterm}{数据存储器}{data memory}
+专门存放数据的存储器。实际上，现代计算机中，CPU 内的一级 cache 采用数据 cache 和代码 cache 分离的方式，因此数据存储器实际上是处理器中的数据 cache。
+\end{bookterm}
+\begin{bookterm}{指令译码器}{instruction decoder}
+用来对指令的操作码进行译码的部件。在设计指令系统时，对每条功能不同的指令操作码进行了编码。因此，执行指令时，必须要有相应的译码电路对每个操作码进行译码解释。指令译码器的输入是指令操作码，输出结果用来和其他信号（如时序信号、机器状态信号、指令结果标志信号等）一起组合生成控制信号。不同的指令译码结果生成控制信号的不同取值，以控制执行部件完成不同的功能。
+\end{bookterm}
+\begin{bookterm}{控制信号}{control signal}\phantomsection\label{org:cpu-control-signal}
+控制信号也称为操作控制信号或微操作信号。控制器中的指令译码器对指令进行译码，将译码结果和状态/标志信号、时序信号等进行组合，产生各种操作控制信号。这些控制信号被送到 CPU 内部或通过总线送到主存或 I/O 模块。送到 CPU 内部的控制信号用于控制 CPU 内部数据通路的执行，送到主存或 I/O 模块的信号控制 CPU 和主存或 CPU 和 I/O 模块之间的信息交换。
+\end{bookterm}
+\begin{bookterm}{时钟周期}{clock cycle}\phantomsection\label{org:cpu-clock-cycle}
+现代计算机的 CPU 采用时钟信号进行定时控制。若采用时钟边沿触发，则只有在时钟的上升沿或下降沿到来时，才能把一个新的值写到一个状态单元中。所以 CPU 的时钟周期应该为所有相邻状态单元之间的组合逻辑电路中最长的延时作为时钟周期，以保证在一个时钟周期内所有的组合电路能完成必要的数据处理工作。
+\end{bookterm}

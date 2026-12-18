@@ -1,0 +1,38 @@
+% Physical 267, printed 259.
+\begin{booklabparts}[7]
+\item 加倍总线宽度和加倍总线时钟频率相比，哪种更好？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 该总线是同步总线，因为所有总线操作都在总线时钟的控制下进行。
+\item 总线最大数据传输率就是\hyperref[orgCh08TermBusBandwidth]{总线带宽}，表示在总线上传输数据时单位时间内传输的最大数据量，由总线宽度 \(W\)、总线时钟频率 \(F\) 和一个时钟周期内传输的数据个数 \(M\) 确定。其值为 \(W\times F\times M\)。该总线的最大数据传输率为 \(32\mathrm{b}\times400\times1/1000=12.8\mathrm{Gb/s}=1.6\mathrm{GB/s}\)。
+\item 进行最短总线事务类型时，总线数据传输率为 \(4\times400/4=400\mathrm{MB/s}\)。
+\item 进行最长总线事务类型时，总线数据传输率为 \(4\times8\times400/11\approx1164\mathrm{MB/s}\)。
+\item 若总线宽度扩展一倍，则总线最大数据传输率提高一倍，为 3.2GB/s。
+\item 若总线时钟频率提高一倍，则总线最大数据传输率提高一倍，为 3.2GB/s。
+\item 加倍总线宽度和加倍总线时钟频率的措施对于总线速度来说效果是一样的。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ7]
+存储器总线采用同步通信方式，假定时钟频率为 50MHz 时钟，每个总线事务以突发方式传输 8 个字，以支持块长为 8 个字的 Cache 行读和 Cache 行写，每字 4B。对于读操作，访问顺序是：1 个时钟周期接受地址，3 个时钟周期等待存储器读数，8 个时钟周期用于传输 8 个字。对于写操作，访问顺序是：1 个时钟周期接受地址，2 个时钟周期延迟，8 个时钟周期用于传输 8 个字，3 个时钟周期恢复和写入纠错码。
+\begin{booklabparts}
+\item 该存储器总线的带宽是多少？
+\item 当全部访问为连续的读操作时，该存储器总线的数据传输率是多少？
+\item 当全部访问为连续的写操作时，该存储器总线的数据传输率是多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 读取 8 个字用了 \(1+3+8=12\) 个时钟周期，故数据传输率为 \(8\times4/(12\times1/50)\approx133.3\mathrm{MB/s}\)。
+\item 写入 8 个字用了 \(1+2+8+3=14\) 个时钟周期，故数据传输率为 \(8\times4/(14\times1/50)\approx114.3\mathrm{MB/s}\)。
+\item 可用两种方式估算。若用数据传输率加权平均，则为 \(133.3\times65\%+114.3\times35\%\approx126.7\mathrm{MB/s}\)；若用时钟周期数加权平均，则为 \(8\times4/((12\times65\%+14\times35\%)\times1/50)\approx126.0\mathrm{MB/s}\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ8]
+在一个字长为 32 位的计算机系统中，假定存储器分别连接以下两种不同的同步总线。
+
+总线 1 是 64 位数据和地址复用的总线。能在一个时钟周期中传输一个 64 位的数据或地址，支持最多连续 8 个字的存储器读和存储器写总线事务。任何一次读写操作总是先用一个时钟周期传送地址，然后有两个时钟周期的延迟等待，从第 4 时钟周期开始，存储器准备好数据，总线以每个时钟周期两个字的速度传送，最多传送 8 个字。
+
+总线 2 是分离的 32 位地址和 32 位数据的总线，支持最多连续 8 个字的存储器读和存储器写总线事务。读操作过程为：一个时钟周期传送地址，两个时钟周期延迟等待，从第 4 时钟周期开始，存储器准备好数据，总线以每时钟一个字的速度传输最多 8 个字。对于写操作，在第一个时钟周期内第一个数据字与地址一起传输，经过两个时钟周期的延迟等待后，第一个字写入存储器，并在后面 7 个时钟周期中，以每个时钟一个字的速度最多传输%
+% p260 starts with 7 个余下的数据字.

@@ -1,0 +1,34 @@
+% Physical 270, printed 262.
+\noindent PCI-Express\(\times32\) 的总带宽为 16GB/s。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ12]
+某终端通过 RS-232 串行通信接口与主机相连，采用起止式异步通信方式，若传输速率为 1200baud，则采用两相调制技术。通信协议为 8 位数据、无校验位、停止位为 1 位。请回答下列问题：
+\begin{booklabparts}
+\item 传送一个字符所需时间约为多少？
+\item 若传输速度为 2400baud，停止位为 2 位，其他条件不变，则传输一个字符的时间约为多少？
+\item 若采用四相调制技术，其他条件不变，则传输一个字符的时间约为多少？
+\end{booklabparts}
+\begin{bookanalysisfull}[tight]
+\begin{booklabparts}
+\item 采用两相调制技术，比特率等于波特率。1200baud 说明每秒传输 1200 个信息位。每个字符都有一个起始位，故一个字符有 \(1+8+1=10\) 位，因而传输一个字符所需时间约为 \(10\times(1/1200)\times1000\approx8.3\,\mathrm{ms}\)。
+\item 一个字符有 \(1+8+2=11\) 位，传输一个字符所需时间约为 \(11\times(1/2400)\times1000\approx4.6\,\mathrm{ms}\)。
+\item 采用四相调制技术，则每个码元调制出 2 位信息，因而比特率为波特率的两倍，故传输一个字符所需时间约为 \(10\times(1/2400)\times1000\approx4.15\,\mathrm{ms}\)。
+\end{booklabparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ13]
+假定采用独立编址方式对 I/O 端口进行编号，那么，必须为处理器设计哪些指令来专门用于进行 I/O 端口的访问？连接处理器的总线必须提供哪些控制信号来表明访问的是 I/O 空间？
+\begin{bookanalysisfull}[tight]
+若采用独立编址方式对 I/O 端口进行编号，则主存地址编号和 I/O 端口编号可能会相同，所以，无法利用访存指令来访问 I/O 端口，必须提供专门的输入输出指令，包括 I/O 读指令和 I/O 写指令。在执行 I/O 指令时，CPU 会送出相应的 I/O 读和 I/O 写控制信号，以使和执行访存指令时送出的存储器读和存储器写信号有所区别。
+\end{bookanalysisfull}
+\end{bookexercise}
+\begin{bookexercise}[orgCh08CompQ14]
+假设有一个磁盘，每面有 200 个磁道，盘面总存储容量为 1.6MB（\(1\mathrm{M}=10^6\)），磁盘旋转一周时间为 25ms，每道有 4 个数据区，每两个数据区之间有一个间隙，磁头通过每个间隙需 1.25ms。请回答下列问题：
+\begin{booklabparts}
+\item 从该磁盘上读取数据时的最大数据传输率是多少？
+\item 假如有人为该磁盘设计了一个与主机之间的接口，如\bookfigref{orgCh08DiskShiftRegister}所示，磁盘每读出一位，串行送入一个移位寄存器，每当移满 16 位后向处理器发出一个请求交换数据的信号。在处理器响应该请求信号并读取移位寄存器内容的同时，磁盘继续一位一位地读出数据并\par
+\begin{booklabfigure}{题 \bookquestionref{orgCh08CompQ14} 中的示意图}{orgCh08DiskShiftRegister}
+\input{supplement/fig-ch08-disk-shift-register}
+\end{booklabfigure}
+% Printed p263 continues Q14 (2).

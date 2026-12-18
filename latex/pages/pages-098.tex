@@ -1,0 +1,37 @@
+% The two opening lines of the exercise 12 listing are with its first instruction in pages-097-rest.
+\begin{bookexercise}[org_ch04_comp13]
+有些计算机提供了专门的指令，能从 32 位寄存器中抽取其中任意一个位串置于另一个寄存器的低位有效位上，并高位补 0，如\bookfigref{org_ch04_fig_extract_bits}所示。MIPS 指令系统中没有这样的指令，请写出最短的一个 MIPS 指令序列来实现这个功能，要求 \(i=5\)，\(j=22\)，操作前后的寄存器分别为 \texttt{\$s0} 和 \texttt{\$s2}。
+\begin{bookisasolidfigure}{题 13 中操作前后示意图}{org_ch04_fig_extract_bits}
+\input{assets/fig-ch04-extract-bits}
+\end{bookisasolidfigure}
+\begin{bookanalysisfull}
+可以先左移 9 位，然后右移 15 位，MIPS 指令序列为：
+\begin{bookisaannotated}
+sll $s2, $s0, 9         #将$s0的内容左移9位,送$s2
+srl $s2, $s2, 15        #将$s2的内容右移15位,送$s2
+\end{bookisaannotated}
+这里要注意，第二条指令不能用算术右移指令 sra，因为算术右移高位添加的是符号，所以，不能保证高位一定补 0。此外，第一条指令中的目的操作数寄存器和第二条指令的源操作数寄存器都只能用 \texttt{\$s2}，而不能改成其他寄存器，否则，会破坏其他寄存器的值！
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch04_comp14]
+以下程序段是某个过程对应的指令序列。入口参数 int a 和 int b 分别置于 \texttt{\$a0} 和 \texttt{\$a1} 中，返回参数是该过程的结果，置于 \texttt{\$v0} 中。要求为以下 MIPS 指令序列加注释，并简单说明该过程的功能。
+\begin{bookisaannotated}
+        add  $t0, $zero, $zero
+loop:   beq  $a1, $zero, finish
+        add  $t0, $t0, $a0
+        sub  $a1, $a1, 1
+        j    loop
+finish: addi $t0, $t0, 100
+        add  $v0, $t0, $zero
+\end{bookisaannotated}
+\begin{bookanalysisfull}
+\begin{bookisaannotated}
+        add  $t0, $zero, $zero       #将寄存器$t0置0
+loop:   beq  $a1, $zero, finish      #若$a1的值等于0,则转finish处
+        add  $t0, $t0, $a0           #将$t0和$a0的内容相加,送$t0
+        sub  $a1, $a1, 1             #将$a1的值减1
+        j    loop                    #无条件转到loop处
+finish: addi $t0, $t0, 100           #将$t0的内容加100
+        add  $v0, $t0, $zero         #将$t0的内容送$v0
+\end{bookisaannotated}

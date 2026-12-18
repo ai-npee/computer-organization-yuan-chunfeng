@@ -1,0 +1,52 @@
+% Physical 1: editable text and geometric pattern; only the small marks are cropped.
+\definecolor{orgcovergray}{HTML}{74716F}
+\definecolor{orgcoverplum}{HTML}{811070}
+\definecolor{orgcoverink}{HTML}{2E0A46}
+\definecolor{orgcoveredge}{HTML}{1A151C}
+\pdfbookmark[0]{封面}{org.final.cover}
+\begin{orgcoverpage}
+\fill[orgcovergray] (0,0) rectangle (185,260);
+\fill[orgcoveredge] (0,0) rectangle (185,4.4);
+\fill[orgcoverplum] (63.3,4.4) rectangle (151.7,187.5);
+\fill[orgcoverink] (0,187.1) rectangle (185,260);
+\fill[black] (0,46.8) rectangle (182.4,50.3);
+\fill[orgcoverink] (50.6,50.3) rectangle (63.4,187.5);
+\foreach \xx in {67.5,94,120.5,147,173.5}{\foreach \yy in {46.5,69.3,92.1,114.9,137.7,160.5,183.3}{\fill[orgcovergray] (\xx,\yy) circle[radius=1.68];}}
+\orgmark{badge-five-year-12}{2.3}{4.9}{14.5}
+\orgmark{badge-five-year-11}{2.3}{19}{14.5}
+\orgmark{ccf}{154.1}{13.2}{27.2}
+\orgmark{publisher-emblem}{124.1}{241.4}{18.2}
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{15}{17}\selectfont] at (18,13.2){“十二五”普通高等教育本科国家级规划教材};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{16}{18}\selectfont] at (18,26.2){普通高等教育“十一五”国家级规划教材};
+\fill[orange!92!yellow] (1.5,33.6) rectangle (13.6,40.3);
+\node[anchor=west,text=white,font=\sffamily\bfseries\Large,inner sep=0] at (2,37){21世纪大学本科};
+\node[anchor=west,text=white,font=\sffamily\bfseries\large,inner sep=0] at (1.8,44.2){计算机专业系列教材};
+\node[anchor=east,font=\sffamily\bfseries\large] at (48,58){袁春风 编著};
+\node[anchor=west,rotate=-90,text=white,font=\sffamily\small] at (46,130){http://www.tup.com.cn};
+\node[anchor=north,align=center,text=white,inner sep=0,font=\sffamily\bfseries\fontsize{17.3}{17.6}\selectfont] at (57.2,53.5){计\\算\\机\\组\\成\\与\\系\\统\\结\\构\\习\\题\\解\\答\\和\\教\\学\\指\\导\\[-1pt]{\small （第}\\[-5pt]{\small 2版）}};
+\node[anchor=north west,text=white!90!orgcoverink,align=left,font=\sffamily\fontsize{12.5}{17.6}\selectfont] at (55,194){%
+\(\bullet\)\quad 根据教育部“高等学校计算机科学与技术\\
+\phantom{\(\bullet\)\quad}专业规范”组织编写\\[1.3mm]
+\(\bullet\)\quad 与美国 ACM 和 IEEE CS \textit{Computing}\\
+\phantom{\(\bullet\)\quad}\textit{Curricula} 最新进展同步\\[1.3mm]
+\(\bullet\)\quad 教育部—微软精品课程教材\\[1.3mm]
+\(\bullet\)\quad 远程教育国家精品课程教材};
+\node[anchor=east,text=white,font=\sffamily\Large] at (181,250){清华大学出版社};
+% The lower-left blank block is the visible sticker in the supplied scan.
+\fill[white] (0,233) rectangle (24,260);
+\end{orgcoverpage}
+% Physical 2: grayscale inner title page.
+\pdfbookmark[0]{内封}{org.final.title}
+\begin{orgcoverpage}
+\orgmark{inner-badge12}{8.1}{18.7}{16.3}
+\orgmark{inner-badge11}{8.1}{34}{16.3}
+\node[anchor=west,font=\sffamily\bfseries\fontsize{15}{18}\selectfont] at (24.6,28){“十二五”普通高等教育本科国家级规划教材};
+\node[anchor=west,font=\sffamily\bfseries\fontsize{15}{18}\selectfont] at (24.6,41){普通高等教育“十一五”国家级规划教材};
+\fill[black!44] (0,53.3) rectangle (134.2,62.2);
+\node[anchor=west,text=white,font=\sffamily\Large] at (7.8,57.8){21世纪大学本科计算机专业系列教材};
+\node[anchor=north,align=center,inner sep=0,font=\bfseries\fontsize{31}{39}\selectfont] at (92.5,76.9){计算机组成与系统结构\\习题解答和教学指导\\{\fontsize{24}{28}\selectfont （第2版）}};
+\node[font=\sffamily\Large] at (92.5,137){袁春风 编著};
+\foreach \xx in {72,84,96,108,120}{\foreach \yy in {152,162.2,172.4,182.6,192.8,203,213.2}{\fill[black!35] (\xx,\yy) circle[radius=.67];}}
+\node[font=\sffamily\Large] at (95.5,234.3){清华大学出版社};
+\node[font=\large] at (95.5,243.8){北京};
+\end{orgcoverpage}

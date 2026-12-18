@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrarithmetic}[2026/12/18 Arithmetic and conversion exercise layouts]
+\RequirePackage{yrdatatype}
+\NewDocumentEnvironment{bookconversiongrid}{}%
+ {\begin{bookgrid}{C{.164}|C{.164}|C{.164}|C{.164}|C{.164}|C{.164}}
+  \bookgridhead
+  \multicolumn{2}{c|}{w}&\multicolumn{2}{c|}{func1(w)}&\multicolumn{2}{c}{func2(w)}\\\hline
+  机器数&值&机器数&值&机器数&值\\\hline
+ }{\bookgridfoot\end{bookgrid}}
+\NewDocumentEnvironment{booktablecontinuation}{}%
+ {\par\Needspace{7\baselineskip}\smallskip\begingroup{\raggedleft\small 续表\par}\smallskip\centering\fontsize{10.5pt}{14pt}\selectfont\ignorespaces}%
+ {\par\endgroup\smallskip}
+\newcommand\bookarithmeticflag[1]{\mathrm{#1}}
+\newcommand\bookarithmeticbits[1]{\text{#1}}
+
+\RequirePackage{multirow}
+\NewDocumentEnvironment{bookproductgrid}{}%
+ {\begin{bookgrid}{C{.154}|C{.104}|C{.104}|C{.104}|C{.104}|C{.104}|C{.104}|C{.104}|C{.104}}
+ \bookgridhead
+ \multirow{2}{*}{模\quad{}式}&\multicolumn{2}{c|}{\(x\)}&\multicolumn{2}{c|}{\(y\)}&\multicolumn{2}{c|}{\(x\times y\)（截断前）}&\multicolumn{2}{c}{\(x\times y\)（截断后）}\\\cline{2-9}
+ &机器数&值&机器数&值&机器数&值&机器数&值\\\hline
+ }{\bookgridfoot\end{bookgrid}}
+\NewDocumentEnvironment{bookproductfunctiongrid}{}%
+ {\begingroup\fontsize{9.6pt}{12.3pt}\selectfont\setlength\tabcolsep{4pt}%
+ \begin{bookgrid}{C{.098}|C{.098}|C{.098}|C{.098}|C{.098}|C{.098}|C{.098}|C{.098}|C{.098}|C{.098}}
+ \bookgridhead
+ \multicolumn{2}{c|}{si}&\multicolumn{2}{c|}{func1(si)}&\multicolumn{2}{c|}{func2(si)}&\multicolumn{2}{c|}{func3(si)}&\multicolumn{2}{c}{func4(si)}\\\hline
+ 机器数&值&机器数&值&机器数&值&机器数&值&机器数&值\\\hline
+ }{\bookgridfoot\end{bookgrid}\endgroup}
+
+\NewDocumentEnvironment{bookbinarysum}{mmm}%
+ {\[\begin{array}{r@{\,}r} &\bookarithmeticbits{#1}\\
+  \text{+)}&\bookarithmeticbits{#2}\\\hline
+ &\bookarithmeticbits{#3}\end{array}\]}{}
+\NewDocumentEnvironment{bookfourcalculations}{mmmm}%
+ {\par\smallskip\noindent\hspace*{2em}\begin{tabular}{@{}p{.45\linewidth}p{.45\linewidth}@{}}
+ （1）#1&（2）#2\\
+ （3）#3&（4）#4\\
+ \end{tabular}\par\smallskip}{}
+\NewDocumentEnvironment{booktwocalculations}{mm}%
+ {\par\smallskip\noindent\hspace*{2em}\begin{tabular}{@{}p{.45\linewidth}p{.45\linewidth}@{}}
+ （1）#1&（2）#2\\
+ \end{tabular}\par\smallskip}{}
+\NewDocumentEnvironment{bookfloatbyvariable}{}%
+ {\par\begingroup\setlength\parindent{2em}\setlength\parskip{0pt}\ignorespaces}%
+ {\par\endgroup}
+\NewDocumentCommand\bookfloatvariable{m m}{\par\indent \(#1=#2\)。}
+\NewDocumentCommand\bookfloatraw{m}{\bookarithmeticbits{#1}}
+\endinput

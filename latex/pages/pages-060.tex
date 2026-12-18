@@ -1,0 +1,26 @@
+\begin{booksubparts}
+\item 寄存器 A 和 B 中的内容分别是什么？
+\item 若 \(x\) 和 \(y\) 相加后的结果存放在寄存器 C 中，则寄存器 C 中的内容是什么？运算结果是否正确？加法器最高位的进位 Cout 是什么？零标志 ZF 和进位标志 CF 各是什么？
+\item 若 \(x\) 和 \(y\) 相减后的结果存放在寄存器 D 中，则寄存器 D 中的内容是什么？运算结果是否正确？加法器最高位的进位 Cout 是什么？零标志 ZF 和借位标志 CF 各是什么？
+\item 无符号整数加/减运算时，加法器最高位进位 Cout 的含义是什么？它与进/借位标志 CF 的关系是什么？
+\item 无符号整数一般用来表示什么信息？为什么通常不对无符号整数的运算结果判断溢出？
+\end{booksubparts}
+\begin{bookanalysisfull}
+\begin{booksubparts}
+\item \(x=68=\bookarithmeticbits{0100 0100B}=\bookarithmeticbits{44H}\)；\(y=80=\bookarithmeticbits{0101 0000B}=\bookarithmeticbits{50H}\)。所以，寄存器 A 和 B 中的内容分别是 44H 和 50H。
+\item \(x+y=\bookarithmeticbits{0100 0100}+\bookarithmeticbits{0101 0000}=(0)\bookarithmeticbits{1001 0100}=\bookarithmeticbits{94H}\)，所以，寄存器 C 中的内容为 94H，对应的真值为 148，运算结果正确。加法器最高位的进位 Cout 为 0。因为结果不为 0，所以 \(\mathrm{ZF}=0\)；进位标志 \(\mathrm{CF}=\mathrm{Cout}=0\)。
+\item \(x-y=x+\booknotation{-y}{补}=\bookarithmeticbits{0100 0100}+\bookarithmeticbits{1011 0000}=(0)\bookarithmeticbits{1111 0100}=\bookarithmeticbits{F4H}\)，所以，寄存器 D 中的内容为 F4H，对应的真值为 244，运算结果不正确，这是因为相减结果为负数造成的。加法器最高位的进位 Cout 为 0。因为结果不为 0，所以 \(\mathrm{ZF}=0\)；借位标志为 \(\mathrm{CF}=\mathrm{Cout}\oplus1=1\)。
+\item 在加法器中进行无符号整数加法运算时，若加法器最高位进位 \(\mathrm{Cout}=1\)，则表示实际结果大于最大可表示数 255；在加法器中进行无符号整数减法运算时，若加法器最高位进位 \(\mathrm{Cout}=1\)，则表示被减数大于减数，反之被减数小于减数。因此，在无符号数相加时，CF 就等于 Cout，表示进位；在无符号数相减时，通常将最高进位 Cout 取反来作为借位标志 CF，也即，无符号整数相减时，\(\mathrm{CF}=\overline{\mathrm{Cout}}\)，\(\mathrm{CF}=1\) 表示有借位。
+\item 无符号整数一般用来表示地址（指针）信息，当两个地址相加结果大于最大地址而取低位地址时，相当于取模，也即采用地址循环运算。因此通常不需要判断其运算结果是否溢出，即不考虑溢出标志 OF。
+\end{booksubparts}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[org_ch03_comp06]
+假设某字长为 8 位的计算机中，带符号整数采用补码表示，\(x=-68\)，\(y=-80\)，\(x\) 和 \(y\) 分别存放在寄存器 A 和 B 中。请回答下列问题（要求最终用十六进制表示二进制序列）。
+\begin{booksubparts}
+\item 寄存器 A 和 B 中的内容分别是什么？
+\item 若 \(x\) 和 \(y\) 相加后的结果存放在寄存器 C 中，则寄存器 C 中的内容是什么？运算结果是否正确？加法器最高位的进位 Cout 是什么？溢出标志 OF、符号标志 SF 和零标志 ZF 各是什么？
+\item 若 \(x\) 和 \(y\) 相减后的结果存放在寄存器 D 中，则寄存器 D 中的内容是什么？运算结果是否正确？此时，加法器最高位的进位 Cout 是什么？溢出标志 OF、符号标志 SF 和零标志 ZF 各是什么？
+\item 对于带符号整数的减法运算，能否直接根据 CF 的值对两个带符号整数的大小进行比较？
+\end{booksubparts}

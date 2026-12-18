@@ -1,0 +1,39 @@
+% PDF physical 196; printed 188. Terms through dual-port RAM.
+\begin{bookterm}{存储周期}{memory cycle time}
+存储器进行连续两次独立的读或写操作所需的最小时间间隔。
+\end{bookterm}
+\begin{bookterm}{存储器带宽}{bandwidth}
+每秒钟从存储器进/出信息的最大数量。假设存储周期为 50ns，每个存储周期最多可存取 64 位数据，则带宽为 1.28Gb/s。通常存储器被组织成多模块存储器，能够多个模块同时进行读写，因而存储器带宽为一个存储模块带宽的若干倍。
+\end{bookterm}
+\begin{bookterm}{片选信号}{chip select signal}
+一个存储芯片的容量往往满足不了计算机对存储容量的要求，所以需要将一定数量的芯片按一定方式连接成一个完整的存储器。在访问某个字时，必须“选中”该字所在的芯片，而其他芯片不被“选中”，控制芯片是否被选中的信号即片选信号 CS。
+\end{bookterm}
+\begin{bookterm}{地址引脚复用}{address pin multiplexing}
+DRAM 芯片采用二维译码方式，为了减少引脚个数，把行地址和列地址用同一组地址引脚线分时进行传送。靠行地址选通信号和列地址选通信号来区分在地址引脚线上传送的是行地址还是列地址。
+\end{bookterm}
+\begin{bookterm}{行地址选通信号}{Row Address Strobe，RAS}
+DRAM 芯片中，行地址选通信号有效时，说明在地址引脚线上传输的是行地址信号。
+\end{bookterm}
+\begin{bookterm}{列地址选通信号}{Column Address Strobe，CAS}
+DRAM 芯片中，列地址选通信号有效时，说明在地址引脚线上传输的是列地址信号。
+\end{bookterm}
+\begin{bookterm}{只读存储器}{Read Only Memory，ROM}
+这种存储器的原始信息一旦被写入，在程序执行过程中，只能对其内容进行读出，而不能写入。只读存储器通常用来存放固定不变的信息。
+\end{bookterm}
+\begin{bookterm}{掩膜 ROM}{mask ROM}
+由厂家在生产过程中一次形成的 ROM，即信息已经完全固化在芯片中，无法修改。其结构类似于字片式 RAM，没有写入机构。这类 ROM 适合于大批量生产。
+\end{bookterm}
+\begin{bookterm}{PROM}{Programmable ROM}
+可编程只读存储器，在使用时由使用者专门一次写入，以后再也不能改变。
+\end{bookterm}
+\begin{bookterm}{EPROM}{Erasable PROM}
+可擦除可编程只读存储器，可以用特殊的装置反复擦除和重写。一般将芯片放在紫外线下照射 15～20min，使信息全部擦除。
+\end{bookterm}
+\begin{bookterm}{EEPROM}{Electrically EPROM}
+电可擦除可编程只读存储器，使用电可擦除技术（加高电压擦除），可擦除个别单元。写操作比读操作花更多的时间。其集成度比 EPROM 低，而且更贵。
+\end{bookterm}
+\begin{bookterm}{闪存}{flash memory}
+是一种新型的非易失性存储器。不像 RAM 那样需要电源支持才能保存信息，又像 RAM 一样具有可写性。在某种低电压下，其内容可读不可写，此时类似于 ROM；在某种高电压下，信息可更改或删除，这时又类似于 RAM。常用于存储主板 BIOS 程序，或用作数码相机存储卡和优盘，也可做成固态硬盘以代替磁盘存储器作为辅助存储器使用。
+\end{bookterm}
+\begin{bookterm}{双口 RAM}{dual-port RAM}
+并行存储结构中的一种。双口 RAM 利用的是空间并行技术，它为一个存储体提供两\par

@@ -1,0 +1,39 @@
+\begin{bookterm}{存数指令}{Store}
+特指将数据从寄存器保存到存储单元的指令。
+\end{bookterm}
+\begin{bookterm}{相对转移}{relative jump}
+转移目标地址通过 PC 的值加上一个偏移量形成。所以，转移到的目的地和当前指令的位置有关。
+\end{bookterm}
+\begin{bookterm}{绝对转移}{absolute jump}
+转移目标地址由指令指定的一个绝对地址确定，而与当前指令的位置没有关系。
+\end{bookterm}
+\begin{bookterm}{条件转移}{conditional jump, branch}
+是一种分支指令，也称为条件分支。根据前面指令或本条指令执行的结果确定是跳转到转移目标地址处执行还是顺序执行。
+\end{bookterm}
+\begin{bookterm}{无条件转移}{unconditional jump}
+是一种直接跳转指令，执行完本条指令后，无条件地跳转到目标转移地址处执行。
+\end{bookterm}
+\begin{bookterm}{过程}{procedure}
+构造过程或子程序是程序员进行模块化程序设计的一种手段，通常程序员把一个大的任务分解成一些子任务，每个子任务用一个过程来实现，这样做，一方面使得程序容易理解，另一方面也使过程可以被多个程序使用，即可重用代码。
+\end{bookterm}
+\begin{bookterm}{过程调用}{procedure call}
+一个过程调用包括将数据（以过程参数和返回值的形式出现）和控制从一个过程传递到另一个过程。此外，在进入被调用过程后，必须为被调用过程的局部变量分配空间，并在退出过程时释放这些空间。
+\end{bookterm}
+\begin{bookterm}{跳转链接指令}{Jump and Link instruction}
+用于将控制从调用过程转移到被调用过程的指令。在 MIPS 指令系统中称为跳转链接指令 jal。在有些机器的指令系统中也被称为过程调用指令（Call instruction）或转子指令（意思为转移到子程序），如在 x86 体系结构中的 call 指令。这类调用指令中需要给出被调用过程的首地址。其操作过程主要包括保存返回地址到特定的寄存器并跳转到被调用过程。
+\end{bookterm}
+\begin{bookterm}{返回地址}{return address}
+跳转链接指令（调用指令）后面一条指令的地址。也即被调用过程执行完后必须返回的返回点。
+\end{bookterm}
+\begin{bookterm}{返回指令}{Return instruction}
+用于从被调用过程控制转回到调用过程的指令。该指令从某个特定的寄存器或栈顶取得返回地址，并按返回地址进行跳转。
+\end{bookterm}
+\begin{bookterm}{调用过程}{caller}
+在过程调用中，通过过程调用指令调用一个过程或子程序的过程。有时也称为主程序。
+\end{bookterm}
+\begin{bookterm}{被调用过程}{callee}
+用过程调用指令（或称为跳转链接指令）所调用的过程或子过程。被调用过程最后必须用返回指令返回到调用过程中调用指令后面的那条指令继续执行。
+\end{bookterm}
+\begin{bookterm}{叶过程}{leaf procedure}
+不调用其他过程的过程。
+\end{bookterm}

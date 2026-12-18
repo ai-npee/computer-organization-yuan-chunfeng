@@ -1,0 +1,38 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrisa}[2026/12/18 Reference anchors for instruction-set terms]
+\RequirePackage{yrchapterfive,yrdatatype,needspace}
+\NewDocumentEnvironment{bookanchoredterm}{mmm}{%
+ \par\Needspace{3\baselineskip}\phantomsection\label{#3}\begin{bookterm}{#1}{#2}}{\end{bookterm}}
+\NewDocumentCommand\booktermref{mm}{\hyperref[#1]{#2}}
+\RequirePackage{tikz}
+\NewDocumentEnvironment{bookisaencoding}{}%
+ {\begin{tikzpicture}[x=1mm,y=-1mm,line width=.42pt,font=\fontsize{9.0pt}{11pt}\selectfont]}%
+ {\end{tikzpicture}}
+\NewDocumentCommand\bookisafieldrow{m m m}{%
+ \node[anchor=east,inner sep=0pt] at (-4,{#1+2.5}) {#2};%
+ \foreach \fieldwidth/\fieldlabel [remember=\fieldend as \fieldstart (initially 0)] in {#3}{%
+  \pgfmathsetmacro\fieldend{\fieldstart+\fieldwidth}%
+  \draw (\fieldstart,#1) rectangle (\fieldend,{#1+5.1});%
+  \node[inner sep=0pt] at ({(\fieldstart+\fieldend)/2},{#1+2.55}) {\fieldlabel};%
+ }%
+}
+\NewDocumentCommand\bookisarm{m}{\mathrm R[#1]}
+\NewDocumentCommand\bookisamem{m}{\mathrm M[#1]}
+\NewDocumentCommand\bookisaop{}{\mathbin{\mathrm{op}}}
+
+\DefineVerbatimEnvironment{bookisacode}{Verbatim}{xleftmargin=2em,fontsize=\footnotesize}
+\NewDocumentEnvironment{bookisaaddressgrid}{}%
+ {\begin{bookgrid}{C{.118}|C{.237}|C{.21}|>{\raggedright\arraybackslash}p{\dimexpr.42\linewidth-2\tabcolsep\relax}}\bookgridhead
+  Ms/Md&寻址方式&助记符&\multicolumn{1}{c}{含\qquad{}义}\\\hline
+ }{\bookgridfoot\end{bookgrid}}
+
+\newfontfamily\yrisateachingmono[Path=../fonts/]{DejaVuSansMono.ttf}
+\newcommand\yrisacodeformat{\yrisateachingmono\fontsize{9.2pt}{13.2pt}\selectfont}
+\DefineVerbatimEnvironment{bookisaannotated}{Verbatim}{xleftmargin=1.45em,formatcom=\yrisacodeformat}
+
+\NewDocumentEnvironment{bookisasolidfigure}{mm}{%
+ \par\smallskip\noindent\begin{minipage}{\linewidth}\begin{bookfigure}{#1}{#2}}%
+ {\end{bookfigure}\end{minipage}\par\smallskip}
+\endinput
+
+

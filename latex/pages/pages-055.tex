@@ -1,0 +1,55 @@
+\begin{bookexercise}[org_ch03_q28]
+对于 IEEE 754 单精度浮点加减运算，在对阶过程中，需计算两个阶码 \(E_x\) 和 \(E_y\) 之差的补码 \(\booknotation{\Delta E}{补}\)。若 \(\Delta E\geqslant128\) 或 \(\Delta E\leqslant-129\)，则 \(\booknotation{\Delta E}{补}\) 发生溢出。假定 \(\booknotation{E_x}{移}\)、\(\booknotation{-\booknotation{E_y}{移}}{补}\) 和 \(\booknotation{\Delta E}{补}\) 的最高有效位分别记为 \(E_{\mathrm{xs}}\)、\(E_{\mathrm{ys}}\) 和 \(E_{\mathrm{bs}}\)，则相应的溢出判断方程为\bookblank。
+\bookchoices[mode=vertical,content=math]
+ {\mathrm{Overflow}=\overline{E_{\mathrm{xs}}}\,\overline{E_{\mathrm{ys}}}\,E_{\mathrm{bs}}+E_{\mathrm{xs}}\,E_{\mathrm{ys}}\,\overline{E_{\mathrm{bs}}}}
+ {\mathrm{Overflow}=\overline{E_{\mathrm{xs}}}\,E_{\mathrm{ys}}\,\overline{E_{\mathrm{bs}}}+E_{\mathrm{xs}}\,\overline{E_{\mathrm{ys}}}\,\overline{E_{\mathrm{bs}}}}
+ {\mathrm{Overflow}=\overline{E_{\mathrm{xs}}}\,E_{\mathrm{ys}}\,E_{\mathrm{bs}}+E_{\mathrm{xs}}\,\overline{E_{\mathrm{ys}}}\,E_{\mathrm{bs}}}
+ {\mathrm{Overflow}=\overline{E_{\mathrm{xs}}}\,\overline{E_{\mathrm{ys}}}\,\overline{E_{\mathrm{bs}}}+E_{\mathrm{xs}}\,E_{\mathrm{ys}}\,E_{\mathrm{bs}}}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q29]
+IEEE 754 单精度浮点数加减运算的对阶过程中，需要计算两个阶码 \(E_x\) 和 \(E_y\) 之差的补码 \(\booknotation{\Delta E}{补}\)。假设两个浮点数分别记为 \(\booknotation{x}{浮}\) 和 \(\booknotation{y}{浮}\)，\(\booknotation{E_x}{移}\)、\(\booknotation{E_y}{移}\) 和 \(\booknotation{\Delta E}{补}\) 的最高有效位分别记为 \(E_{\mathrm{xs}}\)、\(E_{\mathrm{ys}}\) 和 \(E_{\mathrm{bs}}\)，当 \(\booknotation{\Delta E}{补}\) 发生溢出时，正确的处理方式是\bookblank。
+\bookchoices[mode=vertical]
+ {中止当前程序的执行，调出相应的“溢出”异常处理程序执行}
+ {当 \(E_{\mathrm{xs}}\) 为 1 时置最终结果为 \(\booknotation{x}{浮}\)；当 \(E_{\mathrm{xs}}\) 为 0 时置最终结果为 \(\booknotation{y}{浮}\)}
+ {当 \(E_{\mathrm{ys}}\) 为 1 时置最终结果为 \(\booknotation{x}{浮}\)；当 \(E_{\mathrm{ys}}\) 为 0 时置最终结果为 \(\booknotation{y}{浮}\)}
+ {当 \(E_{\mathrm{bs}}\) 为 0 时置最终结果为 \(\booknotation{x}{浮}\)；当 \(E_{\mathrm{bs}}\) 为 1 时置最终结果为 \(\booknotation{y}{浮}\)}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q30]
+若两个 float 型变量（用 IEEE 754 单精度浮点格式表示）\(x\) 和 \(y\) 的机器数分别表示为 \(x=40\mathrm E8\,0000\mathrm H\)，\(y=\mathrm{C204}\,0000\mathrm H\)，则在计算 \(x+y\) 时，第一步对阶操作的结果 \(\booknotation{\Delta E}{补}\) 为\bookblank。
+\bookchoices[mode=four]{0000 0111}{0000 0011}{1111 1011}{1111 1101}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q31]
+对于 IEEE 754 单精度浮点数加减运算，只要对阶时得到的两个阶码之差的绝对值 \(\lvert\Delta E\rvert\) 大于等于\bookblank，就无须继续进行后续处理，此时，运算结果直接取阶大的那个数。
+\bookchoices[mode=four]{24}{25}{126}{128}
+\end{bookexercise}
+\begin{bookexercise}[org_ch03_q32]
+IEEE 754 标准提供了以下四种舍入模式，其中平均误差最小的是\bookblank。
+\bookchoices[mode=vertical]
+ {就近舍入（中间值时强迫为偶数）}{正向舍入（即朝 \(+\infty\) 方向舍入）}
+ {负向舍入（即朝 \(-\infty\) 方向舍入）}{截断舍入（即朝 0 方向舍入）}
+\end{bookexercise}
+\begin{bookanswerkey}
+\bookanswercell{org_ch03_q01}{A} & \bookanswercell{org_ch03_q02}{D} & \bookanswercell{org_ch03_q03}{D} & \bookanswercell{org_ch03_q04}{C} & \bookanswercell{org_ch03_q05}{B} & \bookanswercell{org_ch03_q06}{D} & \bookanswercell{org_ch03_q07}{D} & \bookanswercell{org_ch03_q08}{C} & \bookanswercell{org_ch03_q09}{A} & \bookanswercell{org_ch03_q10}{C} \\
+\bookanswercell{org_ch03_q11}{A} & \bookanswercell{org_ch03_q12}{B} & \bookanswercell{org_ch03_q13}{A} & \bookanswercell{org_ch03_q14}{C} & \bookanswercell{org_ch03_q15}{B} & \bookanswercell{org_ch03_q16}{B} & \bookanswercell{org_ch03_q17}{A} & \bookanswercell{org_ch03_q18}{D} & \bookanswercell{org_ch03_q19}{C} & \bookanswercell{org_ch03_q20}{D} \\
+\bookanswercell{org_ch03_q21}{C} & \bookanswercell{org_ch03_q22}{C} & \bookanswercell{org_ch03_q23}{D} & \bookanswercell{org_ch03_q24}{B} & \bookanswercell{org_ch03_q25}{D} & \bookanswercell{org_ch03_q26}{C} & \bookanswercell{org_ch03_q27}{C} & \bookanswercell{org_ch03_q28}{D} & \bookanswercell{org_ch03_q29}{B} & \bookanswercell{org_ch03_q30}{D} \\
+\bookanswercell{org_ch03_q31}{B} & \bookanswercell{org_ch03_q32}{A}
+\end{bookanswerkey}
+\begin{bookanswercommentary}
+\begin{bookanswerfor}{org_ch03_q20}
+已知 \(\booknotation{y}{补}=\mathrm{DCH}=11011100\mathrm B\)，所以 \(\booknotation{-y}{补}=00100100\mathrm B\)，
+\[
+\begin{aligned}
+\booknotation{x-2y}{补}&=\booknotation{x}{补}+\booknotation{-2y}{补}=\booknotation{x}{补}+\booknotation{-y}{补}\mathbin{<\!<}1\\
+&=01000100+00100100\mathbin{<\!<}1=01000100+01001000=10001100=8\mathrm{CH}\text{，}
+\end{aligned}
+\]
+从最后一步加操作来看，是两个正数相加，结果为负数，故溢出标志 OF 为 1。综上所述，答案为 D。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q21}
+\[
+\begin{aligned}
+\booknotation{x/2+2y}{补}&=\booknotation{x}{补}\mathbin{>\!>}1+\booknotation{y}{补}\mathbin{<\!<}1=01000100\mathbin{>\!>}1+11011100\mathbin{<\!<}1\\
+&=00100010+10111000=11011010=\mathrm{DAH}\text{，}
+\end{aligned}
+\]
+从最后一步加操作来看，是一个正数和一个负数%

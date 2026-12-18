@@ -1,0 +1,25 @@
+相加，因此一定不会溢出。综上所述，答案为 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q23}
+关于原码一位乘法算法要点的描述中，错误的是 D 选项中的说法：“移位时，将进位位、部分积和乘积部分一起进行算术右移”。因为原码一位乘法算法中，数值部分和符号分开处理，数值部分通过无符号乘的算法实现，在将进位位、部分积和乘积部分右移时，采用的是逻辑右移，即高位补 0 的办法，而不是采用算术右移方式。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q24}
+假定一次 ALU 运算用 1 个时钟周期，移位一次用 1 个时钟周期，则最快的 32 位原码一位乘法所需的时钟周期数大约为 64。因为 32 位原码一位乘法的循环次数为 32，每次循环中，控制逻辑根据当前乘数寄存器的最低位确定是否在 ALU 中进行加法运算，这需要一个时钟周期；然后进行右移操作，这需要一个时钟周期。因此，每次循环需要两个时钟周期，一共需要大约 64 个时钟周期。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q25}
+关于布斯补码一位乘法算法要点的描述中，错误的是 D 选项中的说法：“移位时，将进位位、部分积和乘积部分一起进行算术右移”。因为补码一位乘法的算法中，并没有专门的进位位，而符号位作为部分积的一部分进行处理，所以，选项 D 的描述中提到进位位和部分积、乘积部分一起算术右移是错误的。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q27}
+对于两个 \(n\) 位无符号整数除法运算，最大的商为 \(111\cdots11/000\cdots01=111\cdots11\)，显然，运算结果没有产生溢出。因此，两个 \(n\) 位无符号整数除法运算肯定不会溢出，无需通过得到最高位商（第 \(n\) 位商 \(q_n\)）来判断溢出，也即只要有 \(n\) 次循环执行“加/减”和“左移”操作，就能得到第 \(n-1\)～0 位的 \(n\) 位商（\(q_{n-1}\)～\(q_0\)）。因此，选项 C 的说法是错误的。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q28}
+对于 IEEE 754 单精度浮点加减运算，在对阶过程中，需计算两个阶码 \(E_x\) 和 \(E_y\) 之差的补码 \(\booknotation{\Delta E}{补}\)，\(\booknotation{\Delta E}{补}=\booknotation{E_x-E_y}{补}=\booknotation{E_x}{移}+\booknotation{-\booknotation{E_y}{移}}{补}\)。假定 \(\booknotation{E_x}{移}\)、\(\booknotation{-\booknotation{E_y}{移}}{补}\) 和 \(\booknotation{\Delta E}{补}\) 的最高有效位分别记为 \(E_{\mathrm{xs}}\)、\(E_{\mathrm{ys}}\) 和 \(E_{\mathrm{bs}}\)，若 \(\Delta E\geqslant128\)，则 \(\booknotation{\Delta E}{补}\) 发生正溢出，此时 \(E_{\mathrm{bs}}\) 为 1，而 \(E_x\) 一定为正数，即 \(E_{\mathrm{xs}}=1\)，\(E_y\) 一定为负数，即 \(\booknotation{E_y}{移}\) 的符号位为 0，计算 \(\booknotation{-\booknotation{E_y}{移}}{补}\) 时，对 \(\booknotation{E_y}{移}\) 的各位取反、末位加 1，从而得到 \(E_{\mathrm{ys}}=1\)，综合起来的逻辑表达式就是 \(E_{\mathrm{xs}}E_{\mathrm{ys}}E_{\mathrm{bs}}\)；若 \(\Delta E\leqslant-129\)，则 \(\booknotation{\Delta E}{补}\) 发生负溢出，此时 \(E_{\mathrm{bs}}\) 为 0，而 \(E_x\) 一定为负数，即 \(E_{\mathrm{xs}}=0\)，\(E_y\) 一定为正数，即 \(\booknotation{E_y}{移}\) 的符号位为 1，计算 \(\booknotation{-\booknotation{E_y}{移}}{补}\) 时，对 \(\booknotation{E_y}{移}\) 的各位取反、末位加 1，从而得到 \(E_{\mathrm{ys}}=0\)，综合起来的逻辑表达式就是 \(E_{\mathrm{xs}}E_{\mathrm{ys}}E_{\mathrm{bs}}\)，因此，\(\mathrm{Overflow}=E_{\mathrm{xs}}E_{\mathrm{ys}}E_{\mathrm{bs}}+E_{\mathrm{xs}}E_{\mathrm{ys}}E_{\mathrm{bs}}\)。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q29}
+假设浮点数 \(x\) 和 \(y\) 的机器数分别记为 \(\booknotation{x}{浮}\) 和 \(\booknotation{y}{浮}\)，\(\booknotation{\Delta E}{补}=\booknotation{E_x-E_y}{补}=\booknotation{E_x}{移}+\booknotation{-\booknotation{E_y}{移}}{补}\)，将 \(\booknotation{E_x}{移}\)、\(\booknotation{E_y}{移}\) 和 \(\booknotation{\Delta E}{补}\) 的最高有效位分别记为 \(E_{\mathrm{xs}}\)、\(E_{\mathrm{ys}}\) 和 \(E_{\mathrm{bs}}\)。当 \(\booknotation{\Delta E}{补}\) 发生溢出时，若 \(\Delta E\geqslant128\)，说明 \(x\) 的阶比 \(y\) 的阶至少大 128，\(y\) 的尾数至少要向右移 128 位，因而 \(y\) 被 \(x\)“吃掉”，结果应该取 \(x\)，此时 \(E_{\mathrm{xs}}=1\)；若 \(\Delta E\leqslant-129\)，说明 \(y\) 的阶比 \(x\) 的阶至少大 129，\(x\) 的尾数至少要向右移 129 位，因而 \(x\) 被 \(y\)“吃掉”，结果应该取 \(y\)，此时 \(E_{\mathrm{xs}}=0\)。因此，选项 B 是正确的。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q30}
+\(x\) 和 \(y\) 的机器数分别表示为 \(x=40\mathrm E8\,0000\mathrm H=0100\,0000\,1\cdots\)，\(y=\mathrm{C204}\,0000\mathrm H=1100\,0010\,0\cdots\)，因此，\(\booknotation{E_x}{移}=1000\,0001\)，\(\booknotation{E_y}{移}=1000\,0100\)，\(\booknotation{\Delta E}{补}=\booknotation{E_x-E_y}{补}=\booknotation{E_x}{移}+\booknotation{-\booknotation{E_y}{移}}{补}=1000\,0001+0111\,1100=1111\,1101\)。
+\end{bookanswerfor}
+\begin{bookanswerfor}{org_ch03_q31}
+对于 IEEE 754 单精度浮点数加减运算，若对阶时得到的两个阶码之差的绝对值 \(\lvert\Delta E\rvert\) 等于 24，则说明阶小的那个数的尾数右移 24 位，进行尾数加减运算时，虽然其结果的前 24 位直接取阶大的那个数的相应位，但是，由于可以保留附加位，阶小的那个数右移后的%

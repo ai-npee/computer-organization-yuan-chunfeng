@@ -1,0 +1,26 @@
+% Printed p.119; original PDF physical p.127
+\newpage
+\begin{bookterm}{主频}{CPU clock rate/frequency}\phantomsection\label{org:cpu-clock-rate}
+CPU 的主频就是 CPU 时钟周期的倒数。
+\end{bookterm}
+\begin{bookterm}{分支条件满足}{branch taken}
+对于条件转移指令（即分支指令 Branch），其执行结果总有两种可能性（即两个分支或两条执行路径）：一种是条件满足（称为“Branch taken”），此时跳转到转移目标地址处继续执行；另一种是条件不满足（称为“Branch not taken”），此时则继续取下条指令执行。
+\end{bookterm}
+\begin{bookterm}{转移目标地址}{branch target address}
+对于转移指令（包括条件转移指令、无条件转移指令、转子指令等），其指令中给出目标地址，称为转移目标地址。数据通路中必须要有相应的部件能够计算转移目标地址，并根据情况选择将转移目标地址送到 PC 中，作为下一条执行指令的地址。
+\end{bookterm}
+\begin{bookterm}{硬布线控制器}{hardwired control}\phantomsection\label{org:cpu-hardwired-control}
+硬布线控制器是指采用组合逻辑电路和状态寄存器进行设计实现的控制器，也称为硬连线路控制器。在多周期数据通路中，一条指令的执行分多个阶段进行，每个阶段在一个时钟周期内完成，如果把每个阶段涉及的控制信号组合看成是一个状态，则一个阶段转移到下一个阶段，就可以看成是状态之间的转换，因此，所有指令的执行过程就可以用一个有限状态机来描述，控制器的功能就是实现这个有限状态机。因此，这种控制器设计方式也称为有限状态机方式，实现的控制器称为有限状态机控制器。它的优点是速度快，适合于实现简单或规整的指令系统。但是，因为它是一个多输入/多输出的巨大的逻辑网络，所以，对于复杂的指令系统来说，其结构庞杂，实现困难，修改、维护不易，灵活性差。
+\end{bookterm}
+\begin{bookterm}{微程序控制器}{microprogrammed control}\phantomsection\label{org:cpu-microprogrammed-control}
+采用微程序设计方式实现的控制器称为微程序控制器。微程序设计的基本思想是，仿照程序设计的方法编制每个机器指令对应的微程序，每个微程序由若干条微指令构成，每条微指令就是有限状态机中对应的一个状态，即若干控制信号的集合，所以每个微指令包含若干条微命令，这些微命令实际上就是控制信号。所有指令对应的微指令序列都放在只读存储器中。当执行到某条指令时，取出对应的各条微指令，译码产生对应的微命令（即控制信号），送到数据通路中相应的地方，控制其动作。这个只读存储器称为控制存储器（Control Storage，CS），简称控存。
+\end{bookterm}
+\begin{bookterm}{微代码}{microcode}
+通常把事先存放在控制存储器 CS 中的微程序代码（即每个控存单元中的 0/1 序列）称为微代码或微码。
+\end{bookterm}
+\begin{bookterm}{微指令}{microinstruction}\phantomsection\label{org:cpu-microinstruction}
+微指令和微代码的含义实际上是一样的，只是同一个概念从不同的角度来讲而已。控存中每个单元存放一条微指令，对应于有限状态机中的一个状态，每条微指令在一个时钟周期内完成。“微指令”与程序设计中“指令”的概念类似，也涉及格式和顺序控制等问题。
+\end{bookterm}
+\begin{bookterm}{微程序}{microprogram}\phantomsection\label{org:cpu-microprogram}
+类似于程序设计中“程序”的概念，程序用于实现某个特定的算法功能，而微程序用于实现机器的指令；程序由若干指令构成，而微程序由若干条微指令构成；程序存放在内存中，而微程序存放在控制存储器中。
+\end{bookterm}

@@ -1,0 +1,75 @@
+% Original p.152: Fig. 5.16, next microaddress logic for exercise 20.
+\begin{tikzpicture}[x=.180mm,y=-.176mm,
+ w/.style={draw=black!82,line width=.40pt},go/.style={w,->,>=latex},
+ ctl/.style={go,dash pattern=on 3pt off 1.5pt},
+ every node/.style={font=\fontsize{8.3pt}{9.8pt}\selectfont,align=center,inner sep=.35mm}]
+\def\yrdot#1#2{\fill[black!80] (#1,#2) circle[radius=.53mm];}
+\def\yrslash#1#2#3{\draw[w] ({#1-5},{#2-6})--({#1+5},{#2+5});\node[anchor=west] at ({#1+8},{#2-4}) {#3};}
+% Control store, incrementer, and micro-PC feed.
+\draw[w] (460,350) rectangle (674,398);
+\node at (567,374) {控存\\(CS)};
+\draw[w] (550,453) rectangle (696,482);
+\node at (623,467) {\(\mu\mathrm{PC}\)};
+\draw[go] (622,453)--(622,398);
+\node[anchor=west] at (631,424) {\(\mu\mathrm{addr}\)};
+\yrdot{622}{429}
+\draw[w] (397,472) rectangle (514,501);
+\node at (455,487) {\(\mu\mathrm{PC}+\)“1”};
+\draw[go] (622,429)--(455,429)--(455,472);
+\draw[w] (524,511)--(720,511)--(759,558)--(485,558)--cycle;
+\node at (621,524) {MUX};
+\foreach \i/\x in {6/511,5/548,4/583,3/615,2/650,1/701,0/735}{\node at (\x,546) {\i};}
+\draw[go] (622,510)--(622,482);
+\yrslash{622}{500}{5}
+\draw[ctl] (659,350)--(659,330)--(765,330)--(765,532)--(738,532);
+\node[anchor=west] at (774,466) {BrCtr};
+% First three branch addresses, selected by ZF or address-modification logic.
+\draw[w] (244,646)--(296,646)--(320,680)--(221,680)--cycle;
+\draw[w] (368,646)--(418,646)--(442,680)--(343,680)--cycle;
+\node at (244,669) {1};\node at (296,669) {0};
+\node at (367,669) {1};\node at (420,669) {0};
+\draw[go] (270,646)--(270,606)--(583,606)--(583,558);
+\draw[go] (393,646)--(393,617)--(548,617)--(548,558);
+\draw[go] (455,588)--(615,588)--(615,558);
+\draw[w] (455,501)--(455,782)--(586,782)--(586,707)--(495,707);
+\yrdot{455}{588}
+\draw[go] (455,708)--(296,708)--(296,680);
+\draw[go] (366,708)--(366,680);
+\draw[go] (244,725)--(244,680);
+\draw[go] (420,725)--(420,680);
+\node[anchor=east] at (242,730) {0};
+\node[anchor=west] at (425,730) {0};
+\draw[w] (320,660)--(344,660) (332,660)--(332,826);
+\yrdot{332}{660}
+\node[anchor=east] at (330,823) {ZF};
+\draw[go] (332,796)--(386,796);
+\yrdot{332}{796}
+\draw[w] (386,786)--(404,796)--(386,806)--cycle (407,796) circle[radius=.55mm];
+\draw[w] (410,796)--(542,796)--(542,755) (487,796)--(487,755);
+\yrdot{487}{796}
+% Two XOR gates and the three direct address bits.
+\def\yrxorup#1{%
+ \draw[w] ({#1-12},756) .. controls ({#1-12},744) and ({#1-8},734) .. (#1,730)
+ .. controls ({#1+8},734) and ({#1+12},744) .. ({#1+12},756)
+ .. controls ({#1+5},749) and ({#1-5},749) .. cycle;
+ \draw[w] ({#1-12},761) .. controls ({#1-5},754) and ({#1+5},754) .. ({#1+12},761);
+ \draw[w] (#1,730)--(#1,707);}
+\yrxorup{495}\yrxorup{550}
+\draw[w] (502,761)--(502,782) (556,761)--(556,782) (523,707)--(523,782) (572,707)--(572,782);
+\yrdot{502}{782}\yrdot{556}{782}
+\draw[go] (511,707)--(511,558);
+% ROM decoder addresses plus constant zero.
+\draw[w] (596,604) rectangle (670,632) (682,604) rectangle (755,632);
+\node at (634,618) {ROM2};\node at (718,618) {ROM1};
+\draw[go] (650,604)--(650,558);
+\draw[go] (701,604)--(701,558);
+\draw[go] (735,590)--(735,558);
+\node[anchor=west] at (741,595) {0};
+\foreach \x in {511,548,583,615,650,701,735}{\yrslash{\x}{578}{5}}
+\draw[w] (605,693) rectangle (734,721);
+\node at (669,707) {IR[31-26]};
+\draw[go] (674,693)--(674,655)--(630,655)--(630,632);
+\draw[go] (674,655)--(716,655)--(716,632);
+\yrdot{674}{655}
+\yrslash{674}{675}{6}
+\end{tikzpicture}

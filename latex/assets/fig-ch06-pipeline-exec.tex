@@ -1,0 +1,83 @@
+% Fig. 6.3, original physical 165: ExecUnit.
+\begin{tikzpicture}[x=.191mm,y=-.174mm,
+ w/.style={draw=black!82,line width=.40pt},go/.style={w,->,>=latex},
+ tw/.style={w,<->,>=latex},ck/.style={w,dash pattern=on .65pt off .65pt},
+ ctl/.style={go,dash pattern=on 3pt off 1.3pt},
+ every node/.style={font=\fontsize{8.35pt}{9.7pt}\selectfont,align=center,inner sep=.35mm}]
+\def\pbits#1#2#3{\draw[w] ({#1-5},{#2+6})--({#1+5},{#2-5});
+ \node[anchor=north east] at ({#1-4},{#2+1}) {#3};}
+\draw[w,line width=.62pt] (192,514)--(223,514)--(223,540)--(423,540)--(423,514)--(643,514)--(643,540)--(706,540);
+\draw[go] (223,523)--(223,539);
+\draw[go] (643,523)--(643,539);
+\node at (202,531) {Clk};
+\draw[ck] (223,548)--(223,588) (643,548)--(643,588) (233,548)--(233,571) (654,548)--(654,571);
+\draw[tw] (234,563)--(641,563);
+\node at (432,554) {Exec};
+\draw[go] (686,563)--(655,563);
+\node[anchor=west] at (688,563) {Mem};
+\draw[w] (209,592) rectangle (238,854) (629,592) rectangle (658,838);
+\node[rotate=-90] at (224,697) {ID/Ex};
+\node[rotate=-90] at (643,714) {Ex/Mem};
+\draw[w] (223,589) circle[radius=.52mm] (643,589) circle[radius=.52mm];
+
+% Adder for the transfer target.
+\draw[w] (388,612) ellipse[x radius=3.90mm,y radius=5.2mm];
+\node at (388,612) {左移\\2位};
+\draw[go] (409,608)--(475,608);
+\draw[w] (475,596)--(508,616)--(508,648)--(475,666)--(475,635)--(483,630)--(475,624)--cycle;
+\node[rotate=-90] at (492,630) {Adder};
+\draw[go] (238,656)--(475,656);
+\node[anchor=south west] at (240,656) {PC+4};
+\pbits{353}{656}{32}
+\draw[go] (508,629)--(629,629);
+\node[anchor=south] at (565,628) {转移目标地址};
+
+% Data operands, extension, and ALU result ports.
+\draw[go] (238,695)--(501,695);
+\node[anchor=south west] at (240,695) {busA};\pbits{353}{695}{32}
+\draw[go] (238,742)--(428,742);
+\node[anchor=south west] at (240,742) {busB};\pbits{370}{742}{32}
+\draw[w] (321,759) rectangle (350,828);
+\node at (336,794) {扩\\展\\器};
+\draw[go] (238,792)--(321,792);
+\node[anchor=south west] at (240,792) {imm16};\pbits{299}{792}{16}
+\draw[go] (350,792)--(428,792);\pbits{370}{792}{32}
+\fill[black!82] (388,792) circle[radius=.52mm];
+\draw[go] (388,792)--(388,641);
+\draw[w] (428,726)--(455,741)--(455,796)--(428,811)--cycle;
+\node[rotate=-90] at (444,767) {MUX};
+\node at (435,743) {0};\node at (435,792) {1};
+\draw[go] (455,759)--(501,759);
+\draw[w] (501,672)--(541,698)--(541,751)--(501,778)--(501,730)--(508,723)--(501,716)--cycle;
+\node[rotate=-90] at (525,727) {ALU};
+\foreach \y in {701,725,748}{\draw[go] (541,\y)--(629,\y);}
+\node[anchor=south] at (579,701) {Zero};
+\node[anchor=south] at (581,725) {Overflow};
+\node[anchor=south] at (579,748) {ALUout};
+\foreach \y in {629,701,725,748}{\draw[go] (658,\y)--(710,\y);}
+
+% Local ALU control and enable connections.
+\draw[w] (462,838) rectangle (544,882);
+\node at (503,860) {局部 ALU\\控制器};
+\draw[go] (238,832)--(304,832)--(304,899)--(503,899)--(503,882);
+\node[anchor=south west] at (240,832) {func};\pbits{282}{832}{6}
+\draw[w] (510,792)--(560,792)--(571,812)--(498,812)--cycle;
+\node at (535,804) {1MUX0};
+\draw[go] (510,838)--(510,812);
+\draw[go] (532,792)--(532,760);
+\node[anchor=west] at (536,766) {ALUctr};
+\node[anchor=west] at (538,782) {3};
+\draw[w] (528,782)--(536,774);
+\node[anchor=west] at (515,830) {3};
+\draw[w] (505,834)--(514,826);
+\draw[ctl] (557,919)--(557,812);
+\draw[w] (553,837)--(563,827);
+\node[anchor=west] at (565,829) {3};
+\draw[ctl] (601,921)--(601,801)--(568,801);
+\draw[ctl] (440,918)--(440,807);
+\draw[ctl] (336,919)--(336,828);
+\node at (341,925) {\underline{ExtOp}};
+\node at (440,925) {\underline{ALUsrc}};
+\node at (541,925) {\underline{ALUOp}};
+\node at (612,925) {\underline{R-type}};
+\end{tikzpicture}

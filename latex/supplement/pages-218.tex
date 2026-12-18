@@ -1,0 +1,95 @@
+% PDF physical 226; printed 218. Q17 answer tables, Q18 question and Fig. 7.5.
+\begin{bookcachetransposegrid}{题 \bookquestionref{orgCh07CompQ17} 中的 src 数组和 dst 数组在 cache 数据区容量为 32B 时的命中情况}{orgCh07TableTranspose32}
+row$=0$&0/miss&0/miss&0/hit&0/miss&0/miss&0/miss&0/miss&0/miss\\\hline
+row$=1$&1/miss&1/hit&1/miss&1/hit&1/miss&1/miss&1/miss&1/miss\\\hline
+row$=2$&0/miss&0/miss&0/hit&0/miss&0/miss&0/miss&0/miss&0/miss\\\hline
+row$=3$&1/miss&1/hit&1/miss&1/hit&1/miss&1/miss&1/miss&1/miss\\
+\end{bookcachetransposegrid}
+\begin{bookcachetransposegrid}{题 \bookquestionref{orgCh07CompQ17} 中的 src 数组和 dst 数组在 cache 数据区容量为 128B 时的命中情况}{orgCh07TableTranspose128}
+row$=0$&4/miss&4/hit&4/hit&4/hit&0/miss&0/hit&0/hit&0/hit\\\hline
+row$=1$&5/miss&5/hit&5/hit&5/hit&1/miss&1/hit&1/hit&1/hit\\\hline
+row$=2$&6/miss&6/hit&6/hit&6/hit&2/miss&2/hit&2/hit&2/hit\\\hline
+row$=3$&7/miss&7/hit&7/hit&7/hit&3/miss&3/hit&3/hit&3/hit\\
+\end{bookcachetransposegrid}
+\end{bookanalysisfull}
+\end{bookexercise}
+
+\begin{bookexercise}[orgCh07CompQ18]
+通过对方格中每个点设置相应的 CMYK 值就可以将方格涂上相应的颜色。\bookfigref{orgCh07FigureCMYKPrograms}所示的三个程序段都可实现对一个 \(8\times8\) 的方格中涂上黄颜色的功能。
+\begin{booklabfigure}{题 \bookquestionref{orgCh07CompQ18} 中的伪代码程序}{orgCh07FigureCMYKPrograms}
+\begin{bookmemtriptych}
+\begin{bookmemtripcell}
+\begin{bookmemtripcode}
+struct pt_color {
+    int c;
+    int m;
+    int y;
+    int k;
+}
+struct pt_color square[8][8];
+int i, j;
+for (i = 0; i < 8; i++) {
+    for (j = 0; j < 8; j++) {
+        square[i][j].c = 0;
+        square[i][j].m = 0;
+        square[i][j].y = 1;
+        square[i][j].k = 0;
+    }
+}
+\end{bookmemtripcode}
+\end{bookmemtripcell}&
+\begin{bookmemtripcell}
+\begin{bookmemtripcode}
+struct pt_color {
+    int c;
+    int m;
+    int y;
+    int k;
+}
+struct pt_color quare[8][8];
+int i, j;
+for (i = 0; i < 8; i++) {
+    for (j = 0; j < 8; j++) {
+        square [j] [i].c = 0;
+        square [j] [i].m = 0;
+        square [j] [i].y = 1;
+        square [j] [i].k = 0;
+    }
+}
+\end{bookmemtripcode}
+\end{bookmemtripcell}&
+\begin{bookmemtripcell}
+\begin{bookmemtripcode}
+struct pt_color {
+    int c;
+    int m;
+    int y;
+    int k;
+}
+struct pt_color square[8][8];
+int i, j;
+for (i = 0; i < 8; i++)
+    for (j = 0; j < 8; j++)
+        square[i][j].y = 1;
+for (i = 0; i < 8; i++)
+    for (j = 0; j < 8; j++) {
+        square[i][j].c = 0;
+        square[i][j].m = 0;
+        square[i][j].k = 0;
+    }
+\end{bookmemtripcode}
+\end{bookmemtripcell}
+\end{bookmemtriptych}
+\par\smallskip\noindent
+\makebox[.333\linewidth][c]{\footnotesize (a) 程序段A}%
+\makebox[.333\linewidth][c]{\footnotesize (b) 程序段B}%
+\makebox[.333\linewidth][c]{\footnotesize (c) 程序段C}\par
+\end{booklabfigure}
+
+假设 cache 的数据区大小为 512B，采用直接映射，块大小为 32B，存储器按字节编址，sizeof(int)\(=4\)。编译时变量 i 和 j 分配在寄存器中，数组 square 按行优先方式存放在 00000C80H 开始的连续区域中，主存地址为 32 位。要求：
+\begin{booklabparts}
+\item 对三个程序段 A、B、C 中数组访问的时间局部性和空间局部性进行分析比较。
+\item 画出主存中的数组元素和 cache 中行的对应关系图。
+\item 计算三个程序段 A、B、C 中数组访问的写操作次数、写不命中次数和写缺失率。
+\end{booklabparts}
+% p219 continues with Q18 analysis, leave the exercise open.

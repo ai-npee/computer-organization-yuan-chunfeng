@@ -1,0 +1,6 @@
+\booktabref{org_ch05_tab_target_instructions}给出了每条指令的 RTL 描述。每条指令的取指阶段功能都一样，都需要从 PC 所指的内存单元中取指令，并 PC 加 4。为了避免重复说明，表中省略了对取指阶段功能的描述。
+
+\bookfigref{org_ch05_fig_mips_formats}给出了三种 MIPS 指令格式，\booktabref{org_ch05_tab_target_instructions}中前 5 条是 R-型指令，随后 5 条是 I-型指令，最后一条跳转指令 j target 是 J-型指令。
+\begin{bookisasolidfigure}{MIPS 指令格式}{org_ch05_fig_mips_formats}
+\input{assets/fig-ch05-mips-formats}
+\end{bookisasolidfigure}

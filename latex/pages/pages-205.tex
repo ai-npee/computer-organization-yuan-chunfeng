@@ -1,0 +1,33 @@
+% PDF physical 213; printed 205. Section 7.5 remaining analyses begin.
+\begin{bookanswerfor}{orgCh07ChoiceQ08}
+主存地址空间大小为 1024MB，按字节编址，说明主存地址位数为 \(\log_2(1024\mathrm{MB}/\allowbreak1\mathrm{B})=30\)，因此，MAR 的位数至少应为 30。因为每次读写操作最多可以一次存取 32 位，所以 MDR 的位数至少应为 32。答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ12}
+选项 D 的说法是错误的。通用 PC 系统的主存由 RAM 区和 ROM 区组成，其中 RAM 区一般都用 DRAM 芯片实现，ROM 区则用相应的 ROM 存储元件实现。有些嵌入式专用系统可能其主存都是由 ROM 存储元件实现，还有些系统也会用 SRAM 芯片实现内存，所以，并不是所有系统的内存都是由 DRAM 芯片实现的。答案为选项 D。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ13}
+有些半导体存储器可以采用按内容访问方式。例如，全相联映射的 cache 就是根据标志信息（Tag）来访问的。因此，选项 A 的说法是错误的。答案为选项 A。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ14}
+因为是 DDR3 SDRAM 芯片，所以芯片内部 I/O 缓冲采用 8 位预取技术。因此，存储器总线每秒传送数据的次数为 \(133.25\mathrm{M}\times8=1066\mathrm{M}\)，其带宽为 \(1066\mathrm{M}\times8\mathrm{B}\approx8.5\mathrm{GB/s}\)。因为存储器总线每个时钟周期传送两次数据，所以，其时钟频率为 \(1066\mathrm{M}/2=533\mathrm{MHz}\)。综上所述，答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ15}
+因为 64K\(\times\)8 位/16K\(\times\)1 位\(=4\times8\)，说明在行方向（字方向）扩大了 4 倍。因为芯片内各单元连续编址，所以，每个芯片的片选信号由最高两位地址确定，低 14 位为片内地址。4 个芯片的地址范围分别为 0000H～3FFFH、4000H～7FFFH、8000H～BFFFH、C000H～FFFFH，显然，地址 BFF0H 所在的芯片的最小地址为 8000H。答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ16}
+因为 64K\(\times\)8 位/16K\(\times\)8 位\(=4\times1\)，说明在行方向（字方向）扩大了 4 倍。因为芯片内各单元交叉编址，所以，每个芯片的片选信号由最低两位地址确定，高 14 位为片内地址。4 个芯片内各存储单元的最低两位地址分别为 00、01、10、11，最小地址分别为 0000H、0001H、0002H、0003H。地址 BFFFH 的最低两位为 11，因此，该存储单元所在芯片的最小地址为 0003H。答案为选项 D。
+\end{bookanswerfor}
+\begin{booksourcenumanswer}{orgCh07ChoiceQ17}
+存储容量为 16K\(\times\)4 位，说明芯片内共有 16K 个存储单元，每个单元有 4 个数据位，因而其地址为 14 位，DRAM 芯片采用行、列地址引脚复用技术，故地址引脚数为 \(14/2=7\)，数据引脚数为 4，答案为选项 B。
+\end{booksourcenumanswer}
+\begin{bookanswerfor}{orgCh07ChoiceQ25}
+主存块大小为 1 个字，每字 32 位，按字节编址，因而块内地址占两位；cache 共有 32K 字数据，采用直接映射方式，因而 cache 共有 32K 字/1 字＝32K 行，故 cache 行号占 15 位；主存地址位数为 32 位，所以，标志 Tag 占 \(32-15-2=15\) 位。因为采用直写（write throught）方式，故无需修改位（dirty bit）。综上所述，cache 的总容量至少应有 \(32\mathrm{K}\times(1+15+32)=1536\mathrm{K}\) 位。答案为选项 B。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ26}
+如\booksourceprintedquestion{orgCh07ChoiceQ24}所述，块内地址占两位，标志占 \(32-15-2=15\) 位。因为采用回写（write back）方式，故需一位修改位。综上所述，cache 的总容量至少应有 \(32\mathrm{K}\times(1+15+32+1)=1568\mathrm{K}\) 位。答案为选项 C。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ27}
+如\booksourceprintedquestion{orgCh07ChoiceQ24}所述，块内地址占两位，全相联映射方式下，主存地址只包含两个字段，故标志占 \(32-2=30\) 位。因为采用回写（write back）方式，故需一位修改位；因为采用随机替换策略，故无须替换控制位。综上所述，cache 的总容量至少应有 \(32\mathrm{K}\times(1+30+32+1)=2048\mathrm{K}\) 位。答案为选项 D。
+\end{bookanswerfor}
+\begin{bookanswerfor}{orgCh07ChoiceQ28}
+因为按字节编址，主存块大小为 32B，所以块内地址占 5 位。采用直接映射方式，共 64 行，故行号占 6 位。因为 2593＝0…01 010001 00001B，根据主存地址划分的结果，可\par

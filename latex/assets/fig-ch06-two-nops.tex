@@ -1,0 +1,46 @@
+% Fig. 6.5 from original physical 177: pipeline timing with two intervening nop instructions.
+\begin{tikzpicture}[x=.185mm,y=-.177mm,
+ w/.style={draw=black!82,line width=.39pt},
+ ar/.style={w,->,>=latex},
+ guide/.style={w,dash pattern=on 3.2pt off 1.5pt},
+ every node/.style={font=\fontsize{8.25pt}{9.7pt}\selectfont,align=center,inner sep=.45mm}]
+\draw[ar] (260,454)--(810,454);
+\node at (535,435) {时间(时钟周期)};
+\foreach \x in {352,411,470,529,589,648,707,766}{\draw[guide] (\x,461)--(\x,750);}
+\foreach \s/\x in {IF/320,ID/382,Ex/441,Mem/501,Wr/558}{\node at (\x,471) {\s};}
+\draw[ar] (121,501)--(121,747);
+\node[anchor=west,font=\ttfamily\fontsize{7.8pt}{9.2pt}\selectfont] at (138,512) {lw \$t2, 12(\$a0)};
+\node[anchor=west,font=\ttfamily\fontsize{7.8pt}{9.2pt}\selectfont] at (196,574) {nop};
+\node[anchor=west,font=\ttfamily\fontsize{7.8pt}{9.2pt}\selectfont] at (196,637) {nop};
+\node[anchor=west,font=\ttfamily\fontsize{7.8pt}{9.2pt}\selectfont] at (128,699) {add \$v0, \$t1, \$t2};
+
+\def\yrpipenoprow#1#2#3{%
+ \begin{scope}[shift={(#1,#2)}]
+ \ifcase#3\or
+  \fill[black!14] (540,493) rectangle (560,532);
+ \or
+  \fill[black!14] (382,493) rectangle (402,532);
+ \fi
+ \draw[w] (303,493) rectangle (344,532)
+          (362,493) rectangle (402,532)
+          (480,493) rectangle (522,532)
+          (540,493) rectangle (580,532);
+ \node at (323,513) {IM};
+ \node at (382,513) {Reg};
+ \node at (501,513) {DM};
+ \node at (560,513) {Reg};
+ \draw[w] (426,479)--(456,501)--(456,526)--(426,548)--(426,524)--(435,513)--(426,504)--cycle;
+ \node[rotate=-90] at (443,512) {ALU};
+ \draw[w] (344,513)--(362,513)
+          (402,500)--(426,500) (402,526)--(426,526)
+          (456,513)--(480,513) (522,513)--(540,513);
+ \draw[w] (351,513)--(351,497)--(362,497);
+ \draw[w] (419,526)--(419,550)--(461,550)--(461,514);
+ \draw[w] (475,513)--(475,538)--(525,538)--(525,513);
+ \end{scope}}
+ \yrpipenoprow{0}{0}{1}
+ \yrpipenoprow{59}{62}{0}
+ \yrpipenoprow{118}{124}{0}
+ \yrpipenoprow{177}{186}{2}
+ \draw[w,line width=.59pt] (561,532)--(558,679);
+\end{tikzpicture}

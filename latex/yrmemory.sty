@@ -1,0 +1,11 @@
+% Memory hierarchy overlays use the same block semantics as the earlier chapters.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrmemory}[2026/12/18 memory hierarchy teaching outlines]
+\RequirePackage{yrpredictor}
+\newcounter{yrmemorysubtopic}
+\NewDocumentEnvironment{bookmemorysubtopics}{}{\setcounter{yrmemorysubtopic}{0}}{\par}
+\NewDocumentEnvironment{bookmemorysubtopic}{m}
+  {\par\indent\stepcounter{yrmemorysubtopic}\arabic{yrmemorysubtopic}）#1\par\nobreak\indent\ignorespaces}
+  {\par}
+\newcommand\booktextbookreference[2]{#1\,#2}% Different book; do not create same-number links.
+\endinput

@@ -1,0 +1,43 @@
+% PDF physical 203; printed 195. FAQ 3 continued, FAQ 4–10.
+\noindent 间。读出时间为从主存接收到有效地址开始到数据取出有效为止的最短时间；写入时间是从主存接收到有效地址开始到数据写入被写单元为止的最短时间。存储周期 \(T_{\mathrm{M}}\) 是指存储器进行连续两次独立的读或写操作所需的最小时间间隔。所以存取时间 \(T_{\mathrm{A}}\) 不等于存储周期 \(T_{\mathrm{M}}\)。通常存储周期 \(T_{\mathrm{M}}\) 大于存取时间 \(T_{\mathrm{A}}\)。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{刷新和再生是一回事吗？}
+\begin{bookshortanswer}
+不是一回事。对某个单元的刷新和再生的操作过程是一样的，即读后恢复。但再生操作是随机的，只对所读单元进行；而刷新操作则是按顺序定时按行进行的。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{刷新是一个个芯片按顺序完成的吗？}
+\begin{bookshortanswer}
+不是。刷新按行进行，所有存储阵列的同一行中的记忆单元同时被刷新，因此仅需要行地址，不需要列地址。刷新行号由 DRAM 芯片的刷新控制电路中的刷新计数器产生。整个存储器中的所有芯片的相同行同时进行刷新，例如，若有 8 个 \(1024\times1024\times4\) 的 DRAM 芯片构成一个存储器，则只需要 1024 次刷新操作就可以把整个存储器刷新一遍。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{主存都是由 RAM 组成的吗？}
+\begin{bookshortanswer}
+不是。主存是由 RAM 和 ROM 两部分组成的，它们统一编址，分别占用不同的地址空间。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{目前流行的内存条技术是什么？}
+\begin{bookshortanswer}
+目前主存常用的是基于 SDRAM（Synchronous DRAM）芯片技术的内存条，包括 DDR SDRAM、DDR2 SDRAM、DDR3 SDRAM 和 DDR4 SDRAM 等。SDRAM 是一种与当年 Intel 公司推出的芯片组中北桥芯片的前端总线同步运行的 DRAM 芯片，因此称为同步 DRAM。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{SDRAM 芯片中的操作由什么信号进行同步？}
+\begin{bookshortanswer}
+SDRAM 芯片的每一步操作都在外部系统时钟 CLK 的控制下进行，也即芯片内部工作频率与外部系统时钟频率同步。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{连接 SDRAM 芯片的存储器总线是否支持突发传输方式？}
+\begin{bookshortanswer}
+支持突发（burst）传输方式。只要在第一次存取时给出首地址，以后按地址顺序读写即可，不再需要地址建立时间和行、列预充电时间，就能连续快速地从行缓冲器中输出一连串数据。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{SDRAM 芯片技术中的 DDR、DDR2、DDR3 等各是什么含义？}
+\begin{bookshortanswer}
+DDR 是 Double Data Rate 的缩写，含义是双倍数据传输率。通过芯片内部 I/O 缓冲中数据的两位预取功能，并利用存储器总线上时钟信号 CLK 的上升沿与下降沿进行两次传送，使总线上每秒传送数据的次数达到芯片内部工作频率的两倍，也是存储器总线时钟频率的两倍。
+
+DDR2 采用 4 位预取方式，外部总线时钟频率是芯片内部工作频率的两倍，因而，总线上每秒传送数据的次数达到芯片内部工作频率的 4 倍。存储器总线上时钟信号 CLK 的上升沿与下降沿进行两次传送，因而总线上每秒传送数据的次数是总线时钟频率的两倍。
+
+DDR3 采用 8 位预取方式，外部总线时钟频率是芯片内部工作频率的 4 倍，因而，总线上每秒传送数据的次数达到芯片内部工作频率的 8 倍。存储器总线上时钟信号 CLK 的上升沿与下降沿进行两次传送，因而总线上每秒传送数据的次数是总线时钟频率的两倍。
+\end{bookshortanswer}
+\end{bookfaq}

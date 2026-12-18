@@ -1,0 +1,32 @@
+% Additional semantic structures observed on original CPU pp. 141--144.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yrcpucontinuation}[2026/12/18 original CPU bit-field and instruction blocks]
+\RequirePackage{yrchapterfive,tikz}
+\newcommand\bookcontextfig[2]{%
+ \ifcsname r@#1\endcsname\bookfigref{#1}\else 图\hspace{.18em}#2\fi}
+\newcommand\bookcontexttab[2]{%
+ \ifcsname r@#1\endcsname\booktabref{#1}\else 表\hspace{.18em}#2\fi}
+\NewDocumentEnvironment{bookassembly}{}
+ {\par\smallskip\begingroup\ttfamily\fontsize{10pt}{14.4pt}\selectfont}
+ {\par\endgroup\smallskip}
+\newcommand\bookinstruction[2]{\par\indent\makebox[3.7em][l]{#1}#2\par}
+\newcount\yrbitcursor
+\newcount\yrbitfieldwidth
+\NewDocumentEnvironment{bookbitdiagram}{}
+ {\par\smallskip\begingroup\centering\yrbitcursor=0\relax
+  \begin{tikzpicture}[x=3.42mm,y=5.25mm,
+   every node/.style={font=\fontsize{8.9pt}{9.75pt}\selectfont,inner sep=.15mm},
+   bitcell/.style={draw=black!74,line width=.36pt}]}
+ {\end{tikzpicture}\par\endgroup\smallskip}
+\newcommand\bookbitfield[3]{%
+ \yrbitfieldwidth=\numexpr#1-#2+1\relax
+ \draw[bitcell] (\the\yrbitcursor,0) rectangle ++(\the\yrbitfieldwidth,1);
+ \node at ({\the\yrbitcursor+.5*\the\yrbitfieldwidth},.51) {#3};
+ \ifnum#1=#2\relax
+  \node at ({\the\yrbitcursor+.5},1.45) {#1};
+ \else
+  \node[anchor=west] at ({\the\yrbitcursor+.12},1.45) {#1};
+  \node[anchor=east] at ({\the\yrbitcursor+\the\yrbitfieldwidth-.12},1.45) {#2};
+ \fi
+ \advance\yrbitcursor by\yrbitfieldwidth\relax}
+\endinput

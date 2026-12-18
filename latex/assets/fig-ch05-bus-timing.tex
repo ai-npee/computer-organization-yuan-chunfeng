@@ -1,0 +1,66 @@
+% Original physical page 146: Fig. 5.10. Both waveforms are separate vector panels.
+\begin{tikzpicture}[x=.178mm,y=-.169mm,
+ wave/.style={draw=black!84,line width=.72pt},
+ tick/.style={draw=black!66,line width=.40pt,dash pattern=on 2.3pt off 1.3pt},
+ dimln/.style={draw=black!80,line width=.40pt,>=latex},
+ lbl/.style={font=\fontsize{8pt}{9pt}\selectfont,inner sep=.5mm,align=center},
+ every node/.style={lbl}]
+\def\yrtimingwindow#1#2#3#4{%
+ \draw[dimln,<->] (#1,#3)--(#2,#3);
+ \node[above,inner sep=.45mm] at ({(#1+#2)/2},#3) {#4};}
+\def\yrtimingPulse#1#2#3#4#5#6#7{%
+ \draw[wave] (#1,#2)--(#3,#2)--(#3,#4)--(#5,#4)--(#5,#2)--(#6,#2);
+ \node[anchor=east] at (#1,#2) {#7};}
+\def\yrtickdesc#1#2#3#4{%
+ \draw[tick] (#1,#2)--(#1,#3);
+ \node[below,inner sep=.32mm] at (#1,#3) {\(t_{#4}\)};}
+% (a) current cycle transfers data directly through the bus.
+\node[inner sep=0] at (337,655) {\phantomsection\label{orgCh05TimingA}};
+\draw[wave] (314,687)--(335,687)--(335,655)--(547,655)--(547,687)--(658,687)--(658,655)--(761,655);
+\node[anchor=east] at (310,687) {Clk};
+\draw[tick] (335,689)--(335,792) (353,689)--(353,750);
+\draw[dimln,->] (305,703)--(334,703);
+\draw[dimln,->] (381,703)--(354,703);
+\node[anchor=west] at (341,675) {Clk-to-Q};
+\node[anchor=west] at (384,703) {寄存器输出开始有效};
+\yrtimingwindow{335}{388}{765}{}
+\node[anchor=east] at (328,765) {Clk-to-signal};
+\yrtimingwindow{388}{435}{765}{接通三态门\\时间}
+\yrtimingwindow{435}{585}{765}{总线传\\输时间}
+\yrtimingwindow{585}{658}{765}{建立\\时间}
+\yrtimingwindow{658}{697}{765}{保持\\时间}
+\yrtickdesc{388}{745}{915}{0}
+\yrtickdesc{435}{745}{915}{1}
+\yrtickdesc{585}{744}{915}{2}
+\yrtickdesc{658}{688}{915}{3}
+\yrtickdesc{697}{746}{915}{4}
+\yrtimingPulse{322}{830}{388}{798}{697}{737}{Riout}
+\yrtimingPulse{322}{889}{388}{857}{697}{737}{Rjin}
+\node at (525,959) {(a) 当前周期内不执行ALU运算};
+
+% (b) current cycle uses the ALU, with a separate execution interval.
+\node[inner sep=0] at (235,1000) {\phantomsection\label{orgCh05TimingB}};
+\draw[wave] (201,1032)--(232,1032)--(232,1000)--(624,1000)--(624,1032)--(825,1032)--(825,1000)--(926,1000);
+\node[anchor=east] at (199,1032) {Clk};
+\draw[tick] (232,1033)--(232,1136) (249,1033)--(249,1075);
+\draw[dimln,->] (205,1051)--(231,1051);
+\draw[dimln,->] (280,1051)--(250,1051);
+\node[anchor=west] at (236,1021) {Clk-to-Q};
+\node[anchor=west] at (282,1051) {寄存器输出开始有效};
+\yrtimingwindow{232}{285}{1116}{}
+\node[anchor=east] at (227,1116) {Clk-to-signal};
+\yrtimingwindow{285}{330}{1116}{接通三态门\\时间}
+\yrtimingwindow{330}{433}{1116}{总线传\\输时间}
+\yrtimingwindow{433}{760}{1116}{ALU\\时延}
+\yrtimingwindow{760}{825}{1116}{建立\\时间}
+\yrtimingwindow{825}{862}{1116}{保持\\时间}
+\yrtickdesc{285}{1086}{1255}{0}
+\yrtickdesc{330}{1086}{1255}{1}
+\yrtickdesc{433}{1086}{1255}{2}
+\yrtickdesc{760}{1086}{1255}{3}
+\yrtickdesc{825}{1033}{1255}{4}
+\yrtickdesc{862}{1086}{1255}{5}
+\yrtimingPulse{220}{1178}{285}{1145}{862}{916}{Riout}
+\yrtimingPulse{220}{1237}{285}{1205}{862}{916}{Zin}
+\node at (525,1305) {(b) 当前周期内执行ALU运算};
+\end{tikzpicture}

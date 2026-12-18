@@ -1,0 +1,37 @@
+% Physical 251, printed 243. 8.4 FAQ 17–23.
+\begin{bookfaq}{I/O 接口就是 I/O 端口吗？}\label{orgCh08FAQQ17}
+\begin{bookshortanswer}
+不是。I/O 接口和 I/O 端口是两个不同的概念，但相互之间有关联。I/O 接口是主机和外设之间传送信息的“桥梁”，介于主机和外设之间。主机控制外设的命令信息、传送给外设的数据或从外设取来的数据、外设送给主机的状态信息等都要先存放到 I/O 接口中，所以，接口中有一些寄存器，用来存放这些控制、数据和状态信息。我们把 I/O 接口中的这些寄存器称为 I/O 端口。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{I/O 端口是如何编址的？}\label{orgCh08FAQQ18}
+\begin{bookshortanswer}
+一般有两种编址方式：独立编址和统一编址。这里的统一和独立不是指各个不同接口之间的统一和独立关系，而是指所有 I/O 端口号组成的地址空间（称为 I/O 地址空间）和所有主存单元号组成的地址空间（称为主存地址空间）之间的关系。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{CPU 是如何访问 I/O 端口的？}\label{orgCh08FAQQ19}
+\begin{bookshortanswer}
+在 I/O 指令中给出要访问的端口号，当 CPU 执行 I/O 指令时，根据指令的操作码或地址范围，得知要访问的是 I/O 地址空间，因而在总线的地址线上送出端口号，在总线的控制线上送出 I/O 读或 I/O 写命令，被访问端口所在的接口电路对地址译码后选中相应的端口，并从控制线上取得读/写命令，由接口中的读/写控制电路对被访问端口进行读或写操作。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{一个 I/O 接口只能有一个地址吗？}\label{orgCh08FAQQ20}
+\begin{bookshortanswer}
+不是。每个 I/O 端口对应唯一的一个地址，但一个 I/O 接口中可能有多个程序可访问的寄存器，也就是有多个 I/O 端口，所以应该有多个地址。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{程序查询方式下，外设的数据是直接和 CPU 交换的吗？}\label{orgCh08FAQQ21}
+\begin{bookshortanswer}
+是的。程序查询方式下，整个输入输出过程是通过 CPU 执行查询程序完成的，所有信息（命令、数据、状态）的交换具体由查询程序中的 I/O 指令进行控制，因而外设的数据是直接和 CPU 交换的。
+
+外设的数据和状态信息通过 I/O 接口中设备侧的电缆线（通信总线）送到 I/O 接口中，连同接口本身的状态信息一起记录到相应的寄存器中，CPU 再通过执行输入指令（如 80x86 中的 IN 指令）从 I/O 端口中将状态或数据取到 CPU 的寄存器中。CPU 送到外设的数据和命令字，通过执行输出指令（如 80x86 中的 OUT 指令）从 CPU 中的寄存器送到相应的 I/O 端口中。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{中断方式下，外设的数据是直接和 CPU 交换的吗？}\label{orgCh08FAQQ22}
+\begin{bookshortanswer}
+是的。中断方式下，当外设完成任务（如打印完一个字符，键盘有按键），或外设发生了特殊事件（如打印机缺纸，过程控制中温度太高，采样定时到）等，外设通过向 CPU 发中断请求，来中止 CPU 正在执行的程序，转到相应的中断服务程序去执行，处理完后，回到原被中止的程序继续执行。通常在 CPU 执行中断服务程序过程中完成数据的交换，如从键盘缓冲取数据，向打印机缓冲发送打印字符，取采样数据等。这些都是通过 CPU 执行输入输出指令来完成的，因而，对于采用中断方式的输入输出过程，外设的数据是直接和 CPU 交换的。
+\end{bookshortanswer}
+\end{bookfaq}
+\begin{bookfaq}{DMA 方式下，外设的数据是直接和 CPU 交换的吗？}\label{orgCh08FAQQ23}
+\begin{bookshortanswer}
+不是。DMA 方式适合于像磁盘一类的高速设备，这类设备以成批方式与主机交换几百到几千字节数据，CPU 不可能放得下那么多数据。因此，DMA 方式下，设备直接和主%
+% Printed p244 continues.

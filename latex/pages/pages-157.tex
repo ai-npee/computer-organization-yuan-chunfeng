@@ -1,0 +1,19 @@
+% PDF physical 165; printed 157. Two diagrams precede the continued sentence.
+\begin{bookcircuitfigure}{取指令部件 IUnit 的实现}{orgCh06PipelineFetch}
+\input{assets/fig-ch06-pipeline-fetch}
+\end{bookcircuitfigure}
+\begin{bookcircuitfigure}{执行部件 ExecUnit 的实现}{orgCh06PipelineExec}
+\input{assets/fig-ch06-pipeline-exec}
+\end{bookcircuitfigure}
+
+\noindent 存器的输入端，在下个时钟到来后开始写入。在取指令的同时，计算 \(\mathrm{PC}+4\)，得到的值被送到 PC 的输入端，在下个时钟到来后开始写入 PC。
+
+不同的指令在不同的控制信号控制下在执行部件中执行不同的操作。
+\end{booksummaryitem}
+
+\begin{booksummaryitem}{流水线冒险的检测与处理}
+指令流水线中，可能会遇到一些情况使得流水线无法正确执行后续指令，而引起流水线阻塞（停顿）。这种现象称为流水线冒险。根据导致冒险的原因的不同，分为结构冒险、数据冒险和控制冒险三种。
+
+结构冒险也称资源冲突，由多条指令同时竞用同一个功能部件引起。所用的解决策略包括：\yrcircled{1}规定每个功能部件在一条指令中只能被用一次；\yrcircled{2}规定每个功能部件只能在某个特定的阶段被用；\yrcircled{3}将指令存储器（如 Code Cache）和数据存储器（如 Data Cache）分开。
+
+数据冒险也称数据相关。当前面指令的执行结果是后面指令的操作数时，可能会发生数据冒险。所用解决策略有软件和硬件两种方式。

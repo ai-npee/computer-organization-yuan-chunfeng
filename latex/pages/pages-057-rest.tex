@@ -1,0 +1,21 @@
+% Remaining source text from printed p. 57. Append after pages-057.
+\begin{bookexercise}[org_ch03_comp02]
+考虑以下 C 语言程序代码：
+\begin{bookcsource}
+int func1(unsigned word)
+{
+    return(int)((word <<24)>>24);
+}
+
+int func2(unsigned word)
+{
+    return((int)word <<24)>>24;
+}
+\end{bookcsource}
+假设在一个 32 位机器上执行这些函数，\(\mathrm{sizeof}(\mathrm{int})=4\)，说明函数 func1 和 func2 的功能，并填写\booktabref{org_ch03_tab_shift_blank}，给出对表中“异常”数据的说明。
+\begin{booktable}{题 2 用表}{org_ch03_tab_shift_blank}
+\begin{bookconversiongrid}
+ &127& & & & \\\hline
+ &128& & & & \\
+\end{bookconversiongrid}
+\end{booktable}
